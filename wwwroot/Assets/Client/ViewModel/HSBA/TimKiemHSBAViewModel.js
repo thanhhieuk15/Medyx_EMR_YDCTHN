@@ -739,6 +739,27 @@ var TimKiemHSBAViewModel = function () {
             window.open('/TimKiemHSBA/ExportXML?dk=' + DNlist.toString());
         }
     }
+    self.SignXML = function () {
+        //var DNlist = '';
+        var DNlist = [];
+        $('.chkChon_read').each(function () {
+            if (this.checked == true) {
+                //var menuid = this.id.replace('chkChon_read', '');
+                var DN = this.parentNode.parentNode.id;
+                //DNlist += DN + ',';
+                DNlist.push(DN);
+            }
+        });
+        if (DNlist.length == 0) {
+            alert('Chưa chọn HSBA để Export!');
+        }
+        else {
+            var obj = {
+                dk: DNlist
+            }
+            window.open('/TimKiemHSBA/SignXML?dk=' + DNlist.toString());
+        }
+    }
     //cập nhật thông tin của bản ghi
     self.updateTimKiemHSBA = function (TimKiemHSBA) {
         $.ajax({

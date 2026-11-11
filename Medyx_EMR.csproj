@@ -31,6 +31,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="Controllers\API\BenhAns\BenhAnControllerold.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Include="wwwroot\Assets\Admin\datetimepicker\bootstrap-datepicker.js" />
     <None Include="wwwroot\Assets\Admin\js\app.js" />
     <None Include="wwwroot\Assets\Admin\js\app.min.js" />
