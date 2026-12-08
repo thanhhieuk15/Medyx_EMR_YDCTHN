@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net461</TargetFramework>
+<RuntimeIdentifiers>win7-x86</RuntimeIdentifiers>
     <DebugType>full</DebugType>
     <ReferencePath>C:\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win32_x86\dotnet\</ReferencePath>
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -3154,6 +3155,9 @@
     </Reference>
     <Reference Include="Excel">
       <HintPath>Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp">
+      <HintPath>..\Deploy_ERM_HN\itextsharp.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.AspNetCore.Session">
       <HintPath>Microsoft.AspNetCore.Session.dll</HintPath>

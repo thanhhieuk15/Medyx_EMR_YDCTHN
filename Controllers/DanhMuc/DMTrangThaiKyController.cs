@@ -58,6 +58,7 @@ namespace HTC.WEB.NIOEH.Areas.Client.DanhMuc
         private readonly IConfiguration _config;
         private readonly IRepository<DmbaLoaiTaiLieu> _dmbaLoaiTaiLieuRepository = null;
         private IHttpContextAccessor _accessor = null;
+
         //public readonly ISession session;
         public DMTrangThaiKyController(IMemoryCache cache, IConfiguration config, IHttpContextAccessor accessor, DmbaLoaiTaiLieuService dmbaLoaiTaiLieuService)
         {
@@ -418,63 +419,136 @@ namespace HTC.WEB.NIOEH.Areas.Client.DanhMuc
                 return null;
             }
         }
+        public DataTable SpCheckDMTrangThaiKybyUserEMR(string IDBA, string MaBS, string TenBS)
+        {
+            string tenStore = "SpCheckDMTrangThaiKybyUserEMR";
+            DataTable dr = new DataTable();
+            string StrConection = ConfigurationManager.ConnectionStrings["SqlDataProvider"].ConnectionString + "; connection timeout=6000; pooling=true; Max Pool Size=6000;Timeout=6000;MultipleActiveResultSets=True";
+            using (SqlConnection Conection = new SqlConnection(StrConection))
+            {
+                Conection.Open();
+                using (SqlCommand Command = new SqlCommand(tenStore, Conection))
+                {
+                    Command.CommandType = CommandType.StoredProcedure;
+                    Command.Parameters.Add(new SqlParameter("@IDBA", IDBA));
+                    Command.Parameters.Add(new SqlParameter("@MaBS ", MaBS));
+                    Command.Parameters.Add(new SqlParameter("@TenBS ", TenBS));
+                    //Command.ExecuteNonQuery();
+                    SqlDataAdapter dp = new SqlDataAdapter(Command);
+                    dp.Fill(dr);
+                }
+                Conection.Close();
+                Conection.Dispose();
+                return dr;
+
+            }
+        }
 
 
         [HttpGet]
         public ActionResult SignPdf(string base64URL)
         {
+            string mss = "";
+            string message = "";
+            bool append = false;
             try
             {
                 var u = SessionHelper.GetObjectFromJson<UserProfileSessionData>(HttpContext.Session, "UserProfileSessionData");
                 string dk = u.Pub_sNguoiSD;
+                mss += "431: " + dk;
+                string fileName = Path.GetFileName(base64URL);
+                mss += "\nfileName: " + fileName;
+                string fileold = fileName.Replace(".pdf", "");
+                int idx = fileold.IndexOf('_');
+                mss += "\nidx: " + idx;
+                string IDBAEMR = fileold.Substring(0, idx);
+                mss += "\n IDBAEMR: " + IDBAEMR;
+                string loaitailieu = fileold.Substring(idx + 1);
+                mss += "\n loaitailieu: " + loaitailieu;
+                string filePath = "";
+                DataTable checkSign = SpCheckDMTrangThaiKybyUserEMR(fileold, dk, u.Pub_sTenNguoiSD);
+                mss += "\n checkSign: " + checkSign.Rows.Count;
+                if (checkSign.Rows.Count > 0)
+                {
+                    if (checkSign.Columns.Contains("Message") && !string.IsNullOrEmpty(checkSign.Rows[0]["Message"].ToString()))
+                    {
+                        message = checkSign.Rows[0]["Message"].ToString();
+                    }
+                    // Check if "DuongDanFile" column exists and is not null or empty
+                    if (checkSign.Columns.Contains("DuongDanFile") && !string.IsNullOrEmpty(checkSign.Rows[0]["DuongDanFile"].ToString()))
+                    {
+                        append = true;
+                        filePath = checkSign.Rows[0]["DuongDanFile"].ToString();
+                    }
+                }
+                else
+                {
+                    append = false;
+                    filePath = GenerateAndSavePDF(decimal.Parse(IDBAEMR), loaitailieu);
+                }
+                mss += "\n filePath: " + filePath;
+                byte[] pdfData = System.IO.File.ReadAllBytes(filePath);
+                mss += "\n pdfData: " + pdfData;
                 SignPdfRequest request = new SignPdfRequest();
-                DataTable signBkav = GetSalePara("KySoBKAV_"+ dk);
+                DataTable signBkav = GetSalePara("KySoBKAV_" + dk);
+                mss += "\n434: " + signBkav.Rows.Count;
                 if (signBkav.Rows.Count > 0)
                 {
                     request.CerUrl = signBkav.Rows[0]["CerUrl"].ToString();
+                    mss += "\nCerUrl: " + request.CerUrl;
                     request.CerPath = signBkav.Rows[0]["CerPath"].ToString();
+                    mss += "\nCerPath: " + request.CerPath;
                     request.CerPass = signBkav.Rows[0]["CerPass"].ToString();
+                    mss += "\nCerPass: " + request.CerPass;
                     request.Id = signBkav.Rows[0]["PDFId"].ToString();
+                    mss += "\nId: " + request.Id;
                     request.Serial = signBkav.Rows[0]["Serial"].ToString();
+                    mss += "\nSerial: " + request.Serial;
                     request.PartnerName = signBkav.Rows[0]["PartnerName"].ToString();
+                    mss += "\nPartnerName: " + request.PartnerName;
                     request.FileUrl = signBkav.Rows[0]["FileUrl"].ToString();
-                    request.SignatureCreator = signBkav.Rows[0]["SignatureCreator"].ToString();
+                    mss += "\nFileUrl: " + request.FileUrl;
+                    request.SignatureCreator = signBkav.Rows[0]["FullName"].ToString();
+                    mss += "\nSignatureCreator: " + request.SignatureCreator;
                     request.Reason = signBkav.Rows[0]["Reason"].ToString();
+                    mss += "\nReason: " + request.Reason;
                     request.Location = signBkav.Rows[0]["Location"].ToString();
+                    mss += "\nLocation: " + request.Location;
                 }
 
-               
-                string fileName = Path.GetFileName(base64URL);
-                string fileold = fileName.Replace(".pdf", "");
-                int idx = fileold.IndexOf('_');
-                string IDBAEMR = fileold.Substring(0, idx);
-                string loaitailieu = fileold.Substring(idx + 1);
-                string filePath = GenerateAndSavePDF(decimal.Parse(IDBAEMR), loaitailieu);
-                byte[] pdfData = System.IO.File.ReadAllBytes(filePath);
                 var pdfSigner = new PDFSigning(pdfData, request.CerUrl, request.CerPath, request.CerPass)
                 {
                     id = request.Id,
                     serial = request.Serial,
                     partnerName = request.PartnerName
                 };
+                mss += "\n pdfSigner: " + pdfSigner;
                 if (!Directory.Exists(request.FileUrl))
                 {
                     Directory.CreateDirectory(request.FileUrl);
                 }
+                mss += "\n append: " + append;
                 string signedFileName = $"signed_{Guid.NewGuid()}.pdf";
                 string signedFilePath = Path.Combine(request.FileUrl, signedFileName);
                 //string signedFilePath = Path.Combine(Path.GetTempPath(), $"signed_{Guid.NewGuid()}.pdf");
-
-                pdfSigner.Sign(signedFilePath, request.SignatureCreator, request.Reason, request.Location, u.Pub_sTenNguoiSD, filePath);
-                spDMTrangThaiKy_Create(fileold, dk, signedFilePath,u.Pub_sTenNguoiSD);
-               
-                return Ok(new { success = true, file = signedFilePath });
-
-
+                mss += "\n signedFilePath: " + signedFilePath;
+                pdfSigner.Sign(signedFilePath, request.SignatureCreator, request.Reason, request.Location, u.Pub_sTenNguoiSD, filePath, append);
+                mss += "\n 489";
+                spDMTrangThaiKy_Create(fileold, dk, signedFilePath, u.Pub_sTenNguoiSD);
+                WriteLog(mss);
+                string NoiDung = "Ký số thành công";
+                string[] parts = IDBAEMR.Split('_');
+                string soLan = "1";
+                string action = "Insert";
+                string TenBang = "DMTrangThaiKy";
+                WriteLogKy(NoiDung, loaitailieu, IDBAEMR, signedFilePath, soLan, action, TenBang);
+                return Ok(new { success = true, file = filePath });
             }
             catch (Exception ex)
             {
-                return StatusCode(500, new { success = false, message = ex.Message });
+                WriteLog(mss + "\n message:" + ex.Message);
+                message = ex.Message;
+                return StatusCode(500, new { success = false, message = message });
             }
         }
 
@@ -552,7 +626,12 @@ namespace HTC.WEB.NIOEH.Areas.Client.DanhMuc
             string tenBSNames = "";
             string MaBS = "";
             string maChucVu = "";
+            string filedakymoinhat = "";
+            string maBSkycuoi = "";
+            string maCVkycuoi = "";
+            string TenBSkycuoi = "";
             bool isCheckKy = false;
+            bool isCheckHuyKy = false;
             string fileName = Path.GetFileName(base64URL);
             string IDBAEMR = fileName.Replace(".pdf", "");
             var u = SessionHelper.GetObjectFromJson<UserProfileSessionData>(HttpContext.Session, "UserProfileSessionData");
@@ -582,7 +661,10 @@ namespace HTC.WEB.NIOEH.Areas.Client.DanhMuc
                             lanky = int.Parse(dr.Tables[0].Rows[0]["LanKy"].ToString());
                             //set lan Da Ky
                             lanDaKy = int.Parse(dr.Tables[0].Rows[0]["LanDaKy"].ToString());
-                            FilePathGoc = dr.Tables[0].Rows[0]["DuongDanFile"].ToString();
+                            //lấy url file tài liệu gốc
+                            FilePathGoc = dr.Tables[0].Rows[0]["FilePathGoc"].ToString();
+                            //lấy url file tài liệu gốc của người đó đã ký 
+                            FilePathKy = dr.Tables[0].Rows[0]["FilePathKy"].ToString();
 
                         }
                         if (dr.Tables[1].Rows.Count > 0)
@@ -595,8 +677,12 @@ namespace HTC.WEB.NIOEH.Areas.Client.DanhMuc
                             //danh sách bác sĩ đã ký 
                             for (int i = 0; i < dr.Tables[2].Rows.Count; i++)
                             {
-                                tenBSNames += dr.Tables[2].Rows[i]["TenBS"].ToString() + ", ";
+                                tenBSNames += ", " + dr.Tables[2].Rows[i]["TenBS"].ToString();
                             }
+                            filedakymoinhat = dr.Tables[2].Rows[0]["DuongDanFile"].ToString();
+                            maBSkycuoi = dr.Tables[2].Rows[0]["MaBS"].ToString();
+                            maCVkycuoi = dr.Tables[2].Rows[0]["MaChucVu"].ToString();
+                            TenBSkycuoi = dr.Tables[2].Rows[0]["TenBS"].ToString();
                         }
                         if (dr.Tables[3].Rows.Count > 0)
                         {
@@ -608,30 +694,61 @@ namespace HTC.WEB.NIOEH.Areas.Client.DanhMuc
                     {
                         if (dr.Tables[2].Rows.Count > 0)
                         {
-                            isCheckKy = true;
-                            message = "Giấy tờ này đã được ký đủ bởi " + tenBSNames;
-
-                        }
-                        else if (maChucVu == "001" || maChucVu == "002" || maChucVu == "003" || maChucVu == "004")
-                        {
-                            message = "Giấy tờ này đã được ký bởi " + tenBSNames;
+                            if (tenBSNames.Contains(u.Pub_sTenNguoiSD))
+                            {
+                                message = "Giấy tờ này đã được ký đủ bởi " + tenBSNames;
+                                if (maBSkycuoi != "" && maBSkycuoi != dk && int.Parse(maChucVu) > int.Parse(maCVkycuoi))
+                                {
+                                    message += "! Bạn không thể hủy ký, nếu muốn hủy ký phải yêu cầu " + TenBSkycuoi + " hủy ký trước!";
+                                    isCheckHuyKy = true;
+                                }
+                                isCheckKy = true;
+                            }
+                            else if (maChucVu == "001" || maChucVu == "002" || maChucVu == "003" || maChucVu == "004")
+                            {
+                                message = "Giấy tờ này đã được ký bởi " + tenBSNames;
+                                isCheckKy = true;
+                            }
+                            else
+                            {
+                                isCheckKy = true;
+                                message = "Giấy tờ này đã ký đủ, các bác sĩ đã ký: " + tenBSNames;
+                            }
                         }
                         else
                         {
-                            isCheckKy = true;
-                            message = "Giấy tờ này đã ký đủ, các bác sĩ đã ký: " + tenBSNames;
+                            message = "Giấy tờ này đã ký đủ";
                         }
+                    }
+                    else if (lanDaKy > 0)
+                    {
+                        message = "Tài Liệu này bạn chưa ký nhưng đã được ký bởi " + tenBSNames;
+                        isCheckKy = true;
+                        if (maBSkycuoi != "" && maBSkycuoi != dk && int.Parse(maChucVu) > int.Parse(maCVkycuoi))
+                        {
+                            message += "! Bạn không thể hủy ký, nếu muốn hủy ký phải yêu cầu " + TenBSkycuoi + " hủy ký trước!";
+                            isCheckHuyKy = true;
+                        }
+                       
                     }
                     else if (lanky == 0)
                     {
+                        isCheckKy = true;
+                        isCheckHuyKy = false;
                         message = "Giấy tờ này bạn chưa ký!";
+                        
                     }
                     else
                     {
-                        message = "Giấy tờ này bạn đã ký bởi bác sĩ:" + tenBSNames + "!";
+                        if (maBSkycuoi != "" && maBSkycuoi != dk && int.Parse(maChucVu) > int.Parse(maCVkycuoi))
+                        {
+                            isCheckHuyKy = true;
+                            message += "! Bạn không thể hủy ký, nếu muốn hủy ký phải yêu cầu " + TenBSkycuoi + " hủy ký trước!";
+                           
+                        }
                     }
 
-                    return Ok(new { DuongDanFile = FilePathGoc, Message = message, IsCheckKy = isCheckKy });
+                    return Ok(new { DuongDanFile = FilePathKy, Message = message, IsCheckKy = isCheckKy, IsCheckHuyKy= isCheckHuyKy });
 
                 }
             }
@@ -640,7 +757,7 @@ namespace HTC.WEB.NIOEH.Areas.Client.DanhMuc
 
 
         [HttpGet]
-        public ActionResult ShowFileDaKY(string base64URL)
+        public async Task<ActionResult> ShowFileDaKY(string base64URL)
         {
             string mss = "";
             try
@@ -709,7 +826,23 @@ namespace HTC.WEB.NIOEH.Areas.Client.DanhMuc
                         if (!string.IsNullOrEmpty(pdfFilePath))
                         {
 
-                            string fullPdfUrl = pdfFilePath.Replace(".pdf.pdf", ".pdf");
+                            using (HttpClient client = new HttpClient())
+                            {
+                                string url = $"http://118.70.67.167:6678/MedyxAPI/AGB/GetFile?filepath={Uri.EscapeDataString(pdfFilePath)}";
+                                HttpResponseMessage response = await client.GetAsync(url);
+
+                                if (response.IsSuccessStatusCode)
+                                {
+                                    byte[] fileBytes = await response.Content.ReadAsByteArrayAsync();
+                                    return File(fileBytes, "application/pdf", Path.GetFileName(pdfFilePath));
+                                }
+                                else
+                                {
+                                    WriteLog($"Lỗi khi gọi API lấy file từ {pdfFilePath}: {response.StatusCode}");
+                                    return StatusCode((int)response.StatusCode, "Không thể lấy file từ API.");
+                                }
+                            }
+
                         }
                         WriteLog("Loi: " + " mss: " + mss);
                         return Json(new { success = true, data = pdfFilePath, status = 200 });
@@ -816,58 +949,63 @@ namespace HTC.WEB.NIOEH.Areas.Client.DanhMuc
             string mss = "";
             string fileName = Path.GetFileName(base64URL);
             string IDBAEMR = fileName.Replace(".pdf", "");
+            int idx = IDBAEMR.IndexOf('_');
+            string idba = IDBAEMR.Substring(0, idx);
+            string loaitailieu = IDBAEMR.Substring(idx + 1);
             var u = SessionHelper.GetObjectFromJson<UserProfileSessionData>(HttpContext.Session, "UserProfileSessionData");
-            //var Quyen = u.ListRoleSession.Where(x => x.ActionDetailsName == "/DMTrangThaiKy/Index/Delete").Count() > 0;
-            //if (Quyen)
-            //{
-                HL7CoreDataDataContext db = new HL7CoreDataDataContext();
-                string MaMay = this.GetLocalIPAddress();
-                #region ghi log
-                string constr = u.MongoDBConnectionString;
-                var client = new MongoClient(constr);
-                IMongoDatabase dbm = client.GetDatabase(u.MongoDBDataBaseName);
-                IMongoCollection<TraceLogMongo> collection = dbm.GetCollection<TraceLogMongo>("TraceLog");
-                TraceLogMongo emp = new TraceLogMongo();
-                emp.NgaySD = DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Utc);
-                emp.TenBang = "BenhAn_TrangThaiKy";
-                emp.KieuTacDong = "Delete";
-                emp.NguoiSD = u.Pub_sNguoiSD;
-                emp.MaMay = MaMay;
-                emp.NoiDungSD = "Delete IDBA: " + IDBAEMR;
-                collection.InsertOne(emp);
-                #endregion
-                //db.spDMTRANGTHAIKY_DELETED(STT, IDBAEMR, MaMay, u.Pub_sNguoiSD);
-
-                string dk = u.Pub_sNguoiSD;
-                string ltl = "1";
-                string tenStore = "spDMTrangThaiKy_Delete";
-                string connectionString = ConfigurationManager.ConnectionStrings["SqlDataProvider"].ConnectionString + "; connection timeout=600; pooling=true; Max Pool Size=6000;Timeout=600;MultipleActiveResultSets=True";
-                using (SqlConnection Connection = new SqlConnection(connectionString))
+            HL7CoreDataDataContext db = new HL7CoreDataDataContext();
+            string MaMay = this.GetLocalIPAddress();
+            #region ghi log
+            string constr = u.MongoDBConnectionString;
+            var client = new MongoClient(constr);
+            IMongoDatabase dbm = client.GetDatabase(u.MongoDBDataBaseName);
+            IMongoCollection<TraceLogMongo> collection = dbm.GetCollection<TraceLogMongo>("TraceLog");
+            TraceLogMongo emp = new TraceLogMongo();
+            emp.NgaySD = DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Utc);
+            emp.TenBang = "BenhAn_TrangThaiKy";
+            emp.KieuTacDong = "Delete";
+            emp.NguoiSD = u.Pub_sNguoiSD;
+            emp.MaMay = MaMay;
+            emp.NoiDungSD = "Delete IDBA: " + IDBAEMR;
+            collection.InsertOne(emp);
+            #endregion
+            string dk = u.Pub_sNguoiSD;
+            string ltl = "1";
+            string tenStore = "spDMTrangThaiKy_Delete";
+            string connectionString = ConfigurationManager.ConnectionStrings["SqlDataProvider"].ConnectionString + "; connection timeout=600; pooling=true; Max Pool Size=6000;Timeout=600;MultipleActiveResultSets=True";
+            using (SqlConnection Connection = new SqlConnection(connectionString))
+            {
+                Connection.Open();
+                using (SqlCommand Command = new SqlCommand(tenStore, Connection))
                 {
-                    Connection.Open();
-                    using (SqlCommand Command = new SqlCommand(tenStore, Connection))
+                    Command.CommandType = CommandType.StoredProcedure;
+
+                    Command.Parameters.AddWithValue("@IDBA", IDBAEMR);
+                    Command.Parameters.AddWithValue("@MaBS", emp.NguoiSD);
+                    Command.Parameters.AddWithValue("@ltl", loaitailieu);
+                    object result = Command.ExecuteScalar();
+                    string pdfFilePath = result != null ? result.ToString() : null;
+                    mss += "result :" + result;
+                    mss += "pdfFilePath :" + pdfFilePath;
+                    WriteLog("Loi: " + mss + " + mss");
+                    if (pdfFilePath == "1")
                     {
-                        Command.CommandType = CommandType.StoredProcedure;
-
-                        Command.Parameters.AddWithValue("@IDBA", IDBAEMR);
-                        Command.Parameters.AddWithValue("@MaBS", emp.NguoiSD);
-                        Command.Parameters.AddWithValue("@ltl", ltl);
-                        object result = Command.ExecuteScalar();
-                        string pdfFilePath = result != null ? result.ToString() : null;
-                        mss += "result :" + result;
-                        mss += "pdfFilePath :" + pdfFilePath;
-                        WriteLog("Loi: " + mss + " + mss");
-                        if (pdfFilePath == "1")
-
-                            return Json(new { success = true, message = "Huỷ file ký thành công!", status = 200 });
-                        else
-                            return Json(new { success = false, message = "Huỷ trạng thái ký không thành công !", status = 500 });
-
-
-
+                        string NoiDung = "Huỷ file ký thành công";
+                        string soLan = "1";
+                        string action = "Delete";
+                        string TenBang = "DMTrangThaiKy";
+                        WriteLogKy(NoiDung, loaitailieu, idba, base64URL, soLan, action, TenBang);
+                        return Json(new { success = true, message = "Huỷ file ký thành công!", status = 200 });
                     }
+                    else
+                    {
+                        return Json(new { success = false, message = "Huỷ trạng thái ký không thành công !", status = 500 });
+                    }
+
+
                 }
-           
+            }
+
         }
 
 
@@ -933,7 +1071,7 @@ namespace HTC.WEB.NIOEH.Areas.Client.DanhMuc
 
             }
         }
-       
+
         #endregion
 
         //#region Load danh mục trạng thái ký  get all
@@ -1061,6 +1199,30 @@ namespace HTC.WEB.NIOEH.Areas.Client.DanhMuc
                 return Json(new { success = false, message = "Không có quyền thêm mới trạng thái   ký !", status = 500 });
         }
         #endregion
+        public void WriteLogKy(string NoiDung, string loaiGiayTo, string Idba, string DuongDanFile, string soLan, string action, string TenBang)
+        {
+            #region ghi log dang nhap
+            var u = Medyx_EMR_BCA.ApiAssets.Helpers.SessionHelper.GetObjectFromJson<UserProfileSessionData>(HttpContext.Session, "UserProfileSessionData");
+            string constr = u.MongoDBConnectionString;
+            var client = new MongoClient(constr);
+            IMongoDatabase dbm = client.GetDatabase(u.MongoDBDataBaseName);
+            IMongoCollection<TraceLogMongo> collection = dbm.GetCollection<TraceLogMongo>("TraceLog");
+            string MaMay = this.GetLocalIPAddress();
+            TraceLogMongo emp = new TraceLogMongo();
+            emp.NgaySD = DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Utc);
+            emp.TenBang = TenBang;
+            emp.KieuTacDong = action;
+            emp.MaNguoiSD = u.Pub_sNguoiSD;
+            emp.NguoiSD = u.Pub_sTenNguoiSD;
+            emp.IdBa = Idba;
+            emp.LoaiGiayTo = loaiGiayTo;
+            emp.DuongDanFile = DuongDanFile;
+            emp.SoLan = soLan;
+            emp.MaMay = MaMay;
+            emp.NoiDungSD = NoiDung;
+            collection.InsertOne(emp);
+            #endregion
+        }
     }
     public class SignPdfRequest
     {

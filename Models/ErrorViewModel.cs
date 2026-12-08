@@ -28,6 +28,16 @@ namespace Medyx_EMR_BCA.Models
         public string NoiDungSD { get; set; }
         [BsonElement]
         public string MaMay { get; set; }
+        [BsonElement]
+        public string IdBa { get; set; }
+        [BsonElement]
+        public string SoLan { get; set; }
+        [BsonElement]
+        public string DuongDanFile { get; set; }
+        [BsonElement]
+        public string LoaiGiayTo { get; set; }
+        [BsonElement]
+        public string MaNguoiSD { get; set; }
     }
     public class TraceLogSQL
     {
@@ -39,6 +49,11 @@ namespace Medyx_EMR_BCA.Models
         public string NguoiSD { get; set; }
         public string NoiDungSD { get; set; }
         public string MaMay { get; set; }
+        public string IdBa { get; set; }
+        public string SoLan { get; set; }
+        public string DuongDanFile { get; set; }
+        public string LoaiGiayTo { get; set; }
+        public string MaNguoiSD { get; set; }
     }
     public class TraceLogSQLVM
     {
@@ -50,6 +65,11 @@ namespace Medyx_EMR_BCA.Models
         public string NguoiSD { get; set; }
         public string NoiDungSD { get; set; }
         public string MaMay { get; set; }
+        public string IdBa { get; set; }
+        public string SoLan { get; set; }
+        public string DuongDanFile { get; set; }
+        public string LoaiGiayTo { get; set; }
+        public string MaNguoiSD { get; set; }
         public Int32 TotalRows { get; set; }
     }
     public class TraceLogTableName
