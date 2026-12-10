@@ -62,23 +62,28 @@ export default {
         ketQuaDieuTri: [
             {
                 ma: '1',
-                ten:'Khỏi',
+                ten: 'Khỏi',
             },
             {
-                ma:'2',
+                ma: '2',
                 ten: 'Đỡ',
             },
             {
-                ma:'3',
-                ten:'Không thay đổi',
+                ma: '3',
+                ten: 'Không thay đổi',
             },
             {
-                ma:'4',
-                ten:'Nặng hơn',
+                ma: '4',
+                ten: 'Nặng hơn',
             },
             {
-                ma:'5',
-                ten:'Tử Vong'
+                ma: '5',
+                ten: 'Tử Vong'
+            }
+            ,
+            {
+                ma: '6',
+                ten: 'Chuyển viện'
             }
         ],
         giaiPhauBenh: [

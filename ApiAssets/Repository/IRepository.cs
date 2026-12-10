@@ -30,6 +30,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Repository
         void Update(T obj);
         //void MapEntity<Tb>(T entity, Tb obj);
         void Delete(params object[] id);
+        void Delete(T obj);
         void Delete(Action<T> action, params object[] id);
         void Save();
         string GetUser();

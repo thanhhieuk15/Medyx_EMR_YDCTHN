@@ -141,7 +141,7 @@ export default {
       });
       this.files = data.data;
       this.files.forEach((item) => {
-        item.name = item.link.split("\\").at(-1);
+        item.name = item.taiLiieuDinhKem.split("\\").at(-1);
       });
       this.$emit("get-total-files", this.files ? this.files.length : 0);
     },

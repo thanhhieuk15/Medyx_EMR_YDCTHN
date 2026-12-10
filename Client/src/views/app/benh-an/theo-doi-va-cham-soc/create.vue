@@ -34,7 +34,7 @@
             <el-date-picker
               format="dd/MM/yyyy"
               value-format="yyyy-MM-ddTHH:mm:ss"
-              v-model="form.ngayChiDinh"
+              v-model="form.ngayChiDInh"
               placeholder="VD: 09/08/2022"
               size="small"
               style="width: 100%"
@@ -152,11 +152,7 @@
               Tệp đính kèm
             </div>
             <div
-              style="
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-              "
+              style="display: flex; justify-content: space-between; align-items: center"
             >
               <div class="ma-5">
                 <input
@@ -167,10 +163,7 @@
                   multiple
                   @change="handleUpload($event)"
                 />
-                <v-tooltip
-                  bottom
-                  v-if="tienTrinhUpload == 0 || tienTrinhUpload == 100"
-                >
+                <v-tooltip bottom v-if="tienTrinhUpload == 0 || tienTrinhUpload == 100">
                   <template v-slot:activator="{ on, attrs }">
                     <div
                       class="box-file d-flex align-center justify-center flex-column"
@@ -180,9 +173,7 @@
                       v-if="!loading"
                     >
                       <v-icon large color="#8c939d"> mdi-upload </v-icon>
-                      <div style="font-size: 12px" class="mt-1">
-                        Tải lên tập tin
-                      </div>
+                      <div style="font-size: 12px" class="mt-1">Tải lên tập tin</div>
                     </div>
                     <div
                       class="box-file d-flex align-center justify-center mr-6 ml-2"
@@ -201,9 +192,7 @@
                       </v-progress-circular>
                     </div>
                   </template>
-                  <span>{{
-                    !loading ? "Thêm tập tin" : "Đang tải lên..."
-                  }}</span>
+                  <span>{{ !loading ? "Thêm tập tin" : "Đang tải lên..." }}</span>
                 </v-tooltip>
               </div>
               <div style="width: 720px">
@@ -224,9 +213,7 @@
                               dark
                               v-bind="attrs"
                               v-on="on"
-                              @click="
-                                getDownloadFile(item.idba, item.stt, item.name)
-                              "
+                              @click="getDownloadFile(item.idba, item.stt, item.name)"
                             >
                               mdi-download
                             </v-icon>
@@ -250,11 +237,7 @@
                       </div>
                     </div>
                     <div
-                      style="
-                        border-bottom: 0.5px solid #d9d9d9;
-                        width: 100%;
-                        height: 0px;
-                      "
+                      style="border-bottom: 0.5px solid #d9d9d9; width: 100%; height: 0px"
                     ></div>
                   </div>
                 </div>
@@ -295,11 +278,7 @@
 import * as apiNhanVien from "@/api/nhan-vien.js";
 import * as apiKhoa from "@/api/khoa.js";
 
-import {
-  uploadFile,
-  getListFile,
-  downloadFile,
-} from "@/api/file-phi-cau-truc.js";
+import { uploadFile, getListFile, downloadFile } from "@/api/file-phi-cau-truc.js";
 import { saveAs } from "file-saver";
 
 export default {
@@ -325,15 +304,9 @@ export default {
         link: null,
       },
       rules: {
-        khoa: [
-          { required: true, message: "Phải chọn khoa", trigger: "change" },
-        ],
-        maKhoa: [
-          { required: true, message: "Phải chọn khoa", trigger: "change" },
-        ],
-        ketLuan: [
-          { required: true, message: "Phải chọn khoa", trigger: "change" },
-        ],
+        khoa: [{ required: true, message: "Phải chọn khoa", trigger: "change" }],
+        maKhoa: [{ required: true, message: "Phải chọn khoa", trigger: "change" }],
+        ketLuan: [{ required: true, message: "Phải chọn khoa", trigger: "change" }],
       },
     };
   },
@@ -383,11 +356,12 @@ export default {
       const id = window.location.href.split("/").at(-1);
       let data = await getListFile({
         idba: id,
-        loaiTaiLieu: 11,
+        loaiTaiLieu: 19,
       });
       this.files = data.data;
       this.files.forEach((item) => {
-        item.name = item.link.split("\\").at(-1);
+        item.name = item.taiLiieuDinhKem?.split("\\").at(-1) || '';
+
       });
       this.$emit("get-total-files", this.files ? this.files.length : 0);
     },
@@ -403,7 +377,7 @@ export default {
       }
       data.append("file", file[0]);
       data.append("idba", idba);
-      data.append("loaiTaiLieu", 11);
+      data.append("loaiTaiLieu", 19);
 
       if (!isValidate) return;
 

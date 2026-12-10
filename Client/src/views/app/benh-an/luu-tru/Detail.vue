@@ -1,12 +1,8 @@
 <template>
   <AppWrapper :showTenBenhAn="false">
     <v-card height="calc(100% - 105px)" width="100%" class="">
-      <LoaiTaiLieu
-        v-model="loaiTaiLieu"
-        :danhSachLoaiTaiLieu="danhSachLoaiTaiLieu"
-      />
-      <div
-        style="
+      <LoaiTaiLieu v-model="loaiTaiLieu" :danhSachLoaiTaiLieu="danhSachLoaiTaiLieu" />
+      <div style="
           position: absolute;
           top: 0;
           left: 256px;
@@ -14,21 +10,11 @@
           padding: 10px;
           height: 100%;
           overflow-y: auto;
-        "
-      >
-        <ThongTinLuuTru
-          :id="id"
-          :danhSachLoaiTaiLieu="danhSachLoaiTaiLieu"
-          :daLuuTru="daLuuTru"
-          @regenerate="regenerateReport"
-        />
-        <DanhSachTaiLieu
-          ref="danh-sach-tai-lieu"
-          :id="id"
-          :loaiTaiLieu="loaiTaiLieu"
-          :danhSachLoaiTaiLieu="danhSachLoaiTaiLieu"
-          :isGeneratedReport="isGeneratedReport"
-        />
+        ">
+        <ThongTinLuuTru :id="id" :danhSachLoaiTaiLieu="danhSachLoaiTaiLieu" :daLuuTru="daLuuTru"
+          @regenerate="regenerateReport"/>
+        <DanhSachTaiLieu ref="danh-sach-tai-lieu" :id="id" :loaiTaiLieu="loaiTaiLieu"
+          :danhSachLoaiTaiLieu="danhSachLoaiTaiLieu" :isGeneratedReport="isGeneratedReport" />
       </div>
     </v-card>
   </AppWrapper>
@@ -69,6 +55,7 @@ export default {
       if (isGeneratedReport === null) window.location = "/";
       if (!isGeneratedReport) await this.generateReport(this.id);
       this.loaiTaiLieu = this.danhSachLoaiTaiLieu[0].maLoaiTaiLieu;
+     
     },
 
     async generateReport() {
@@ -110,6 +97,7 @@ export default {
 
   created() {
     this.init();
+    
   },
 };
 </script>

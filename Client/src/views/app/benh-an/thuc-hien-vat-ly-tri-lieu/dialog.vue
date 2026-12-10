@@ -21,7 +21,7 @@
       :actions="actions"
       :idba="idba"
       @create="handleCreate"
-      >
+    >
       <!-- @getNgay="getNgayVaoDieuTri" -->
     </form-option>
   </el-dialog>
@@ -58,6 +58,7 @@ export default {
   },
   watch: {},
   async created() {
+  
     // await this.getNgayVaoDieuTri();
   },
   methods: {

@@ -1,14 +1,10 @@
 <template>
   <div class="pt-4">
-    <div style="font-size: 16px; font-weight: bold" class="mb-3 mt-4">
-      C. ĐIỀU TRỊ
-    </div>
+   
     <el-form>
       <v-row>
-         <v-col cols="12" class="padding-cols mt-2 mb-1">
-          <label>I. Y HỌC CỔ TRUYỀN</label>
-        </v-col>
-        <v-col cols="12" class="padding-cols">
+        
+        <!-- <v-col cols="12" class="padding-cols">
           <el-form-item label="1. Pháp điều trị">
             <el-input v-model="form.ppdtyhct" size="small"></el-input>
           </el-form-item>
@@ -31,12 +27,10 @@
           <el-form-item label="Các phương pháp khác:">
             <el-input type="textarea" rows="3" v-model="form.ppkhac"></el-input>
           </el-form-item>
-        </v-col>
+        </v-col> -->
         <v-col cols="12" class="padding-cols mt-4 pt-2 mb-1">
-          <label>II. Y HỌC HIỆN ĐẠI: Hướng điều trị</label>
-          <i class="ml-2"
-            >(Phương pháp điều trị, chế độ dinh dưỡng, chế độ chăm sóc,...)</i
-          >
+          <label> Hướng điều trị</label>
+        
         </v-col>
         <v-col cols="12" class="padding-cols">
           <el-form-item>
@@ -44,7 +38,7 @@
           </el-form-item>
         </v-col>
         <v-col cols="12" class="padding-cols mt-4 pt-2 mb-1">
-          <label>III. DỰ HẬU (TIÊN LƯỢNG)</label>
+          <label>DỰ HẬU (TIÊN LƯỢNG)</label>
         </v-col> 
 
         <v-col cols="12" class="padding-cols">

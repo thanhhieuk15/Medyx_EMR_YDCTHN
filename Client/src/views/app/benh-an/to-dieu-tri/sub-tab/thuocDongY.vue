@@ -405,9 +405,11 @@ export default {
     async getYHCTs() {
       this.form = this.$options.data.call(this).form;
       const { data } = await getYHCT(this.params);
+      console.log(data);
+      
       if (data.length > 0) {
         this.form = Object.assign(this.form, { ...data[0] });
-
+        console.log(this.form );
         this.$refs.table.reset();
       } else {
         this.$refs.table.reset();
@@ -575,6 +577,8 @@ export default {
       if (thuoc) {
         this.listThuoc[0].thuoc.tenTm = thuoc.tenTm;
         this.listThuoc[0].donViTinh.maDvt = thuoc.donViTinh.maDvt;
+        console.log(this.listThuoc);
+        
       }
     },
     handleDelete(index) {

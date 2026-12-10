@@ -16,6 +16,10 @@ namespace Medyx_EMR_BCA.ApiAssets.Dto
         public string SoLo { get; set; }
         public string TocDo { get; set; }
         public bool? Huy { get; set; }
+        public bool? CapCuu { get; set; }
+        public bool? TuTruc { get; set; }
+        public bool? BoSung { get; set; }
+        public bool? PhongMo { get; set; }
         public DateTime? NgayLap { get; set; }
         public DateTime? NgaySd { get; set; }
         public DateTime? NgayHuy { get; set; }

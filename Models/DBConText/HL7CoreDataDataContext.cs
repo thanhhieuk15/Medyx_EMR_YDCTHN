@@ -2462,9 +2462,19 @@ namespace Medyx_EMR_BCA.Models.DBConText
 				//    return "";
 			}
 		}
-		#endregion
-		#region DMKHoa
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name = "dbo.spDMKHOA_GetAll")]
+        #endregion
+        #region DMBA_LoaiBA
+        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "dbo.spDMBA_LoaiBA_GetAll")]
+        public IEnumerable<DMBA_LoaiBA> DMBA_LoaiBAGetAll()
+        {
+            IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+            var list = ((IEnumerable<DMBA_LoaiBA>)(result.ReturnValue));
+            //return ((IEnumerable<DMKhoa>)(result.ReturnValue));
+            return list;
+        }
+        #endregion
+        #region DMKHoa
+        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "dbo.spDMKHOA_GetAll")]
 		public IEnumerable<DMKhoa> DMKhoaGetAll([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Bit")] Boolean qadmin)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), qadmin);

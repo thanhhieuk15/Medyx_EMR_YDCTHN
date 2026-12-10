@@ -23,9 +23,9 @@ const links = [
   { title: "Thông tin bệnh án", url: "/HSBADS/ThongTinBenhAn" },
   //{ title: "Hồ sơ bệnh án", url: "/HSBADS/HoSoBenhAn" },
   { title: "Phiếu khám bệnh vào viện", url: "/HSBADS/PhieuKhamBenhVaoVien" },
-  { title: "Khoa điều trị", url: "/HSBADS/KhoaDieuTri" }, 
+  { title: "Khoa điều trị", url: "/HSBADS/KhoaDieuTri" },
   // { title: "Tờ bệnh án gốc", url: "/HSBADS/HoSoBenhAn" },
-  { title: "Tờ bệnh án", url: "/HSBADS/HoSoBenhAnNoiKhoa"},
+  { title: "Tờ bệnh án", url: "/HSBADS/HoSoBenhAnNoiKhoa" },
   { title: "Tờ điều trị", url: "/HSBADS/ToDieuTri" },
   { title: "Phiếu thử phản ứng thuốc", url: "/HSBADS/PhieuThuPhanUngThuoc" },
   { title: "Phiếu khám chuyên khoa", url: "/HSBADS/PhieuKhamChuyenKhoa" },
@@ -60,6 +60,18 @@ const links = [
     title: "Theo dõi truyền máu",
     url: "/HSBADS/TheoDoiTruyenMau",
   },
+  {
+    title: "Tóm tắt thông qua mổ",
+    url: "/HSBADS/TomTatMo",
+  },
+  {
+    title: "Phiếu đánh giá dinh dưỡng",
+    url: "/HSBADS/PhieuDinhDuong",
+  },
+    {
+    title: "Phiếu bàn giao người bệnh CK",
+    url: "/HSBADS/PhieuBanGiaoNguoiBenhCK",
+  },
   // { title: "Thông tin ra viện", url: "/HSBADS/ThongTinRaVien" },
   { title: "Thông tin tử vong", url: "/HSBADS/ThongTinTuVong" },
   { title: "Tệp tin đính kèm", url: "/HSBADS/UploadFilePhiCauTruc" },
@@ -72,7 +84,7 @@ export default {
   computed: {
     links() {
       return links.map((l) => ({
-        title: l.title, 
+        title: l.title,
         url: l.url + "/" + this.id,
       }));
     },

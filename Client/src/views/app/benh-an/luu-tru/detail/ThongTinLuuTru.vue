@@ -23,9 +23,7 @@
           <el-button type="success" :disabled="daLuuTru" @click="submitForm" size="medium">Lưu trữ</el-button>
           <el-button type="success" @click="submitExport" size="medium">Kết xuất</el-button>
           <el-button type="success" @click="onDownloadFile" size="medium">Tải file đã ký</el-button>
-          <!--<el-button type="primary" @click="onPreviewFile" size="medium">Xem file đã ký</el-button>-->
-                      <el-button type="success" small de depressed class="mr-4" @click="onPreviewFile" :loading="isLoadingPrint"
-            size="medium"> <v-icon small left> mdi-printer </v-icon>Xem file đã ký</el-button>
+          <el-button type="primary" @click="onPreviewFile" size="medium">Xem file đã ký</el-button>
         </v-col>
 
         <!-- <el-form-item>
@@ -131,13 +129,11 @@ export default {
     const userStr = localStorage.getItem("currentUser");
       const user = userStr ? JSON.parse(userStr) : null;
     return {
-        user, // CHÈN THÊM DÒNG NÀY: Để Vue hiểu được "this.user" trong các hàm khác
-      
+
       getNhanVien,
       loading: null,
       daLuuTru: false,
       date: null,
-      isLoadingPrint:false,
       rules: {
         soLuuTru: [
           {
@@ -170,10 +166,8 @@ export default {
       },
     };
   },
-  mounted() {
-      if (this.id) {
-      this.getThongTinLuuTru(); // Gọi hàm lấy dữ liệu từ DB lên form
-    }
+  mounted: {
+
   },
 
   methods: {
@@ -192,7 +186,7 @@ export default {
         for (const field in this.form) {
           this.form[field] = data[field];
         }
-        //this.daLuuTru = true;
+        this.daLuuTru = true;
       } catch (error) {
         console.log(error)
       }
@@ -231,7 +225,6 @@ export default {
     },
     async onPreviewFile() {
       try {
-           this.isLoadingPrint = true;
         const response = await PreviewFile(this.id);
         if (response == undefined) {
           console.error('Không có file đã ký nào');
@@ -244,9 +237,7 @@ export default {
         }
       } catch (error) {
         console.log(error)
-      } finally {
-  this.isLoadingPrint = false;
-}
+      }
     },
     async forceFileDownload(blob, title) {
       const url = window.URL.createObjectURL(blob);

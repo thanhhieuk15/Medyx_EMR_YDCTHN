@@ -1,19 +1,8 @@
 <template>
-  <Crud
-    :fields="fields"
-    :apiCrudFunctions="apiCrudFunctions"
-    :apiCategoryFunctions="apiCategoryFunctions"
-    :disableActions="disableActions"
-    :headerComponent="headerComponent"
-    :permission="permission"
-    :actions="actions"
-    primaryKey="stt"
-    label-width="100px"
-    :hasCheckbox="true"
-    @dataCheck="dataCheck"
-    title="Phiếu theo dõi, chăm sóc"
-    tableHeight="calc(100vh - 400px)"
-  />
+  <Crud :fields="fields" :apiCrudFunctions="apiCrudFunctions" :apiCategoryFunctions="apiCategoryFunctions"
+    :disableActions="disableActions" :headerComponent="headerComponent" :permission="permission" :actions="actions"
+    primaryKey="stt" label-width="100px" :hasCheckbox="true" @dataCheck="dataCheck" title="Phiếu theo dõi, chăm sóc"
+    tableHeight="calc(100vh - 400px)" />
 </template>
 
 <script>
@@ -23,7 +12,8 @@ import {
   index,
   xoaPhieuChamSoc,
   print,
-  printSoDo, printDigitalSig} from "@/api/benh-an-phieu-cham-soc.js";
+  printSoDo, printDigitalSig
+} from "@/api/benh-an-phieu-cham-soc.js";
 import { formatDate, formatDatetime } from "@/utils/formatters";
 export default {
   props: {
@@ -169,13 +159,15 @@ export default {
   },
   methods: {
     async printDigitalSig(item) {
-      const response = await printDigitalSig(this.id, item.stt,item.sttkhoa);
-      if (response && response.data.data) {
-        window.open(response.data.data, "_blank");
-      } else {
-        alert("Không có file đã ký nào!");
+      const response = await printDigitalSig(this.id, item.stt, item.sttkhoa);
+      if (response && response.data) {
+        console.log(response);
+        const file = new Blob([response.data], { type: 'application/pdf' });
+        const fileURL = URL.createObjectURL(file);
+        window.open(fileURL);
+      }else{
+         alert("Không có file đã ký nào!");
         console.log("Không có dữ liệu:", response);
-
       }
     },
     dataCheck(data) {
@@ -198,7 +190,7 @@ export default {
         }
       }
     },
-   
+
   },
 };
 </script>

@@ -1,4 +1,5 @@
-﻿using AutoMapper;
+﻿
+using Medyx_EMR.ApiAssets.Dto;
 using Medyx_EMR_BCA.ApiAssets.Dto;
 using Medyx_EMR_BCA.ApiAssets.Helpers;
 using Medyx_EMR_BCA.ApiAssets.Models;
@@ -7,6 +8,7 @@ using Medyx_EMR_BCA.ApiAssets.QueryParameters;
 using Medyx_EMR_BCA.ApiAssets.Repository;
 using Medyx_EMR_BCA.ApiAssets.ResponseHandler;
 using Medyx_EMR_BCA.ApiAssets.ViewModels;
+using Medyx_EMR_BCA.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -19,10 +21,20 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
 	public class BenhAnPhauThuatService
 	{
 		private IRepository<BenhanPhauThuat> _benhAnPhauThuatRepository = null;
+		private IRepository<Dmkhoa> _dmKhoa = null;
+		private IRepository<DmnhanVien> _dmNhanVien = null;
+		private IRepository<DmchucVu> _dmChucVu = null;
+		private IRepository<BenhAnKhoaDieuTri> _benhAnKhoaDT = null;
+		private IRepository<ThongTinBn> _ThongtinBn = null;
 
 		public BenhAnPhauThuatService(IHttpContextAccessor accessor = null)
 		{
 			_benhAnPhauThuatRepository = new GenericRepository<BenhanPhauThuat>(accessor);
+            _dmKhoa = new GenericRepository<Dmkhoa>(accessor);
+            _dmNhanVien = new GenericRepository<DmnhanVien>(accessor);
+            _dmChucVu = new GenericRepository<DmchucVu>(accessor);
+            _benhAnKhoaDT = new GenericRepository<BenhAnKhoaDieuTri>(accessor);
+            _ThongtinBn = new GenericRepository<ThongTinBn>(accessor);
 		}
 
 		public IQueryable<BenhanPhauThuatDto> Get(BenhanPhauThuatParameters parameters, UserSession user = null)
@@ -99,7 +111,27 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
 			}
 			return query;
 		}
+		public CamKetGayMeHoiSucDto GetInforBenhAn(decimal idba, int stt)
+		{
+			var query = from a in _benhAnPhauThuatRepository.Table
+						where a.Idba == idba && a.Stt == stt
+						join b in _benhAnKhoaDT.Table on a.Sttkhoa equals b.Stt
+						join c in _dmKhoa.Table on b.MaKhoa equals c.MaKhoa
+						join d in _dmNhanVien.Table on a.Bschidinh equals d.MaNv
+						join e in _dmChucVu.Table on d.MaChucVu equals e.MaCv
+						join f in _ThongtinBn.Table on a.MaBn equals f.MaBn
+						select new CamKetGayMeHoiSucDto
+						{
+							ChucDanh = e.TenCv,
+							HoTenBenhNhan = f.HoTen,
+							Khoa = c.TenKhoa,
+							NamSinh = f.NgaySinh,
+							TenBS = d.HoTen
 
+						};
+
+			return query.FirstOrDefault();
+		}
 		public BenhanPhauThuat Detail(decimal idba, int stt)
 		{
 			return _benhAnPhauThuatRepository.GetById(idba, stt);

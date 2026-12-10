@@ -84,6 +84,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
                 SoLuong = x.SoLuong,
                 SoLo = x.SoLo,
                 TocDo = x.TocDo,
+              
                 BschiDinh = new DmnhanVienDto()
                 {
                     MaNv = x.DmBschiDinh.MaNv,
@@ -259,10 +260,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
                         Tuoi = dataBenhAn.BenhNhan.Tuoi.ToString(),
                         GT = dataBenhAn.BenhNhan.GioiTinh == 1 ? "Nam" : "Nữ",
                         Giuong = item.KhoaDieuTri.Buong.TenBuong,
-                        Buong = item.KhoaDieuTri.Buong.TenBuong,
-                        DoiTuong_0 = dataBenhAn?.BenhNhan?.DoiTuong?.MaDt == "3" ? "x" : "",
-                        DoiTuong_1 = dataBenhAn?.BenhNhan?.DoiTuong?.MaDt == "1" ? "x" : "",
-                        DoiTuong_2 = dataBenhAn?.BenhNhan?.DoiTuong?.MaDt == "2" ? "x" : "",
+                        Buong = item.KhoaDieuTri.Buong.TenBuong, 
                         ChanDoan = !String.IsNullOrEmpty(item.KhoaDieuTri.BenhChinh.MaBenh) ? $"{item.KhoaDieuTri.BenhChinh.MaBenh} : {item.KhoaDieuTri.BenhChinh.TenBenh}" : "",
                         DetailTheoDoiTruyenDichPrint = new List<DetailTheoDoiTruyenDichPrint>(){
                             new DetailTheoDoiTruyenDichPrint(){
@@ -336,9 +334,6 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
             public string Giuong { get; set; }
             public string Buong { get; set; }
             public string ChanDoan { get; set; }
-            public string DoiTuong_0 { get; set; }
-            public string DoiTuong_1 { get; set; }
-            public string DoiTuong_2 { get; set; }
             public List<DetailTheoDoiTruyenDichPrint> DetailTheoDoiTruyenDichPrint { get; set; }
         }
     }

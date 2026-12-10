@@ -71,8 +71,8 @@
             </v-col>
             <v-col cols="2" class="padding-cols">
               <el-form-item label="Nhiệt độ (℃):" prop="nhietDo">
-                <el-input type="number" size="mini" v-model="form.nhietDo" :step="0.1"
-                  controls-position="right" style="width: 100%"></el-input>
+                <el-input type="number" size="mini" v-model="form.nhietDo" :step="0.1" controls-position="right"
+                  style="width: 100%"></el-input>
               </el-form-item>
             </v-col>
             <v-col cols="2" class="padding-cols">
@@ -82,14 +82,15 @@
             </v-col>
             <v-col cols="2" class="padding-cols">
               <el-form-item label="Nhịp thở (lần/phút):" prop="nhipTho">
-                <el-input type="number" v-model="form.nhipTho" size="mini" controls-position="right" style="width: 100%">
+                <el-input type="number" v-model="form.nhipTho" size="mini" controls-position="right"
+                  style="width: 100%">
                 </el-input>
               </el-form-item>
             </v-col>
             <v-col cols="2" class="padding-cols">
               <el-form-item label="Cân Nặng (kg):">
-                <el-input type="number" size="mini" v-model="form.canNang" :step="0.1"
-                  controls-position="right" style="width: 100%"></el-input>
+                <el-input type="number" size="mini" v-model="form.canNang" :step="0.1" controls-position="right"
+                  style="width: 100%"></el-input>
               </el-form-item>
             </v-col>
             <v-col cols="2" class="padding-cols">
@@ -160,13 +161,13 @@
         </v-col>
         <v-col cols="12" class="padding-cols">
           <el-form-item label="V. TÓM TẮT KẾT QUẢ CẬN LÂM SÀNG">
-            <el-input v-model="form.tomTatKqcls" type="textarea" rows="4"></el-input>
+            <el-input v-model="form.canLamSang" type="textarea" rows="4"></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="12" class="padding-cols">
           <el-form-item label="VI. CHẨN ĐOÁN"></el-form-item>
         </v-col>
-        <v-col cols="6">
+        <v-col cols="6" class="padding-cols">
           <b>Bệnh chính</b>
           <el-form-item label="Mã bệnh">
             <base-select-async v-model="form.maBenhChinhVv" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -178,7 +179,7 @@
             <el-input v-model="form.tenBenhChinhVv" size="small"></el-input>
           </el-form-item>
         </v-col>
-        <v-col cols="6">
+        <v-col cols="6" class="padding-cols">
           <b>Bệnh kèm theo 1</b>
           <el-form-item label="Mã bệnh">
             <base-select-async v-model="form.maBenhKemVv1" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -190,7 +191,7 @@
             <el-input v-model="form.tenBenhKemVv1" size="small"></el-input>
           </el-form-item>
         </v-col>
-        <!-- <v-col cols="6">
+        <v-col cols="6" class="padding-cols">
           <b>Bệnh kèm theo 2</b>
           <el-form-item label="Mã bệnh">
             <base-select-async v-model="form.maBenhKemVv2" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -202,7 +203,7 @@
             <el-input v-model="form.tenBenhKemVv2" size="small"></el-input>
           </el-form-item>
         </v-col>
-        <v-col cols="6">
+        <v-col cols="6" class="padding-cols">
           <b>Bệnh kèm theo 3</b>
           <el-form-item label="Mã bệnh">
             <base-select-async v-model="form.maBenhKemVv3" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -214,7 +215,7 @@
             <el-input v-model="form.tenBenhKemVv3" size="small"></el-input>
           </el-form-item>
         </v-col>
-        <v-col cols="6">
+        <v-col cols="6" class="padding-cols">
           <b>Bệnh kèm theo 4</b>
           <el-form-item label="Mã bệnh">
             <base-select-async v-model="form.maBenhKemVv4" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -226,7 +227,7 @@
             <el-input v-model="form.tenBenhKemVv4" size="small"></el-input>
           </el-form-item>
         </v-col>
-        <v-col cols="6">
+        <v-col cols="6" class="padding-cols">
           <b>Bệnh kèm theo 5</b>
           <el-form-item label="Mã bệnh">
             <base-select-async v-model="form.maBenhKemVv5" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -238,7 +239,7 @@
             <el-input v-model="form.tenBenhKemVv5" size="small"></el-input>
           </el-form-item>
         </v-col>
-        <v-col cols="6">
+        <v-col cols="6" class="padding-cols">
           <b>Bệnh kèm theo 6</b>
           <el-form-item label="Mã bệnh">
             <base-select-async v-model="form.maBenhKemVv6" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -250,7 +251,7 @@
             <el-input v-model="form.tenBenhKemVv6" size="small"></el-input>
           </el-form-item>
         </v-col>
-        <v-col cols="6">
+        <v-col cols="6" class="padding-cols">
           <b>Bệnh kèm theo 7</b>
           <el-form-item label="Mã bệnh">
             <base-select-async v-model="form.maBenhKemVv7" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -262,7 +263,7 @@
             <el-input v-model="form.tenBenhKemVv7" size="small"></el-input>
           </el-form-item>
         </v-col>
-        <v-col cols="6">
+        <v-col cols="6" class="padding-cols">
           <b>Bệnh kèm theo 8</b>
           <el-form-item label="Mã bệnh">
             <base-select-async v-model="form.maBenhKemVv8" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -274,7 +275,7 @@
             <el-input v-model="form.tenBenhKemVv8" size="small"></el-input>
           </el-form-item>
         </v-col>
-        <v-col cols="6">
+        <v-col cols="6" class="padding-cols">
           <b>Bệnh kèm theo 9</b>
           <el-form-item label="Mã bệnh">
             <base-select-async v-model="form.maBenhKemVv9" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -285,8 +286,8 @@
           <el-form-item label="Tên bệnh">
             <el-input v-model="form.tenBenhKemVv9" size="small"></el-input>
           </el-form-item>
-        </v-col> -->
-        <v-col cols="4" class="padding-cols">
+        </v-col>
+        <v-col cols="6" class="padding-cols">
           <el-form-item label="Bệnh phân biệt:">
             <base-select-async v-model="form.tenBenhPhanBiet" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
               keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" size="small">
@@ -424,7 +425,8 @@ export default {
         tenBenhKemVv8: null,
         maBenhKemVv9: null,
         tenBenhKemVv9: null,
-        isClickBenhKem: false
+        isClickBenhKem: false,
+        canNangNhi: null
       },
       benh_khac: [
         {
@@ -449,7 +451,7 @@ export default {
           validator: checknhipTho,
           trigger: "blur",
         },
-        nhietDo:{
+        nhietDo: {
           validator: checknhietDo,
           trigger: "blur",
         }
@@ -467,11 +469,11 @@ export default {
       },
       deep: true
     },
-    "form.canNang": function (val) {
-      if (val && this.form.chieuCao) {
-        this.form.bmi = (val / ((this.form.chieuCao / 100) * (this.form.chieuCao / 100))).toFixed(2)
-      }
-    },
+    // "form.canNang": function (val) {
+    //   if (val && this.form.chieuCao) {
+    //     this.form.bmi = (val / ((this.form.chieuCao / 100) * (this.form.chieuCao / 100))).toFixed(2)
+    //   }
+    // },
     "form.chieuCao": function (val) {
       if (this.form.canNang && val) {
         this.form.bmi = (this.form.canNang / ((val / 100) * (val / 100))).toFixed(2)
@@ -512,7 +514,11 @@ export default {
       data = await getTienSuBenh(id, { getModelNull: true });
       for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
-          this.form[key] = data.data[key];
+          if (key == "canNang") {
+            this.form.canNangNhi = data.data[key];
+          } else {
+            this.form[key] = data.data[key];
+          }
         }
       }
       data = await getSelectBox({ MaParent: "017" });
@@ -521,13 +527,7 @@ export default {
         this.form.bmi = (this.form.canNang / ((this.form.chieuCao / 100) * (this.form.chieuCao / 100))).toFixed(2)
       }
       data = await getChiTietPhieuKhamVaoVien(id)
-      // console.log(data)
-      if (this.form.lyDoVv == null && data.data) {
-        this.form.lyDoVv = data.data.lyDoVv
-      }
-      if (this.form.canLamSang == null && data.data) {
-        this.form.canLamSang = data.data.tomTatKqcls
-      }
+
     },
     setCheckbox(model, checkBoxArray) {
       if (model) {
@@ -552,14 +552,7 @@ export default {
       })
       this.form.maTienSu = ma;
     },
-    getTenBenhChinhVv(item) {
-      if (item) {
-        this.form.benhChinh.tenBenh = item.tenBenh;
-      }
-      else {
-        this.form.benhChinh.tenBenh = null
-      }
-    },
+
     getTenBenhChinhVv(item) {
       if (item) {
         this.form.benhChinh.tenBenh = item.tenBenh;
@@ -570,99 +563,63 @@ export default {
     },
     getTenBenhKem1Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv1) {
-          this.form.tenBenhKemVv1 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv1 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv1 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv1 = null;
       }
     },
     getTenBenhKem2Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv2) {
-          this.form.tenBenhKemVv2 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv2 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv2 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv2 = null;
       }
     },
     getTenBenhKem3Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv3) {
-          this.form.tenBenhKemVv3 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv3 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv3 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv3 = null;
       }
     },
     getTenBenhKem4Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv4) {
-          this.form.tenBenhKemVv4 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv4 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv4 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv4 = null;
       }
     },
     getTenBenhKem5Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv5) {
-          this.form.tenBenhKemVv5 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv5 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv5 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv5 = null;
       }
     },
     getTenBenhKem6Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv6) {
-          this.form.tenBenhKemVv6 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv6 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv6 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv6 = null;
       }
     },
     getTenBenhKem7Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv7) {
-          this.form.tenBenhKemVv7 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv7 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv7 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv7 = null;
       }
     },
     getTenBenhKem8Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv8) {
-          this.form.tenBenhKemVv8 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv8 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv8 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv8 = null;
       }
     },
     getTenBenhKem9Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv9) {
-          this.form.tenBenhKemVv9 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv9 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv9 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv9 = null;
       }

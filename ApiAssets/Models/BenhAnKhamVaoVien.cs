@@ -24,6 +24,9 @@ namespace Medyx_EMR_BCA.ApiAssets.Models
         public string KhamToanThan { get; set; }
         public int? Mach { get; set; }
         public decimal? NhietDo { get; set; }
+        public decimal? ChieuCao { get; set; }
+        public decimal? CanNang { get; set; }
+        public decimal? BMI { get; set; }
         public string HuyetAp { get; set; }
         public int? NhipTho { get; set; }
         public string CacBoPhan { get; set; }

@@ -186,7 +186,7 @@ namespace Medyx_EMR_BCA.Controllers.API.BenhAns
 					nhietdo = phieukhamvv?.NhietDo,
 					nhiptho = phieukhamvv?.NhipTho,
 					huyetap = phieukhamvv?.HuyetAp,
-					cannang = "",
+					cannang = phieukhamvv?.CanNang.ToString(),
 					cacbophan = phieukhamvv?.CacBoPhan,
 					tomtatlamsan = PrintHelper.RegexStringReplace(phieukhamvv?.TomTatKqcls, " "),
 					chandoanvv = $"{phieukhamvv?.DmChanDoanKkb?.MaBenh} - {phieukhamvv?.DmChanDoanKkb?.TenBenh}" ,

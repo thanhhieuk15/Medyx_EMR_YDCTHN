@@ -50,5 +50,4 @@ export function print(idba, stt) {
 }
 export async function printDigitalSig(idba, stt,sttKhoa) {
   const  paramsd= `${window.origin}/api/benh-an-phac-do-dt/${idba}/${stt}/${sttKhoa}///print-ba-file/${stt}/PhacDoDieuTri.pdf`;
-  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`);
-}
+  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`,{ responseType: 'blob'});}

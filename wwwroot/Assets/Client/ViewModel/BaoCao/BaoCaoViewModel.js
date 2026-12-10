@@ -810,6 +810,11 @@ var BaoCaoViewModel = function () {
         GeneralCategory.LoadDMKhoa('cboKhoa', false, '');
     }
     self.LoadDMKhoa();
+    //Load danh mục loại bệnh án
+    self.LoadDMBA_LoaiBA = function () {
+        GeneralCategory.LoadDMBA_LoaiBA('cboLoaiBA', '');
+    }
+    self.LoadDMBA_LoaiBA();
     //tạo combo loại báo cáo
     var data = [
         { id: 0, text: 'Danh sách hồ sơ bệnh án ' },

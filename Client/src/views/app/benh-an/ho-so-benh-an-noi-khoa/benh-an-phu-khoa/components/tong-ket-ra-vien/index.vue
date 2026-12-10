@@ -1,28 +1,38 @@
 <template>
   <div>
-    <div style="width: 100%; font-size: 18px; font-weight: bold" class="d-flex justify-center">
+    <div
+      style="width: 100%; font-size: 18px; font-weight: bold"
+      class="d-flex justify-center"
+    >
       TỔNG KẾT RA VIỆN
     </div>
     <el-form>
       <v-row>
         <v-col cols="12" class="padding-cols">
           <el-form-item label="1. Quá trình bệnh lý và diễn biến lâm sàng">
-            <el-input type="textarea" :rows="2" size="small" v-model="form.quaTrinhBenhLy"></el-input>
+            <el-input
+              type="textarea"
+              :rows="2"
+              size="small"
+              v-model="form.quaTrinhBenhLy"
+            ></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="12" class="padding-cols">
-          <el-form-item label="2.Tóm tắt kết quả xét nghiệm cận lâm sàng có giá trị chẩn đoán">
+          <el-form-item
+            label="2.Tóm tắt kết quả xét nghiệm cận lâm sàng có giá trị chẩn đoán"
+          >
             <el-input size="small" v-model="form.tomTatKetQuaCls"></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="12" class="padding-cols">
           <el-form-item label="3. Phương pháp điều trị">
-            <el-input size="small" v-model="form.phuongPhapDT"></el-input>
+            <el-input size="small" v-model="form.ppdttheoYhhd"></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="6">
           <el-form-item label="Thủ thuật">
-            <el-radio-group v-model="form.thuThuatYhhd" style="width: 100%">
+            <el-radio-group v-model="form2.thuThuatYhhd" style="width: 100%">
               <el-radio :label="1">Có</el-radio>
               <el-radio :label="2">Không</el-radio>
             </el-radio-group>
@@ -30,7 +40,7 @@
         </v-col>
         <v-col cols="6">
           <el-form-item label="Phẫu thuật">
-            <el-radio-group v-model="form.phauThuatYhhd" style="width: 100%">
+            <el-radio-group v-model="form2.phauThuatYhhd" style="width: 100%">
               <el-radio :label="1">Có</el-radio>
               <el-radio :label="2">Không</el-radio>
             </el-radio-group>
@@ -53,25 +63,45 @@
         </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Số tờ X-Quang">
-            <el-input-number style="width: 100%" size="small" controls-position="right" v-model="form.soToXquang">
+            <el-input-number
+              style="width: 100%"
+              size="small"
+              controls-position="right"
+              v-model="form.soToXquang"
+            >
             </el-input-number>
           </el-form-item>
         </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Số tờ CT Scanner">
-            <el-input-number style="width: 100%" size="small" controls-position="right" v-model="form.soToCt">
+            <el-input-number
+              style="width: 100%"
+              size="small"
+              controls-position="right"
+              v-model="form.soToCt"
+            >
             </el-input-number>
           </el-form-item>
         </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Số tờ siêu âm">
-            <el-input-number style="width: 100%" size="small" controls-position="right" v-model="form.soToSa">
+            <el-input-number
+              style="width: 100%"
+              size="small"
+              controls-position="right"
+              v-model="form.soToSa"
+            >
             </el-input-number>
           </el-form-item>
         </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Số tờ xét nghiệm">
-            <el-input-number style="width: 100%" size="small" controls-position="right" v-model="form.soToXn">
+            <el-input-number
+              style="width: 100%"
+              size="small"
+              controls-position="right"
+              v-model="form.soToXn"
+            >
             </el-input-number>
           </el-form-item>
         </v-col>
@@ -82,42 +112,76 @@
         </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Số tờ khác">
-            <el-input-number style="width: 100%" size="small" controls-position="right" v-model="form.soToKhac">
+            <el-input-number
+              style="width: 100%"
+              size="small"
+              controls-position="right"
+              v-model="form.soToKhac"
+            >
             </el-input-number>
           </el-form-item>
         </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Số tờ toàn bộ hồ sơ">
-            <el-input-number style="width: 100%" size="small" controls-position="right" v-model="form.soToToanBoHs">
+            <el-input-number
+              style="width: 100%"
+              size="small"
+              controls-position="right"
+              v-model="form.soToToanBoHs"
+            >
             </el-input-number>
           </el-form-item>
         </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Người giao hồ sơ">
-            <base-select-async v-model="form.nguoiGiaoHs" placeholder="Tìm kiếm theo tên"
-              :label="(item) => `${item.hoTen} - ${item.maNv} - ${item.khoa.tenKhoa}`" keyValue="maNv"
-              :apiFunc="getNhanVien" style="width: 100%" size="small"></base-select-async>
+            <base-select-async
+              v-model="form.nguoiGiaoHs"
+              placeholder="Tìm kiếm theo tên"
+              :label="(item) => `${item.hoTen} - ${item.maNv} - ${item.khoa.tenKhoa}`"
+              keyValue="maNv"
+              :apiFunc="getNhanVien"
+              style="width: 100%"
+              size="small"
+            ></base-select-async>
           </el-form-item>
         </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Người nhận hồ sơ">
-            <base-select-async v-model="form.nguoiNhanHs" placeholder="Tìm kiếm theo tên"
-              :label="(item) => `${item.hoTen} - ${item.maNv} - ${item.khoa.tenKhoa}`" keyValue="maNv"
-              :apiFunc="getNhanVien" style="width: 100%" size="small"></base-select-async>
+            <base-select-async
+              v-model="form.nguoiNhanHs"
+              placeholder="Tìm kiếm theo tên"
+              :label="(item) => `${item.hoTen} - ${item.maNv} - ${item.khoa.tenKhoa}`"
+              keyValue="maNv"
+              :apiFunc="getNhanVien"
+              style="width: 100%"
+              size="small"
+            ></base-select-async>
           </el-form-item>
         </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Ngày tháng năm ký">
-            <el-date-picker type="datetime" style="width: 100%" size="small" v-model="form.ngayKy"
-              format="dd/mm/yyyy HH:mm:ss" value-format="yyyy-MM-ddTHH:mm:ss"
-              placeholder="dd/mm/yyyy HH:mm"></el-date-picker>
+            <el-date-picker
+              type="datetime"
+              style="width: 100%"
+              size="small"
+              v-model="form.ngayKy"
+              format="dd/mm/yyyy HH:mm:ss"
+              value-format="yyyy-MM-ddTHH:mm:ss"
+              placeholder="dd/mm/yyyy HH:mm"
+            ></el-date-picker>
           </el-form-item>
         </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Bác sĩ điều trị">
-            <base-select-async v-model="form.bsdieuTri" placeholder="Tìm kiếm theo tên"
-              :label="(item) => `${item.hoTen} - ${item.maNv} - ${item.khoa.tenKhoa}`" keyValue="maNv"
-              :apiFunc="getNhanVien" style="width: 100%" size="small"></base-select-async>
+            <base-select-async
+              v-model="form.bsdieuTri"
+              placeholder="Tìm kiếm theo tên"
+              :label="(item) => `${item.hoTen} - ${item.maNv} - ${item.khoa.tenKhoa}`"
+              keyValue="maNv"
+              :apiFunc="getNhanVien"
+              style="width: 100%"
+              size="small"
+            ></base-select-async>
           </el-form-item>
         </v-col>
       </v-row>
@@ -129,8 +193,8 @@
 import * as apiNhanVien from "@/api/nhan-vien.js";
 import * as apiBenhTat from "@/api/benh-tat.js";
 import * as apiBenhTatCT from "@/api/benh-tat-yhct.js";
-import { getSelectBox } from '@/api/danh-muc.js';
-import store from '@/store'
+import { getSelectBox } from "@/api/danh-muc.js";
+import store from "@/store";
 import PhauThuatPhieuPttt from "./phauThuatPhieuPttt.vue";
 import {
   chiTietToBenhAn,
@@ -142,7 +206,7 @@ import {
 } from "@/api/benh-an.js";
 export default {
   components: {
-    PhauThuatPhieuPttt
+    PhauThuatPhieuPttt,
   },
   data: () => ({
     ketQuaDieuTri: [
@@ -160,12 +224,12 @@ export default {
       },
       {
         ma: "130004",
-        ten: "Nặng hơn"
+        ten: "Nặng hơn",
       },
       {
         ma: "130005",
-        ten: "Tử vong"
-      }
+        ten: "Tử vong",
+      },
     ],
     form: {
       ppdttheoYhct: null,
@@ -189,7 +253,6 @@ export default {
       kqdt: null,
       huongDt: null,
       phuongPhapDT: null,
-
     },
     form2: {
       thuThuatYhhd: null,
@@ -290,44 +353,48 @@ export default {
         maBenh: null,
         tenBenh: null,
       },
-      isClickBenhKem: false
-
-    }
+      isClickBenhKem: false,
+    },
   }),
   mounted() {
     this.getData();
     this.getKetQuaDieuTri();
-    console.log(this.form2)
   },
   watch: {
     form: {
       handler(val) {
-        this.form.soToToanBoHs = this.form.soToXquang + this.form.soToCt + this.form.soToKhac + this.form.soToMri + this.form.soToSa + this.form.soToXn
-        this.$emit('get-tongKetRaVien', val)
+        this.form.soToToanBoHs =
+          this.form.soToXquang +
+          this.form.soToCt +
+          this.form.soToKhac +
+          this.form.soToMri +
+          this.form.soToSa +
+          this.form.soToXn;
+        this.$emit("get-tongKetRaVien", val);
       },
-      deep: true
+      deep: true,
     },
     form2: {
       handler(val) {
-        store.dispatch("hosobenhan/setTongKetRaVien", val)
+        store.dispatch("hosobenhan/setTongKetRaVien", val);
       },
-      deep: true
+      deep: true,
     },
     CHANDOAN: {
       handler(val) {
         for (let key in this.form2) {
           if (val && val.hasOwnProperty(key)) {
-            this.form2[key] = val[key]
+            this.form2[key] = val[key];
           }
         }
       },
-      deep: true
+      deep: true,
     },
   },
   computed: {
     CHANDOAN() {
-      return this.$store.state.hosobenhan.dataChanDoan
-    }
+      return this.$store.state.hosobenhan.dataChanDoan;
+    },
   },
   methods: {
     onChangeBenhKem() {
@@ -335,23 +402,23 @@ export default {
     },
     async getData() {
       const id = window.location.href.split("/").at(-1);
-      let data = await getTongKetBenhAn(id)
+      let data = await getTongKetBenhAn(id);
       for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
-          this.form[key] = data.data[key]
+          this.form[key] = data.data[key];
         }
       }
       data = await chiTietToBenhAn(id);
       for (let key in this.form2) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
-          this.form2[key] = data.data[key]
+          this.form2[key] = data.data[key];
         }
       }
       data = await getKhoaDieuTri({ idba: id, forSelect: true });
       data = data && data.data ? data.data[0] : null;
       for (let key in this.form2) {
         if (data && data.hasOwnProperty(key)) {
-          this.form2[key] = data[key]
+          this.form2[key] = data[key];
         }
       }
     },
@@ -365,15 +432,14 @@ export default {
       return await apiBenhTatCT.index(params);
     },
     async getKetQuaDieuTri() {
-      let data = await getSelectBox({ MaParent: '130' });
-      this.ketQuaDieuTri = data.data
+      let data = await getSelectBox({ MaParent: "130" });
+      this.ketQuaDieuTri = data.data;
     },
     getTenBenhChinhVv(item) {
       if (item) {
         this.form2.benhChinh.tenBenh = item.tenBenh;
-      }
-      else {
-        this.form2.benhChinh.tenBenh = null
+      } else {
+        this.form2.benhChinh.tenBenh = null;
       }
     },
     getTenBenhKem1Vv(item) {
@@ -478,17 +544,15 @@ export default {
     getTenBenhChinhRv(item) {
       if (item) {
         this.form2.tenBenhChinhRv = item.tenBenh;
-      }
-      else {
-        this.form2.tenBenhChinhRv = null
+      } else {
+        this.form2.tenBenhChinhRv = null;
       }
     },
     getTenBenhChinhRvyhct(item) {
       if (item) {
         this.form2.tenBenhChinhRvyhct = item.tenBenhBhyt;
-      }
-      else {
-        this.form2.tenBenhChinhRvyhct = null
+      } else {
+        this.form2.tenBenhChinhRvyhct = null;
       }
     },
     getTenBenhKemRv1(item) {
@@ -694,9 +758,8 @@ export default {
     getTenBenhChinhVvyhct(item) {
       if (item) {
         this.form2.tenBenhChinhVvyhct = item.tenBenhBhyt;
-      }
-      else {
-        this.form2.tenBenhChinhVvyhct = null
+      } else {
+        this.form2.tenBenhChinhVvyhct = null;
       }
     },
     getTenBenhKemVv1yhct(item) {
@@ -798,7 +861,7 @@ export default {
         this.form2.tenBenhKemVv9yhct = null;
       }
     },
-  }
+  },
 };
 </script>
 

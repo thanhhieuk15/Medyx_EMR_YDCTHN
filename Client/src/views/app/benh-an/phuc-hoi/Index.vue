@@ -1,21 +1,8 @@
 <template>
-  <app-wrapper
-    :benhAn="false"
-    :showTenBenhAn="false"
-    :showThongTinChungBenhAn="false"
-  >
-    <Crud
-      :fields="fields"
-      :apiCrudFunctions="apiCrudFunctions"
-      :apiCategoryFunctions="apiCategoryFunctions"
-      :actions="actions"
-      :disableActions="disableActions"
-      primaryKey="idba"
-      label-width="100px"
-      tableHeight="calc(100vh - 365px)"
-      title="Lưu trữ bệnh án"
-      :wrapper="false"
-    />
+  <app-wrapper :benhAn="false" :showTenBenhAn="false" :showThongTinChungBenhAn="false">
+    <Crud :fields="fields" :apiCrudFunctions="apiCrudFunctions" :apiCategoryFunctions="apiCategoryFunctions"
+      :actions="actions" :disableActions="disableActions" primaryKey="idba" label-width="100px"
+      tableHeight="calc(100vh - 365px)" title="Lưu trữ bệnh án" :wrapper="false" />
   </app-wrapper>
 </template>
 
@@ -42,11 +29,12 @@ export default {
           placeholder: "Loại bệnh án",
         },
       },
+
       {
         text: "Khoa phòng",
         hidden: true,
         filter: {
-          value: "maKhoa",
+          value: "maKhoaHT",
           default: null,
           type: "select",
           useCategory: "khoa",
@@ -60,7 +48,7 @@ export default {
         filter: {
           value: "tuNgayVaoVien",
           default: vm.startMonth(),
-          type: "datetime",
+          type: "date",
           placeholder: "Ngày vào viện từ ngày",
         },
       },
@@ -70,7 +58,7 @@ export default {
         filter: {
           value: "denNgayVaoVien",
           default: vm.currenTime(),
-          type: "datetime",
+          type: "date",
           placeholder: "Ngày vào viện đến ngày",
         },
       },
@@ -80,7 +68,7 @@ export default {
         filter: {
           value: "tuNgayRaVien",
           default: null,
-          type: "datetime",
+          type: "date",
           placeholder: "Ngày ra viện từ ngày",
         },
       },
@@ -90,8 +78,55 @@ export default {
         filter: {
           value: "denNgayRaVien",
           default: null,
-          type: "datetime",
+          type: "date",
           placeholder: "Ngày ra viện đến ngày",
+        },
+      },
+      {
+        text: "Họ tên người bệnh",
+        hidden: true,
+        filter: {
+          value: "tenBenhNhan",
+          default: null,
+          type: "text",
+          placeholder: "Họ tên người bệnh",
+        },
+      },
+      {
+        text: "Số vào viện",
+        hidden: true,
+        filter: {
+          value: "soVaoVien",
+          default: null,
+          type: "text",
+          placeholder: "Số vào viện",
+        },
+      },  
+      {
+        text: "PLBN",
+        hidden: true,
+        filter: {
+          value: "plbn",
+          default: null,
+          type: "select",
+          useCategory: "plbn",
+          multiple: true,
+          placeholder: "PLBN",
+          options: [
+            { label: "TNTT", value: "TNTT" },
+          ],
+        },
+      },
+        {
+        text: "Kết quả điều trị",
+        hidden: true,
+        filter: {
+          value: "kqdt",
+          default: null,
+          type: "select",
+          useCategory: "ketQuaDieuTri",
+          multiple: true,
+          placeholder: "Kết quả điều trị",
         },
       },
       //end
@@ -103,7 +138,14 @@ export default {
         sortable: true,
         searchValue: "soLuuTru",
         formatter: null,
-        filter: null,
+        filter: {
+          value: "soLuuTru",
+          default: null,
+          type: "text",
+          useCategory: "soLuuTru",
+          multiple: true,
+          placeholder: "Số lưu trữ",
+        },
         align: "center",
       },
       {
@@ -136,6 +178,17 @@ export default {
         filter: null,
       },
       {
+        text: "Tên bệnh án",
+        value: "loaiBenhAn.tenLoaiBa",
+        type: "text",
+        width: 110,
+        sortable: false,
+        searchValue: "loaiBenhAn",
+        formatter: null,
+        filter: null,
+      },
+
+      {
         text: "Mã người bệnh",
         value: "benhNhan.maBn",
         width: 140,
@@ -150,6 +203,16 @@ export default {
         width: 160,
         sortable: true,
         searchValue: "tenBenhNhan",
+        formatter: null,
+        filter: null,
+      },
+      {
+        text: "PLBN",
+        value: "plbn",
+        type: "text",
+        width: 100,
+        sortable: false,
+        searchValue: "plbn",
         formatter: null,
         filter: null,
       },
@@ -213,6 +276,16 @@ export default {
         filter: null,
       },
       {
+        text: "Khoa hiện tại",
+        value: "khoaHT.tenKhoa",
+        width: 200,
+        sortable: true,
+        searchValue: "tenKhoa",
+        formatter: null,
+        filter: null,
+
+      },
+      {
         text: "Số buồng",
         value: "buong.tenBuong",
         width: 110,
@@ -260,11 +333,9 @@ export default {
         searchValue: "diaChiBenhNhan",
         filter: null,
         formatter: function (_, __, value) {
-          return `${value.soNha}, ${
-            value.quanHuyen ? value.quanHuyen.tenQh : ""
-          }, ${value.tinh ? value.tinh.tenTinh : ""}, ${
-            value.quocGia ? value.quocGia.tenQg : ""
-          }`;
+          return `${value.soNha}, ${value.quanHuyen ? value.quanHuyen.tenQh : ""
+            }, ${value.tinh ? value.tinh.tenTinh : ""}, ${value.quocGia ? value.quocGia.tenQg : ""
+            }`;
         },
       },
       {
@@ -342,6 +413,45 @@ export default {
         valueField: "maKhoa",
         codeField: "tenKhoa",
       },
+        ketQuaDieuTri: {
+        func: async () => ({
+          data: [{
+            ma: '1',
+            ten: 'Khỏi',
+          },
+          {
+            ma: '2',
+            ten: 'Đỡ',
+          },
+          {
+            ma: '3',
+            ten: 'Không thay đổi',
+          },
+          {
+            ma: '4',
+            ten: 'Nặng hơn',
+          },
+          {
+            ma: '5',
+            ten: 'Tử Vong'
+          }
+            ,
+          {
+            ma: '6',
+            ten: 'Chuyển viện'
+          }]
+        }),
+
+        textField: "ten",
+        valueField: "ma",
+      },
+      plbn: {
+        func: async () => ({
+          data: [{ label: "TNTT", value: "TNTT" }]
+        }),
+        textField: "label",
+        valueField: "value",
+      },
       xacNhanLuuTru: {
         func: () =>
           Promise.resolve({
@@ -375,16 +485,13 @@ export default {
           1,
           0,
           0
-        ).toLocaleDateString("en-CA") +
-        " " +
-        "00:00:00"
+        ).toLocaleDateString("en-CA") 
       );
     },
     currenTime() {
       return (
-        new Date().toLocaleDateString("en-CA") +
-        " " +
-        new Date().toLocaleTimeString("en-GB")
+        new Date().toLocaleDateString("en-CA")
+        
       );
     },
   },

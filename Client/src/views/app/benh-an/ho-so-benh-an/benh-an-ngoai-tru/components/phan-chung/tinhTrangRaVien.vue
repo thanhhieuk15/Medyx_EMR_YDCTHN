@@ -8,12 +8,8 @@
         <v-col cols="6" class="padding-cols">
           <el-form-item label="Kết quả điều trị">
             <el-select v-model="form.kqdt" style="width: 100%" size="small">
-              <el-option
-                v-for="(item, index) in ketQuaDieuTri"
-                :key="index"
-                :value="item.ma"
-                :label="item.ten"
-              ></el-option>
+              <el-option v-for="(item, index) in ketQuaDieuTri" :key="index" :value="item.ma"
+                :label="item.ten"></el-option>
             </el-select>
           </el-form-item>
         </v-col>
@@ -32,25 +28,30 @@ export default {
     },
     ketQuaDieuTri: [
       {
-        ma: "1",
-        ten: "Khỏi",
+        ma: '1',
+        ten: 'Khỏi',
       },
       {
-        ma: "2",
-        ten: "Đỡ",
+        ma: '2',
+        ten: 'Đỡ',
       },
       {
-        ma: "3",
-        ten: "Không thay đổi",
+        ma: '3',
+        ten: 'Không thay đổi',
       },
       {
-        ma: "4",
-        ten: "Nặng hơn",
+        ma: '4',
+        ten: 'Nặng hơn',
       },
       {
-        ma: "5",
-        ten: "Tử Vong",
-      },
+        ma: '5',
+        ten: 'Tử Vong'
+      }
+      ,
+      {
+        ma: '6',
+        ten: 'Chuyển viện'
+      }
     ],
   }),
   methods: {},

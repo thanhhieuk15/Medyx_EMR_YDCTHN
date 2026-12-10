@@ -111,7 +111,7 @@ export default {
 
     async handlePrint(item) {
       // api function open new tab handledowload
-      await this.print(...item[this.primaryKey].split("."));
+      await this.print(...item[this.primaryKey].split("."),item);
     },
     async handlePrintDigitalSig(row) {
       // api function open new tab handledowload
@@ -134,13 +134,15 @@ export default {
       });
     },
     goToDetailPage(url, row) {
+      console.log(url);
+      
       const paths = url.split("/");
       for (const idx in paths) {
         if (paths[idx].startsWith(":")) paths[idx] = row[paths[idx].substr(1)];
-        console.log(paths[idx])
+           console.log(paths[idx]);
       }
       const newUrl = paths.join("/");
-      console.log(newUrl)
+       console.log(newUrl);
       // window.location = paths.join("/");
       window.open(newUrl, "_blank");
     },

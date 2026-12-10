@@ -4,6 +4,7 @@ using Medyx_EMR_BCA.ApiAssets.Models;
 using Medyx_EMR_BCA.ApiAssets.Repository;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
+//using System.Web.Http;
 
 namespace Medyx_EMR_BCA.Controllers.API
 {

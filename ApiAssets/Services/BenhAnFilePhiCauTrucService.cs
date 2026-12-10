@@ -131,7 +131,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
                 LoaiTaiLieu = info.LoaiTaiLieu,
                 MaBa = benhAn.MaBa,
                 MaBn = benhAn.MaBn,
-                Link = uploadResult.Link,
+                TaiLiieuDinhKem = uploadResult.Link,
                 Stt = Convert.ToBoolean(query.Count()) ? query.Max(x => x.Stt) + 1 : 1,
                 Sttdv = info.Sttdv
             });
@@ -143,6 +143,10 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
             //permission
             PermissionThrowHelper.GetBenhAnAndCheckPermission(idba);      
             _benhAnFilePhiCauTrucRepository.Delete(idba,stt, loaiTaiLieu);
+        }
+        public BenhAnFilePhiCauTruc GetByIdBySTT(decimal idba, int stt)
+        {
+           return _benhAnFilePhiCauTrucRepository._context.BenhAnFilePhiCauTruc.Where(x=>x.Idba == idba && x.Stt == stt).FirstOrDefault();
         }
 
         private BenhAnFilePhiCauTrucDmbaLoaiTaiLieuDichVuDto GetDichVu(BenhAnFilePhiCauTruc benhAnFilePhiCauTruc)

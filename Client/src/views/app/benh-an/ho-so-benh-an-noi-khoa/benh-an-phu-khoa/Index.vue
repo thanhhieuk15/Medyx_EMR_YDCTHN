@@ -1,114 +1,5 @@
 <template>
-  <!-- <app-wrapper :showThongTinChungBenhAn="false">
-    <div class="d-flex flex-column align-center" style="background: #f8f9f9; position: relative">
-      <div class="menu-top">
-        <div class="d-flex justify-space-around align-center" style="
-             max-width: 1080px;
-             width: 100%;
-             border-bottom: 2px solid #497caf;
-             height: 100%;">
-          <div style="flex: 1">
-            <div style="font-size: 20px; font-weight: bold">Tờ bệnh án</div>
-            <div class="mt-1" style="font-style: italic">
-              Thông tin chi tiết tờ bệnh án
-            </div>
-          </div>
 
-          <div class="d-flex">
-
-            <v-btn color="primary" @click="handlePrint1" class="mr-4" small de depressed
-              :disabled="!disableActions.export" :loading="isLoadingPrint1">
-              <v-icon small left> mdi-printer </v-icon>In phần 1
-            </v-btn>
-
-            <v-btn color="primary" @click="handlePrint2" class="mr-4" small de depressed
-              :disabled="!disableActions.export" :loading="isLoadingPrint2">
-              <v-icon small left> mdi-printer </v-icon>In phần 2
-            </v-btn>
-
-            <v-btn color="primary" @click="handlePrint3" class="mr-4" small de depressed
-              :disabled="!disableActions.export" :loading="isLoadingPrint3">
-              <v-icon small left> mdi-printer </v-icon>In phần 3
-            </v-btn>
-            <v-btn color="primary" @click="updateData" small depressed :disabled="!disableActions.export"
-              :loading="isLoading">
-              <v-icon small left> mdi-pencil </v-icon>Cập nhật
-            </v-btn>
-            <v-btn small @click="exit" class="ml-2" color="primary"><v-icon>mdi-exit-to-app</v-icon> Thoát(F10)</v-btn>
-          </div>
-        </div>
-      </div>
-
-      <div class="menu-top ">
-        <div class="d-flex justify-space-around align-center" style="
-             max-width: 1080px;
-             width: 100%;
-             border-bottom: 2px solid #497caf;
-             height: 100%;
-           ">
-
-
-          <div class="d-flex">
-
-
-         
-            <v-btn color="primary" @click="handleSign1" class="mr-4" small de depressed
-              :disabled="!disableActions.export" :loading="isLoading1">
-              <v-icon small left> mdi-printer </v-icon>Ký phần 1
-            </v-btn>
-            <v-btn color="primary" @click="handleSign2" class="mr-4" small de depressed
-              :disabled="!disableActions.export" :loading="isLoading2">
-              <v-icon small left> mdi-printer </v-icon>Ký phần 2
-            </v-btn>
-
-
-            <v-btn color="primary" @click="handleSign3" class="mr-4" small de depressed
-              :disabled="!disableActions.export" :loading="isLoading3">
-              <v-icon small left> mdi-printer </v-icon>Ký phần 3
-            </v-btn>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="side-content pb-4 mt-4" style="flex: 1">
-        <div class="pa-4" style="flex: 1">
-          <div class="mb-6">
-            <TieuDe :thongTinChung="thongTinChung" />
-          </div>
-          <div class="mb-6" id="phan-chung">
-            <PhanChung :thongTinChung="thongTinChung" v-intersect="scrollPhanChung"
-              @get-ThongTinBenhAn="getThongTinBenhAn" />
-          </div>
-          <div class="mb-6 mt-6 pt-6" id="benh-an" v-intersect="scrollBenhAn">
-            <BanhAn @get-benhAn="getBenhAn" />
-          </div>
-          <div class="mt-6 pt-6" id="tong-ket" v-intersect="scrollTongKet">
-            <TongKetRaVien @get-tongKetRaVien="getTongKetRaVien" />
-          </div>
-          <div class="mt-6 pt-6" id="file-dinh-kem" v-intersect="scrollTapTin">
-            <TapTinDinhKem @get-total-files="getTotalFile" />
-          </div>
-        </div>
-      </div>
-      <div class="d-flex justify-center bottom-side-benh-an">
-        <div class="title-tab d-flex mt-2 px-4" v-for="item in tabs" :key="item.index" @click="scrollToElement(item)"
-          :style="{
-            'border-bottom': item.index == tabView ? '4px solid #2980b9' : '',
-          }">
-          <div class="d-flex align-center" style="height: 100%"
-            :style="{ color: item.index == tabView ? '#2980B9' : '' }">
-            <v-badge color="red" :content="tongFile" v-if="item.bage" small
-              :dot="tongFile && tongFile > 0 ? false : true">
-              <div class="">{{ item.name }}</div>
-            </v-badge>
-            <div v-else>{{ item.name }}</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </app-wrapper> -->
 
 
   <app-wrapper :showThongTinChungBenhAn="false">
@@ -142,22 +33,6 @@
               :disabled="!disableActions.export" :loading="isLoadingPrint3">
               <v-icon small left> mdi-printer </v-icon>In phần 3
             </v-btn>
-
-            <!-- <v-btn
-              color="primary"
-              @click="handlePrint"
-              class="mr-4"
-              small
-              de
-              depressed
-              :disabled="!disableActions.export"
-            >
-              <v-icon small left> mdi-printer </v-icon>In phiếu
-            </v-btn> -->
-
-            <!-- <v-btn color="primary" @click="viewPdf" class="mr-4" small de depressed :disabled="!disableActions.export">
-              <v-icon small left> mdi-printer </v-icon>Xem file đã ký
-            </v-btn> -->
             <v-btn color="primary" @click="updateData" small depressed :disabled="!disableActions.export"
               :loading="isLoading">
               <v-icon small left> mdi-pencil </v-icon>Cập nhật
@@ -177,12 +52,6 @@
 
 
           <div class="d-flex">
-
-
-            <!-- <v-btn color="primary" @click="handleSign1Fake" class="mr-4" small de depressed
-              :disabled="!disableActions.export">
-              <v-icon small left> mdi-printer </v-icon>Ký phần 1(*)
-            </v-btn> -->
             <v-btn color="primary" @click="handleSign1" class="mr-4" small de depressed
               :disabled="!disableActions.export" :loading="isLoading1">
               <v-icon small left> mdi-printer </v-icon>Ký phần 1
@@ -198,8 +67,8 @@
               <v-icon small left> mdi-printer </v-icon>Ký phần 3
             </v-btn>
             <!-- <v-btn color="primary" small de depressed class="mr-4" @click="onDownloadFile" size="medium"> <v-icon small left> mdi-printer </v-icon>Tải file đã ký</v-btn> -->
-            <v-btn color="primary" small de depressed class="mr-4" @click="onPreviewFile" size="medium"> <v-icon small
-                left> mdi-printer </v-icon>Xem file đã ký</v-btn>
+            <v-btn color="primary" small de depressed class="mr-4" @click="onPreviewFile" :loading="isLoadingPrint"
+              size="medium"> <v-icon small left> mdi-printer </v-icon>Xem file đã ký</v-btn>
 
             <!-- <v-btn
               color="primary"
@@ -265,7 +134,7 @@ import BanhAn from "./components/benh-an/index.vue";
 import TongKetRaVien from "./components/tong-ket-ra-vien/index.vue";
 import TapTinDinhKem from "./components/tap-tin/Index.vue";
 import { update, printBa, printBa1, printBa2, printBa3 } from "@/api/benh-an.js";
-
+import { DownloadFile, PreviewFile } from "@/api/tap-tin-dinh-kem.js"
 export default {
   props: ['disableActions'],
   components: {
@@ -284,6 +153,7 @@ export default {
       isLoadingPrint1: false,
       isLoadingPrint2: false,
       isLoadingPrint3: false,
+      isLoadingPrint: false,
       form: {
         benhAn: null,
         benhAnKhamYhct: null,
@@ -341,6 +211,25 @@ export default {
   },
 
   methods: {
+    async onPreviewFile() {
+      try {
+        this.isLoadingPrint = true;
+        const response = await PreviewFile(this.idba);
+        if (response == undefined) {
+          alert('Không có file đã ký nào');
+        } else {
+          window.open(
+            `${window.origin}/api/benh-an/xuat-file-Da-Ky/${this.idba}`,
+            "_blank"
+          );
+        }
+
+      } catch (error) {
+        console.log(error)
+      } finally {
+        this.isLoadingPrint = false;
+      }
+    },
     handlerKeyPress(e) {
       if (e.key == 'F10') {
         location.href = `${window.origin}/HSBADS/Index`;
@@ -421,14 +310,14 @@ export default {
         document.onmousemove = null;
       }
     },
-    getThongTinBenhAn(benhAn, benhAnkdt, benhAnPhauThuatPhieuPttt,thongtinbenhnhan) {
+    getThongTinBenhAn(benhAn, benhAnkdt, benhAnPhauThuatPhieuPttt, thongtinbenhnhan) {
       this.form.benhAn = benhAn;
       this.form.BenhAnKhoaDieuTri = benhAnkdt;
       this.form.benhAnPhauThuatPhieuPttt = benhAnPhauThuatPhieuPttt;
       this.form.thongTinBenhNhan = thongtinbenhnhan;
 
     },
-    getBenhAn(benhAnTienSuBenh, benhAnYhhd, benhAnYhct,benhAnPhuSan) {
+    getBenhAn(benhAnTienSuBenh, benhAnYhhd, benhAnYhct, benhAnPhuSan) {
       this.form.benhAnKhamYhct = benhAnYhct;
       this.form.benhAnKhamYhhd = benhAnYhhd;
       this.form.benhAnTienSuBenh = benhAnTienSuBenh;
@@ -440,7 +329,7 @@ export default {
     },
     async updateData() {
       console.log(this.form);
-      
+
       const id = window.location.href.split("/").at(-1);
       try {
         this.isLoading = true
@@ -569,6 +458,7 @@ export default {
   max-width: 1080px;
   border: 1px solid #e5e7e9;
   background: white;
+  width: 100%;
 }
 
 .title-tab {

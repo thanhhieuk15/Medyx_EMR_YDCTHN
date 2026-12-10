@@ -255,7 +255,16 @@
         </v-col>
         <v-col cols="12" class="padding-cols">
           <el-form-item>
-            <div class="title-group-checkbox mt-2">2. Mồ hôi</div>
+            <div class="title-group-checkbox  mt-3">
+              <label class="mr-2">2. Mồ hôi</label>
+              <i style="font-size: 13px">(Biểu hiện bênh lý)</i>
+            </div>
+            <div>
+              <el-radio-group v-model="form.bhmoHoi_VanChan">
+                <el-radio :label="1">Có</el-radio>
+                <el-radio :label="2">Không</el-radio>
+              </el-radio-group>
+            </div>
             <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
               v-for="(item, index) in checkBoxData.moHoi" :key="index" v-model="item.checkbox">{{
                 item.ten
@@ -317,8 +326,8 @@
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.tai" :key="index" v-model="item.checkbox">{{
-                item.ten
-              }}
+                  item.ten
+                }}
               </el-checkbox>
             </div>
           </el-form-item>
@@ -329,8 +338,8 @@
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.mui" :key="index" v-model="item.checkbox">{{
-                item.ten
-              }}
+                  item.ten
+                }}
               </el-checkbox>
             </div>
           </el-form-item>
@@ -341,8 +350,8 @@
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.hong" :key="index" v-model="item.checkbox">{{
-                item.ten
-              }}
+                  item.ten
+                }}
               </el-checkbox>
             </div>
           </el-form-item>
@@ -353,8 +362,8 @@
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.coVai" :key="index" v-model="item.checkbox">{{
-                item.ten
-              }}
+                  item.ten
+                }}
               </el-checkbox>
             </div>
           </el-form-item>
@@ -374,8 +383,8 @@
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.Lung" :key="index" v-model="item.checkbox">{{
-                item.ten
-              }}
+                  item.ten
+                }}
               </el-checkbox>
             </div>
           </el-form-item>
@@ -396,8 +405,8 @@
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.Nguc" :key="index" v-model="item.checkbox">{{
-                item.ten
-              }}
+                  item.ten
+                }}
               </el-checkbox>
             </div>
           </el-form-item>
@@ -418,8 +427,8 @@
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.Bung" :key="index" v-model="item.checkbox">{{
-                item.ten
-              }}
+                  item.ten
+                }}
               </el-checkbox>
             </div>
           </el-form-item>
@@ -459,8 +468,8 @@
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.An" :key="index" v-model="item.checkbox">{{
-                item.ten
-              }}</el-checkbox>
+                  item.ten
+                }}</el-checkbox>
             </div>
           </el-form-item>
         </v-col>
@@ -479,8 +488,8 @@
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.Uong" :key="index" v-model="item.checkbox">{{
-                item.ten
-              }}
+                  item.ten
+                }}
               </el-checkbox>
             </div>
           </el-form-item>
@@ -526,8 +535,8 @@
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.Ngu" :key="index" v-model="item.checkbox">{{
-                item.ten
-              }}
+                  item.ten
+                }}
               </el-checkbox>
             </div>
           </el-form-item>
@@ -553,12 +562,6 @@
               </el-checkbox>
             </div>
             <div class="title-group-checkbox mt-2">12.2. Nữ giới</div>
-            <div>
-              <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
-                v-for="(item, index) in checkBoxData.nuGioi" :key="index" v-model="item.checkbox">
-                {{ item.ten }}
-              </el-checkbox>
-            </div>
             <div style="font-weight: 500">
               Kinh nguyệt
               <i style="font-size: 13px" class="ml-1">(Biểu hiện bênh lý)</i>
@@ -594,8 +597,8 @@
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.doiHa" :key="index" v-model="item.checkbox">{{
-                item.ten
-              }}
+                  item.ten
+                }}
               </el-checkbox>
             </div>
           </el-form-item>
@@ -661,7 +664,7 @@
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.coXuongKhopXucChan" :key="index" v-model="item.checkbox">{{
-                item.ten }}</el-checkbox>
+                  item.ten }}</el-checkbox>
             </div>
             <div>
               <span class="title-group-checkbox">Bụng</span>
@@ -715,13 +718,13 @@
         <v-col cols="12" class="padding-cols">
           <el-form-item>
             <div class="title-group-checkbox mt-3">Tổng khán:</div>
-            <div>- Bên trái (Khí, dương):</div>
+            <div>- Bên trái (Huyết, âm):</div>
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.machChanTrai" :key="index" v-model="item.checkbox">{{ item.ten }}
               </el-checkbox>
             </div>
-            <div>- Bên phải (Huyết, âm):</div>
+            <div>- Bên phải (Khí, dương):</div>
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)"
                 v-for="(item, index) in checkBoxData.machChanPhai" :key="index" v-model="item.checkbox">{{ item.ten }}
@@ -915,6 +918,7 @@ export default {
     async getData() {
       const id = window.location.href.split("/").at(-1);
       let data = await getKhamYhct(id);
+      //console.log(data.data);
       this.benhAnYhct = data.data
       for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
@@ -945,7 +949,7 @@ export default {
         if (checkBoxItem) {
           let modelName = checkBoxItem.Model;
           let arrCheckBox = checkBoxList[lableKey];
-          console.log(arrCheckBox);
+         // console.log(arrCheckBox);
           this.setModelFormCheckbox(arrCheckBox, modelName);
         } else {
           console.warn(`Checkbox label key '${lableKey}' not found in danhMucData.`);
@@ -960,7 +964,7 @@ export default {
         }
       })
       this.form[modelName] = ma;
-      console.log(this.form[modelName]);
+     // console.log(this.form[modelName]);
     }
   },
 };

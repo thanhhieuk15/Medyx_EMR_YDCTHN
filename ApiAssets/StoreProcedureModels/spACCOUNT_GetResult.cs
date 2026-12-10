@@ -19,6 +19,7 @@ namespace Medyx_EMR_BCA.ApiAssets.StoreProcedureModels
         public bool AllMaKhoaCLS { get; set; }
         public bool AllMaKhoaLS { get; set; }
         public string QuyenDTuong { get; set; }
+        public string ApplicationRolesId { get; set; }
         public bool AllQuyenDTuong { get; set; }
         public string MaMay { get; set; }
         public bool? Huy { get; set; }

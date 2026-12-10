@@ -271,7 +271,6 @@ export default {
   mounted() {
     this.getData();
     this.getKetQuaDieuTri();
-    console.log(this.form2)
   },
   watch: {
     form: {

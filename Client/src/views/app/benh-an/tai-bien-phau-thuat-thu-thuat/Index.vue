@@ -1,23 +1,13 @@
 <template>
-  <Crud
-    :fields="fields"
-    :apiCrudFunctions="apiCrudFunctions"
-    :apiCategoryFunctions="apiCategoryFunctions"
-    :actions="actions"
-    :disableActions="disableActions"
-    primaryKey="idba.stt"
-    label-width="100px"
-    tableHeight="calc(100vh - 450px)"
-    title="Thông tin tai biến phẫu thuật thủ thuật"
-    :headerComponent="headerComponent"
-    :dialogComponent="dialogComponent"
-    :permission="permission"
-  />
+  <Crud :fields="fields" :apiCrudFunctions="apiCrudFunctions" :apiCategoryFunctions="apiCategoryFunctions"
+    :actions="actions" :disableActions="disableActions" primaryKey="idba.stt" label-width="100px"
+    tableHeight="calc(100vh - 450px)" title="Thông tin tai biến phẫu thuật thủ thuật" :headerComponent="headerComponent"
+    :dialogComponent="dialogComponent" :permission="permission" />
 </template>
 
 <script>
 import Crud from "@/components/crud/Index.vue";
-import { index, print, destroy,printDigitalSig } from "@/api/tai-bien";
+import { index, print, destroy, printDigitalSig } from "@/api/tai-bien";
 import { formatDate } from "@/utils/formatters";
 import Header from "./Header.vue";
 import dialog from "./dialog";
@@ -197,7 +187,7 @@ export default {
       apiCategoryFunctions: {},
       actions: [
         "delete",
-        "detail:/HSBADS/ChiTietTaiBienPhauThuThuat/:idba/chi-tiet/:stt","printDigitalSig"
+        "detail:/HSBADS/ChiTietTaiBienPhauThuThuat/:idba/chi-tiet/:stt", "printDigitalSig"
       ],
       disableActions: {
         delete: (item) =>
@@ -214,15 +204,18 @@ export default {
       return {
         index: (params) => index({ idba: this.id, ...params }),
         destroy: (...data) => destroy(...data),
-        printDigitalSig: (...item) => this.printDigitalSig(this.id,...item),
+        printDigitalSig: (...item) => this.printDigitalSig(this.id, ...item),
       };
     },
   },
-  methods:{
+  methods: {
     async printDigitalSig(...item) {
-      const response = await printDigitalSig(this.id, item[1].stt,item[1].sttkhoa);
-      if (response && response.data.data) {
-        window.open(response.data.data, "_blank");
+      const response = await printDigitalSig(this.id, item[1].stt, item[1].sttkhoa);
+      if (response && response.data) {
+        console.log(response);
+        const file = new Blob([response.data], { type: 'application/pdf' });
+        const fileURL = URL.createObjectURL(file);
+        window.open(fileURL);
       } else {
         alert("Không có file đã ký nào!");
         console.log("Không có dữ liệu:", response);

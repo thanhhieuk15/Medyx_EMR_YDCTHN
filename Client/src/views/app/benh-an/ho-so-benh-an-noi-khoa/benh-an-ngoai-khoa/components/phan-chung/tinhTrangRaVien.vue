@@ -64,14 +64,14 @@
                 <v-col xl="4" lg="4" md="6" sm="6" class="padding-cols">
                     <el-form-item label="Giám đốc">
                         <base-select-async v-model="form.giamDoc" placeholder="Tìm kiếm theo tên"
-                            :label="(item) => `${item.hoTen}`" keyValue="maNv" :apiFunc="getNhanVien"
+                            :label="(item) => `${item.maNv} -${item.hoTen}`" keyValue="maNv" :apiFunc="getNhanVien"
                             style="width: 100%" size="small"></base-select-async>
                     </el-form-item>
                 </v-col>
                 <v-col xl="4" lg="4" md="6" sm="6" class="padding-cols">
                     <el-form-item label="Trưởng khoa">
                         <base-select-async v-model="form.truongKhoa" placeholder="Tìm kiếm theo tên"
-                            :label="(item) => `${item.hoTen}`" keyValue="maNv" :apiFunc="getNhanVien"
+                            :label="(item) => `${item.maNv} -${item.hoTen}`" keyValue="maNv" :apiFunc="getNhanVien"
                             style="width: 100%" size="small"></base-select-async>
                     </el-form-item>
                 </v-col>
@@ -119,6 +119,11 @@ export default {
             {
                 ma: '5',
                 ten: 'Tử Vong'
+            }
+            ,
+            {
+                ma: '6',
+                ten: 'Chuyển viện'
             }
         ],
         giaiPhauBenh: [

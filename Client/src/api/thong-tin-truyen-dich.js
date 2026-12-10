@@ -43,6 +43,5 @@ export function print(idba) {
 
 export async function printDigitalSig(idba, stt, sttkhoa) {
   const  paramsd= `${window.origin}/api/benh-an-theo-gioi-truyen-dich/${idba}/${stt}/${sttkhoa}///print-ba-file/${stt}/PhieuTruyenDich.pdf`;
-  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`);
- 
+  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`,{ responseType: 'blob'}); 
 }

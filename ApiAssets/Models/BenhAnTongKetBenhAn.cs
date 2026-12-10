@@ -44,6 +44,25 @@ namespace Medyx_EMR_BCA.ApiAssets.Models
         public string NguoiSd { get; set; }
         public DateTime? NgayHuy { get; set; }
         public string NguoiHuy { get; set; }
+        public string XNMau { get; set; }
+        public string XNTeBao { get; set; }
+        public string XNBLGT { get; set; }
+        public string XQuang { get; set; }
+        public string SieuAm { get; set; }
+        public string XNKhac { get; set; }
+        public byte? DieuTriTrietDe { get; set; }
+        public byte? DieuTriTrieuChung { get; set; }
+        public string TienPhau { get; set; }
+        public string TienPhauTaiHach { get; set; }
+        public string DonThuan { get; set; }
+        public string DonThuanTaiHach { get; set; }
+        public string PhauThuat { get; set; }
+        public string HauPhau { get; set; }
+        public string HauPhauTaiHach { get; set; }
+        public string HoaChat { get; set; }
+        public string SoDot { get; set; }
+        public byte? DapUng { get; set; }
+        public string DieuTriKhac { get; set; }
         [JsonIgnore]
         public virtual DmnhanVien DmBsDieutri { get; set; }
         [JsonIgnore]

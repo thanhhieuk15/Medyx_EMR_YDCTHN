@@ -56,27 +56,23 @@
               </v-col>
               <v-col cols="12">
                 <b>Vào khoa điều trị - Bệnh kèm theo 1</b>
-                                  <!-- v-model="form.benhKem1.maBenh" -->
+                <!-- v-model="form.benhKem1.maBenh" -->
                 <el-form-item label="Mã bệnh">
-                  <base-select-async 
-                  v-model="form.maBenhKemVv1"
-                    :label="(item) => `${item.maBenh} - ${item.tenBenh}`" keyValue="maBenh" :apiFunc="getChanDoanBenh"
-                    placeholder="" style="width: 100%" clearable size="small" @get-item="getTenBenhKem1Vv"
-                    @change="onChangeBenhKem">
+                  <base-select-async v-model="form.maBenhKemVv1" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
+                    size="small" @get-item="getTenBenhKem1Vv" @change="onChangeBenhKem">
                   </base-select-async>
                 </el-form-item>
                 <el-form-item label="Tên bệnh">
-                  <!-- <el-input v-model="form.benhKem1.tenBenh" size="small"></el-input> -->
                   <el-input v-model="form.tenBenhKemVv1" size="small"></el-input>
                 </el-form-item>
               </v-col>
-              <!-- <v-col cols="12">
+              <v-col cols="12">
                 <b>Vào khoa điều trị - Bệnh kèm theo 2</b>
                 <el-form-item label="Mã bệnh">
-                  <base-select-async v-model="form.maBenhKemVv2"
-                    :label="(item) => `${item.maBenh} - ${item.tenBenh}`" keyValue="maBenh" :apiFunc="getChanDoanBenh"
-                    placeholder="" style="width: 100%" clearable size="small" @get-item="getTenBenhKem2Vv"
-                    @change="onChangeBenhKem">
+                  <base-select-async v-model="form.maBenhKemVv2" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
+                    size="small" @get-item="getTenBenhKem2Vv" @change="onChangeBenhKem">
                   </base-select-async>
                 </el-form-item>
                 <el-form-item label="Tên bệnh">
@@ -86,10 +82,9 @@
               <v-col cols="12">
                 <b>Vào khoa điều trị - Bệnh kèm theo 3</b>
                 <el-form-item label="Mã bệnh">
-                  <base-select-async v-model="form.maBenhKemVv3"
-                    :label="(item) => `${item.maBenh} - ${item.tenBenh}`" keyValue="maBenh" :apiFunc="getChanDoanBenh"
-                    clearable placeholder="" style="width: 100%" size="small" @get-item="getTenBenhKem3Vv"
-                    @change="onChangeBenhKem">
+                  <base-select-async v-model="form.maBenhKemVv3" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%"
+                    size="small" @get-item="getTenBenhKem3Vv" @change="onChangeBenhKem">
                   </base-select-async>
                 </el-form-item>
                 <el-form-item label="Tên bệnh">
@@ -167,7 +162,7 @@
                 <el-form-item label="Tên bệnh">
                   <el-input v-model="form.tenBenhKemVv9" size="small"></el-input>
                 </el-form-item>
-              </v-col> -->
+              </v-col>
               <v-col cols="6">
                 <el-form-item label="Thủ thuật">
                   <el-radio-group v-model="form.thuThuatYhhd" style="width: 100%">
@@ -208,7 +203,7 @@
                   <el-input v-model="form.tenBenhKemRv1" size="small" placeholder="Tên bệnh"></el-input>
                 </el-form-item>
               </v-col>
-              <!-- <v-col cols="12">
+              <v-col cols="12">
                 <b>Ra viện - Bệnh kèm theo 2</b>
                 <el-form-item label="Mã bệnh">
                   <base-select-async v-model="form.maBenhKemRv2" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -303,7 +298,7 @@
                 <el-form-item label="Tên bệnh">
                   <el-input v-model="form.tenBenhKemRv9" size="small" placeholder="Tên bệnh"></el-input>
                 </el-form-item>
-              </v-col> -->
+              </v-col>
               <v-col cols="6" class="padding-cols">
                 <el-form-item label="Tai biến">
                   <el-radio-group v-model="form.taiBienYhhd" style="width: 100%">
@@ -323,7 +318,7 @@
             </v-row>
           </div>
         </v-col>
-       
+
       </v-row>
     </el-form>
   </div>
@@ -574,104 +569,68 @@ export default {
     },
     getTenBenhKem1Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv1) {
-          this.form.tenBenhKemVv1= item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv1= item.tenBenh;
-        }
+        this.form.tenBenhKemVv1 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv1 = null;
       }
     },
     getTenBenhKem2Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv2) {
-          this.form.tenBenhKemVv2 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv2 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv2 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv2 = null;
       }
     },
     getTenBenhKem3Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv3) {
-          this.form.tenBenhKemVv3 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv3 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv3 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv3 = null;
       }
     },
     getTenBenhKem4Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv4) {
-          this.form.tenBenhKemVv4 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv4 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv4 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv4 = null;
       }
     },
     getTenBenhKem5Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv5) {
-          this.form.tenBenhKemVv5 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv5 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv5 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv5 = null;
       }
     },
     getTenBenhKem6Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv6) {
           this.form.tenBenhKemVv6 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv6 = item.tenBenh;
-        }
       } else {
         this.form.tenBenhKemVv6 = null;
       }
     },
     getTenBenhKem7Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv7) {
-          this.form.tenBenhKemVv7 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv7 = item.tenBenh;
-        }
+       this.form.tenBenhKemVv7 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv7 = null;
       }
     },
     getTenBenhKem8Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv8) {
-          this.form.tenBenhKemVv8 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv8 = item.tenBenh;
-        }
+       this.form.tenBenhKemVv8 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv8 = null;
       }
     },
     getTenBenhKem9Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv9) {
-          this.form.tenBenhKemVv9 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv9 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv9 = item.tenBenh;
       } else {
         this.form.tenBenhKemVv9 = null;
       }
     },
-    
+
     getTenBenhKkbyhct(item) {
       if (item) {
         this.form.tenBenhKkbyhct = item.tenBenhBhyt;
@@ -707,11 +666,8 @@ export default {
     },
     getTenBenhKemRv1(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv1) {
-          this.form.tenBenhKemRv1 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv1 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv1 = item.tenBenh;
+       
       } else {
         this.form.tenBenhKemRv1 = null;
       }
@@ -719,192 +675,141 @@ export default {
 
     getTenBenhKemRv1yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv1yhct) {
-          this.form.tenBenhKemRv1yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv1yhct = item.tenBenh;
-        }
+        this.form.tenBenhKemRv1yhct = item.tenBenh;
+      
       } else {
         this.form.tenBenhKemRv1yhct = null;
       }
     },
     getTenBenhKemRv2(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv2) {
-          this.form.tenBenhKemRv2 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv2 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv2 = item.tenBenh;
+      
       } else {
         this.form.tenBenhKemRv2 = null;
       }
     },
     getTenBenhKemRv2yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv2yhct) {
-          this.form.tenBenhKemRv2yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv2yhct = item.tenBenh;
-        }
+        this.form.tenBenhKemRv2yhct = item.tenBenh;
+       
       } else {
         this.form.tenBenhKemRv2yhct = null;
       }
     },
     getTenBenhKemRv3(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv3) {
-          this.form.tenBenhKemRv3 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv3 = item.tenBenh;
-        }
+         this.form.tenBenhKemRv3 = item.tenBenh;
+       
       } else {
         this.form.tenBenhKemRv3 = null;
       }
     },
     getTenBenhKemRv4(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv4) {
-          this.form.tenBenhKemRv4 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv4 = item.tenBenh;
-        }
+       this.form.tenBenhKemRv4 = item.tenBenh;
+       
       } else {
         this.form.tenBenhKemRv4 = null;
       }
     },
     getTenBenhKemRv5(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv5) {
-          this.form.tenBenhKemRv5 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv5 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv5 = item.tenBenh;
+        
       } else {
         this.form.tenBenhKemRv5 = null;
       }
     },
     getTenBenhKemRv6(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv6) {
-          this.form.tenBenhKemRv6 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv6 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv6 = item.tenBenh;
+       
       } else {
         this.form.tenBenhKemRv6 = null;
       }
     },
     getTenBenhKemRv7(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv7) {
-          this.form.tenBenhKemRv7 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv7 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv7 = item.tenBenh;
+        
       } else {
         this.form.tenBenhKemRv7 = null;
       }
     },
     getTenBenhKemRv8(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv8) {
-          this.form.tenBenhKemRv8 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv8 = item.tenBenh;
-        }
+         this.form.tenBenhKemRv8 = item.tenBenh;
+        
       } else {
         this.form.tenBenhKemRv8 = null;
       }
     },
     getTenBenhKemRv9(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv9) {
-          this.form.tenBenhKemRv9 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv9 = item.tenBenh;
-        }
+       this.form.tenBenhKemRv9 = item.tenBenh;
+        
       } else {
         this.form.tenBenhKemRv9 = null;
       }
     },
     getTenBenhKemRv3yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv3yhct) {
-          this.form.tenBenhKemRv3yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv3yhct = item.tenBenh;
-        }
+         this.form.tenBenhKemRv3yhct = item.tenBenh;
+       
       } else {
         this.form.tenBenhKemRv3yhct = null;
       }
     },
     getTenBenhKemRv4yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv4yhct) {
-          this.form.tenBenhKemRv4yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv4yhct = item.tenBenh;
-        }
+       this.form.tenBenhKemRv4yhct = item.tenBenh;
+       
       } else {
         this.form.tenBenhKemRv4yhct = null;
       }
     },
     getTenBenhKemRv5yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv5yhct) {
-          this.form.tenBenhKemRv5yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv5yhct = item.tenBenh;
-        }
+         this.form.tenBenhKemRv5yhct = item.tenBenh;
+        
       } else {
         this.form.tenBenhKemRv5yhct = null;
       }
     },
     getTenBenhKemRv6yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv6yhct) {
-          this.form.tenBenhKemRv6yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv6yhct = item.tenBenh;
-        }
+        this.form.tenBenhKemRv6yhct = item.tenBenh;
+      
       } else {
         this.form.tenBenhKemRv6yhct = null;
       }
     },
     getTenBenhKemRv7yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv7yhct) {
-          this.form.tenBenhKemRv7yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv7yhct = item.tenBenh;
-        }
+        this.form.tenBenhKemRv7yhct = item.tenBenh;
+       
       } else {
         this.form.tenBenhKemRv7yhct = null;
       }
     },
     getTenBenhKemRv8yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv8yhct) {
-          this.form.tenBenhKemRv8yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv8yhct = item.tenBenh;
-        }
+        this.form.tenBenhKemRv8yhct = item.tenBenh;
+       
       } else {
         this.form.tenBenhKemRv8yhct = null;
       }
     },
     getTenBenhKemRv9yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv9yhct) {
-          this.form.tenBenhKemRv9yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv9yhct = item.tenBenh;
-        }
+      this.form.tenBenhKemRv9yhct = item.tenBenh;
+       
       } else {
         this.form.tenBenhKemRv9yhct = null;
       }
     },
-   
+
     getTenBenhChinhVvyhct(item) {
       if (item) {
         this.form.tenBenhChinhVvyhct = item.tenBenhBhyt;
@@ -915,104 +820,77 @@ export default {
     },
     getTenBenhKemVv1yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv1yhct) {
-          this.form.tenBenhKemVv1yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv1yhct = item.tenBenh;
-        }
+        this.form.tenBenhKemVv1yhct = item.tenBenh;
+        
       } else {
         this.form.tenBenhKemVv1yhct = null;
       }
     },
     getTenBenhKemVv2yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv2yhct) {
-          this.form.tenBenhKemVv2yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv2yhct = item.tenBenh;
-        }
+        this.form.tenBenhKemVv2yhct = item.tenBenh;
+        
       } else {
         this.form.tenBenhKemVv2yhct = null;
       }
     },
     getTenBenhKemVv3yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv3yhct) {
-          this.form.tenBenhKemVv3yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv3yhct = item.tenBenh;
-        }
+         this.form.tenBenhKemVv3yhct = item.tenBenh;
+       
       } else {
         this.form.tenBenhKemVv3yhct = null;
       }
     },
     getTenBenhKemVv4yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv4yhct) {
-          this.form.tenBenhKemVv4yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv4yhct = item.tenBenh;
-        }
+         this.form.tenBenhKemVv4yhct = item.tenBenh;
+       
       } else {
         this.form.tenBenhKemVv4yhct = null;
       }
     },
     getTenBenhKemVv5yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv5yhct) {
-          this.form.tenBenhKemVv5yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv5yhct = item.tenBenh;
-        }
+        this.form.tenBenhKemVv5yhct = item.tenBenh;
+        
       } else {
         this.form.tenBenhKemVv5yhct = null;
       }
     },
     getTenBenhKemVv6yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv6yhct) {
-          this.form.tenBenhKemVv6yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv6yhct = item.tenBenh;
-        }
+         this.form.tenBenhKemVv6yhct = item.tenBenh;
+        
       } else {
         this.form.tenBenhKemVv6yhct = null;
       }
     },
     getTenBenhKemVv7yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv7yhct) {
-          this.form.tenBenhKemVv7yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv7yhct = item.tenBenh;
-        }
+         this.form.tenBenhKemVv7yhct = item.tenBenh;
+        
       } else {
         this.form.tenBenhKemVv7yhct = null;
       }
     },
     getTenBenhKemVv8yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv8yhct) {
-          this.form.tenBenhKemVv8yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv8yhct = item.tenBenh;
-        }
+        this.form.tenBenhKemVv8yhct = item.tenBenh;
+       
       } else {
         this.form.tenBenhKemVv8yhct = null;
       }
     },
     getTenBenhKemVv9yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv9yhct) {
-          this.form.tenBenhKemVv9yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv9yhct = item.tenBenh;
-        }
+         this.form.tenBenhKemVv9yhct = item.tenBenh;
+        
       } else {
         this.form.tenBenhKemVv9yhct = null;
       }
     },
-   
+
 
   },
 };

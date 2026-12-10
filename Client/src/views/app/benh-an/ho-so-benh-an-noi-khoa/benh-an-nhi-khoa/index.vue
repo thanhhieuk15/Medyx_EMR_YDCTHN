@@ -6,7 +6,8 @@
             max-width: 1080px;
             width: 100%;
             border-bottom: 2px solid #497caf;
-            height: 100%;">
+            height: 100%;
+          ">
           <div style="flex: 1">
             <div style="font-size: 20px; font-weight: bold">Tờ bệnh án</div>
             <div class="mt-1" style="font-style: italic">
@@ -15,7 +16,6 @@
           </div>
 
           <div class="d-flex">
-
             <v-btn color="primary" @click="handlePrint1" class="mr-4" small de depressed
               :disabled="!disableActions.export" :loading="isLoadingPrint1">
               <v-icon small left> mdi-printer </v-icon>In phần 1
@@ -39,54 +39,43 @@
         </div>
       </div>
 
-      <div class="menu-top ">
+      <div class="menu-top">
         <div class="d-flex justify-space-around align-center" style="
             max-width: 1080px;
             width: 100%;
             border-bottom: 2px solid #497caf;
             height: 100%;
           ">
-
-
           <div class="d-flex">
-
-
             <v-btn color="primary" @click="handleSign1" class="mr-4" small de depressed
               :disabled="!disableActions.export" :loading="isLoading1">
               <v-icon small left> mdi-printer </v-icon>Ký phần 1
             </v-btn>
-
 
             <v-btn color="primary" @click="handleSign2" class="mr-4" small de depressed
               :disabled="!disableActions.export" :loading="isLoading2">
               <v-icon small left> mdi-printer </v-icon>Ký phần 2
             </v-btn>
 
-
             <v-btn color="primary" @click="handleSign3" class="mr-4" small de depressed
               :disabled="!disableActions.export" :loading="isLoading3">
               <v-icon small left> mdi-printer </v-icon>Ký phần 3
             </v-btn>
-            <!-- <v-btn color="primary" small de depressed class="mr-4" @click="onDownloadFile" size="medium"> <v-icon small left> mdi-printer </v-icon>Tải file đã ký</v-btn> -->
-            <!-- <v-btn color="primary" small de depressed class="mr-4" @click="onPreviewFile" size="medium"> <v-icon small left> mdi-printer </v-icon>Xem file đã ký</v-btn> -->
-
-
-
             <!-- <v-btn
               color="primary"
-              @click="handlePrint"
-              class="mr-2"
               small
               de
               depressed
-              :disabled="!disableActions.export"
+              class="mr-4"
+              @click="onDownloadFile"
+              size="medium"
             >
-              <v-icon small left> mdi-printer </v-icon>In phiếu
-            </v-btn> -->
-
-
+              <v-icon small left> mdi-printer </v-icon>Tải file đã ký</v-btn
+            > -->
+            <v-btn color="primary" small de depressed class="mr-4" @click="onPreviewFile" :loading="isLoadingPrint"
+              size="medium">
+              <v-icon small left> mdi-printer </v-icon>Xem file đã ký</v-btn>
           </div>
-
         </div>
       </div>
 
@@ -113,8 +102,8 @@
       <div class="d-flex justify-center bottom-side-benh-an">
         <div class="title-tab d-flex mt-2 px-4" v-for="item in tabs" :key="item.index" @click="scrollToElement(item)"
           :style="{
-    'border-bottom': item.index == tabView ? '4px solid #2980b9' : '',
-  }">
+            'border-bottom': item.index == tabView ? '4px solid #2980b9' : '',
+          }">
           <div class="d-flex align-center" style="height: 100%"
             :style="{ color: item.index == tabView ? '#2980B9' : '' }">
             <v-badge color="red" :content="tongFile" v-if="item.bage" small
@@ -135,9 +124,9 @@ import BanhAn from "./components/benh-an/index.vue";
 import TongKetRaVien from "./components/tong-ket-ra-vien/index.vue";
 import TapTinDinhKem from "./components/tap-tin/Index.vue";
 import { update, printBa, printBa1, printBa2, printBa3, viewPdf } from "@/api/benh-an.js";
-import { DownloadFile, PreviewFile } from "@/api/tap-tin-dinh-kem.js"
+import { DownloadFile, PreviewFile } from "@/api/tap-tin-dinh-kem.js";
 export default {
-  props: ['disableActions'],
+  props: ["disableActions"],
   components: {
     TieuDe,
     PhanChung,
@@ -154,13 +143,14 @@ export default {
       isLoadingPrint1: false,
       isLoadingPrint2: false,
       isLoadingPrint3: false,
+      isLoadingPrint: false,
       form: {
         benhAn: null,
         benhAnKhamYhct: null,
         benhAnKhamYhhd: null,
         BenhAnKhoaDieuTri: null,
         benhantongketbenhan: null,
-        thongTinBenhNhan: null
+        thongTinBenhNhan: null,
       },
       tabView: 1,
       tongFile: 0,
@@ -210,32 +200,28 @@ export default {
   methods: {
     async onPreviewFile() {
       try {
+        this.isLoadingPrint = true;
         const response = await PreviewFile(this.idba);
         if (response == undefined) {
-          alert('Không có file đã ký nào');
+          alert("Không có file đã ký nào");
         } else {
           window.open(
             `${window.origin}/api/benh-an/xuat-file-Da-Ky/${this.idba}`,
             "_blank"
           );
         }
-        console.log(response);
-        // if (response) {
-        //   const host = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : '')
-        //   window.open(
-        //     `${host}/Storage/DownloadFolder/`+response.data,
-        //     "_blank"
-        //   );
-        // }
+
       } catch (error) {
-        console.log(error)
+        console.log(error);
+      }finally {
+        this.isLoadingPrint = false;
       }
     },
     async forceFileDownload(blob, title) {
       const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
+      const link = document.createElement("a");
       link.href = url;
-      link.setAttribute('download', title);
+      link.setAttribute("download", title);
       document.body.appendChild(link);
       link.click();
       window.URL.revokeObjectURL(url);
@@ -249,15 +235,21 @@ export default {
         }
 
         const blob = await response.blob();
-        const contentDisposition = response.headers.get('Content-Disposition');
+        const contentDisposition = response.headers.get("Content-Disposition");
         const now = new Date();
-        const formattedDate = now.getFullYear() +
-          '-' + String(now.getMonth() + 1).padStart(2, '0') +
-          '-' + String(now.getDate()).padStart(2, '0') +
-          '_' + String(now.getHours()).padStart(2, '0') +
-          '-' + String(now.getMinutes()).padStart(2, '0') +
-          '-' + String(now.getSeconds()).padStart(2, '0');
-        let fileName = 'HSBA_' + this.id + formattedDate;
+        const formattedDate =
+          now.getFullYear() +
+          "-" +
+          String(now.getMonth() + 1).padStart(2, "0") +
+          "-" +
+          String(now.getDate()).padStart(2, "0") +
+          "_" +
+          String(now.getHours()).padStart(2, "0") +
+          "-" +
+          String(now.getMinutes()).padStart(2, "0") +
+          "-" +
+          String(now.getSeconds()).padStart(2, "0");
+        let fileName = "HSBA_" + this.id + formattedDate;
 
         if (contentDisposition) {
           const matches = contentDisposition.match();
@@ -268,11 +260,11 @@ export default {
         }
         this.forceFileDownload(blob, fileName);
       } catch (error) {
-        console.error('Error downloading file:', error);
+        console.error("Error downloading file:", error);
       }
     },
     handlerKeyPress(e) {
-      if (e.key == 'F10') {
+      if (e.key == "F10") {
         location.href = `${window.origin}/HSBADS/Index`;
         e.preventDefault();
       }
@@ -355,7 +347,6 @@ export default {
       this.form.benhAn = benhAn;
       this.form.BenhAnKhoaDieuTri = benhAnkdt;
       this.form.thongTinBenhNhan = thongtinbenhnhan;
-      console.log(this.form.thongTinBenhNhan);
     },
     getBenhAn(benhAnTienSuBenh, benhAnYhhd, benhAnYhct) {
       this.form.benhAnKhamYhct = benhAnYhct;
@@ -368,7 +359,7 @@ export default {
     async updateData() {
       const id = window.location.href.split("/").at(-1);
       try {
-        this.isLoading = true
+        this.isLoading = true;
         await update(id, this.form);
         this.$message({
           message: "Cập nhật thành công.",
@@ -378,7 +369,7 @@ export default {
         console.log(error);
         this.$message.error("Thất bại");
       } finally {
-        this.isLoading = false
+        this.isLoading = false;
       }
     },
     handlePrint() {
@@ -425,7 +416,7 @@ export default {
       // return printBa1(this.idba) + "_1";
     },
     viewPdf() {
-      return viewPdf()
+      return viewPdf();
     },
 
     async handleSign1() {
@@ -433,14 +424,14 @@ export default {
         }`;
       // Gọi API với ShouldReturnPath để lấy đường dẫn file
       try {
-        this.isLoading1 = true
+        this.isLoading1 = true;
         const fileSignUrl = `${host}/api/benh-an/${this.idba}/print-ba-file1/${this.idba}_1.pdf`;
         window.open(`${host}/client/sample/Demo.htm?fileSignUrl=${fileSignUrl}`);
         window.open(fileSignUrl);
-        this.isLoading1 = false
+        this.isLoading1 = false;
       } catch (error) {
         console.log(error);
-        this.isLoading1 = false
+        this.isLoading1 = false;
       }
     },
     async handleSign2() {
@@ -448,14 +439,14 @@ export default {
         }`;
       // Gọi API với ShouldReturnPath để lấy đường dẫn file
       try {
-        this.isLoading2 = true
+        this.isLoading2 = true;
         const fileSignUrl = `${host}/api/benh-an/${this.idba}/print-ba-file2/${this.idba}_2.pdf`;
         window.open(`${host}/client/sample/Demo.htm?fileSignUrl=${fileSignUrl}`);
         window.open(fileSignUrl);
-        this.isLoading2 = false
+        this.isLoading2 = false;
       } catch (error) {
         console.log(error);
-        this.isLoading2 = false
+        this.isLoading2 = false;
       }
     },
     async handleSign3() {
@@ -463,14 +454,14 @@ export default {
         }`;
       // Gọi API với ShouldReturnPath để lấy đường dẫn file
       try {
-        this.isLoading3 = true
+        this.isLoading3 = true;
         const fileSignUrl = `${host}/api/benh-an/${this.idba}/print-ba-file3/${this.idba}_3.pdf`;
         window.open(`${host}/client/sample/Demo.htm?fileSignUrl=${fileSignUrl}`);
         window.open(fileSignUrl);
-        this.isLoading3 = false
+        this.isLoading3 = false;
       } catch (error) {
         console.log(error);
-        this.isLoading3 = false
+        this.isLoading3 = false;
       }
     },
   },

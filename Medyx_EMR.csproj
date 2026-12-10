@@ -3172,6 +3172,9 @@
       <HintPath>Spire.Pdf.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Text.Json">
+      <HintPath>..\..\..\..\TaiLieu HTC\TaiLieu\BanGiao_HaiYen\Project_ERM\Project_ERM\MedyxYDCTHN\bin\Debug\net461\System.Text.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System.Web" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Web.Services" />

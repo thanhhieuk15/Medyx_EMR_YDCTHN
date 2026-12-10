@@ -153,7 +153,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
             info.MaBa = benhan.MaBa;
 			info.MaBn = benhan.MaBn;
 			info.Stt = stt;
-			// info.Idhis = stt.ToString();
+			info.Idhis = benhan.MaBa + '-' + info.Sttkhoa + '-'+ stt.ToString();
 			repository.Insert(info);
 		}
 

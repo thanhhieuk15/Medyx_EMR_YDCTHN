@@ -107,6 +107,15 @@ export default {
       );
       this.form = JSON.parse(JSON.stringify(this.customEditForm || this.form));
     },
+    handleSortAsc(order) {
+      this.isSortingAsc = order === "asc";
+
+      this.filterParams.sortBy = this.isSortingAsc
+        ? this.primaryKey
+        : `-${this.primaryKey}`;
+
+      this.getData(1);
+    },
     initFilterParams() {
       for (const field of this.fields) {
         if (field.filter) {

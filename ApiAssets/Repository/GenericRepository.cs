@@ -267,6 +267,12 @@ namespace Medyx_EMR_BCA.ApiAssets.Repository
         {
             Delete(null, id);
         }
+        public void Delete(T obj)
+        {
+            Table.Attach(obj);
+            Table.Remove(obj);
+            Save();
+        }
         public void Delete(Action<T> callback, params object[] id)
         {
             T existing = Table.Find(id);

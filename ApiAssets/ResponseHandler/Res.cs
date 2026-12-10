@@ -22,7 +22,6 @@ namespace Medyx_EMR_BCA.ApiAssets.ResponseHandler
             respose.meta.IsLastPage = data.IsLastPage;
             respose.meta.TotalPages = data.PageCount;
             respose.meta.TotalRecords = data.TotalItemCount;
-            var querys = data.ToList();
             return respose;
         }
         public static Response<T> GetUnion(IQueryable<T> source, IQueryable<T> source_union, int? pageNumber, int pageSize)

@@ -333,7 +333,7 @@
                 value-format="yyyy-MM-ddTHH:mm:ss"
                 format="dd/MM/yyyy HH:mm"
                 v-model="form.ngayHenKhamLai"
-                :disabled="true"
+               
                 size="small"
                 style="width: 100%"
               ></el-date-picker>
@@ -345,12 +345,19 @@
                 type="datetime"
                 value-format="yyyy-MM-ddTHH:mm:ss"
                 format="dd/MM/yyyy HH:mm"
-                v-model="form.ngayHenXNLai"
-                :disabled="true"
+                v-model="form.ngayHenXnlai"
+               
                 size="small"
                 style="width: 100%"
               ></el-date-picker>
             </el-form-item>
+        </v-col>
+        <v-col cols="4" class="padding-cols">
+          <el-form-item label="Bác sỹ khám">
+            <base-select-async v-model="form.bskham" placeholder="Tìm kiếm theo tên"
+              :label="(item) => `${item.maNv} - ${item.hoTen} - ${item.khoa.tenKhoa}`" keyValue="maNv" :apiFunc="getNhanVien" style="width: 100%"
+              size="small"></base-select-async>
+          </el-form-item>
         </v-col>
       </v-row>
     </el-form>
@@ -360,6 +367,7 @@
 <script>
 import * as apiBenhTat from "@/api/benh-tat.js";
 import store from '@/store'
+import * as apiNhanVien from "@/api/nhan-vien.js";
 import { getSelectBox } from '@/api/danh-muc.js';
 import { chiTietToBenhAn, getTienSuBenh, getKhamYhhd, getTongKetBenhAn, getKhoaDieuTri, getKhamYhct } from "@/api/benh-an.js";
 import { getChiTietPhieuKhamVaoVien } from "@/api/phieu-kham-benh-vao-vien";
@@ -389,15 +397,17 @@ export default {
       loading: false,
       files: null,
       form: {
+        bskham:null,
         benhSu: null,
         ngayHenKhamLai:null,
-        ngayHenXNLai:null,
+        ngayHenXnlai:null,
         vaoNgayThu: null,
         spO2: null,
         bmi: null,
         canLamSang: null,
         trieuChung:null,
         canNang: null,
+        canNangNhi:null,
         cdchamSoc: null,
         cddinhDuong: null,
         chieuCao: null,
@@ -483,6 +493,7 @@ export default {
   mounted() {
     this.getData();
     this.getDsFile();
+    this.getNhanVien();
   },
   watch: {
     form: {
@@ -492,11 +503,11 @@ export default {
       },
       deep: true
     },
-    "form.canNang": function (val) {
-      if (val && this.form.chieuCao) {
-        this.form.bmi = (val / ((this.form.chieuCao / 100) * (this.form.chieuCao / 100))).toFixed(2)
-      }
-    },
+    // "form.canNang": function (val) {
+    //   if (val && this.form.chieuCao) {
+    //     this.form.bmi = (val / ((this.form.chieuCao / 100) * (this.form.chieuCao / 100))).toFixed(2)
+    //   }
+    // },
     "form.chieuCao": function (val) {
       if (this.form.canNang && val) {
         this.form.bmi = (this.form.canNang / ((val / 100) * (val / 100))).toFixed(2)
@@ -520,12 +531,17 @@ export default {
     },
   },
   methods: {
+    async getNhanVien(params) {
+            return await apiNhanVien.index(params);
+        },
     async getChanDoanBenh(params) {
       return await apiBenhTat.index(params);
     },
     async getData() {
       const id = window.location.href.split("/").at(-1);
       let data = await getKhamYhhd(id);
+      console.log(data.data);
+      
       for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
           this.form[key] = data.data[key]
@@ -534,7 +550,11 @@ export default {
       data = await getTienSuBenh(id, { getModelNull: true })
       for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
-          this.form[key] = data.data[key]
+         if (key == "canNang") {
+            this.form.canNangNhi = data.data[key];
+          }else{
+            this.form[key] = data.data[key];
+          }
         }
       }
       data = await getSelectBox({ MaParent: '017' });
@@ -584,7 +604,8 @@ export default {
       });
       this.files = data.data;
       this.files.forEach((item) => {
-        item.name = item.link.split("\\").at(-1);
+        item.name = item.taiLiieuDinhKem?.split("\\").at(-1) || '';
+
       });
       this.$emit("get-total-files", this.files ? this.files.length : 0);
     },

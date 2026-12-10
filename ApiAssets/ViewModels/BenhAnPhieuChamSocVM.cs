@@ -48,6 +48,7 @@ namespace Medyx_EMR_BCA.ApiAssets.ViewModels
         public decimal? SpO2 { get; set; }
         public string Ythuc { get; set; }
         public string TheTrang { get; set; }
+        public string DienBien { get; set; }
         public string Phu { get; set; }
         public string PhuVitri { get; set; }
         public string PhuTinhChat { get; set; }
@@ -55,26 +56,22 @@ namespace Medyx_EMR_BCA.ApiAssets.ViewModels
         public string TuanHoan { get; set; }
         public string TuanHoanTchatDauNguc { get; set; }
         public string HoHap { get; set; }
-        [Range(1, byte.MaxValue, ErrorMessage = "Số lần thở oxy phải nằm trong khoảng từ {1} đến {2}.")]
         public byte? HoHapSloxy { get; set; }
         public string HoHapTchatDom { get; set; }
         public string HoHapDanLuu { get; set; }
         public string TieuHoa { get; set; }
         public string TieuHoaVitriDauBung { get; set; }
         public string DaiTien { get; set; }
-        [Range(0, byte.MaxValue, ErrorMessage = "Số lần đại tiện phải nằm trong khoảng từ {1} đến {2}.")]
         public byte? SoLanTieuChay { get; set; }
         public string MauSacTieuChay { get; set; }
         public string TietNieu { get; set; }
         public string TieuTien { get; set; }
         public string TieuTienMauSac { get; set; }
-        [Range(0, byte.MaxValue, ErrorMessage = "Số lần tiểu tiện phải nằm trong khoảng từ {1} đến {2}.")]
         public byte? TieuTienSoLuong { get; set; }
         public string TamThanKinh { get; set; }
         public string TamThanKinhKhac { get; set; }
         public string TamLyNguoiBenh { get; set; }
         public string Ngu { get; set; }
-        [Range(0, 24, ErrorMessage = "Thời gian ngủ phải nằm trong khoảng từ {1} đến {2}.")]
         public byte? NguThoiGian { get; set; }
         public string VanDong { get; set; }
         public string VanDongTchatLiet { get; set; }
@@ -116,9 +113,16 @@ namespace Medyx_EMR_BCA.ApiAssets.ViewModels
         public string ThucHienYlenhKhac { get; set; }
         public string XuTri { get; set; }
         public bool? Huy { get; set; }
-
+        public string Ylenh { get; set; }
         //Not need in body
         public string MaKhoa { get; set; }
+        public byte? MucTieu1 { get; set; }
+        public byte? MucTieu2 { get; set; }
+        public string CD1 { get; set; }
+        public string CD2 { get; set; }
+        public string CD3 { get; set; }
+        public string CD4 { get; set; }
+        public string CD5 { get; set; }
 
     }
 

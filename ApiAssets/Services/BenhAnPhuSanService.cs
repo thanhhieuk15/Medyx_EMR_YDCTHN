@@ -13,16 +13,20 @@ using Microsoft.Extensions.Options;
 using Microsoft.AspNetCore.Hosting;
 using Medyx_EMR.ApiAssets.Models;
 using Medyx_EMR.ApiAssets.QueryParameters;
+using Medyx_EMR.ApiAssets.Dto;
+using Medyx_EMR_BCA.Models;
 
 namespace Medyx_EMR.ApiAssets.Services
 {
     public class BenhAnPhuSanService
     {
         private IRepository<BenhAnPhuSan> repository = null;
+        private IRepository<ThongTinBn> repositoryThongTinBN = null;
         private IHttpContextAccessor _accessor { get; set; }
         public BenhAnPhuSanService(IHostingEnvironment hostingEnvironment = null, IOptions<PrintSetting> options = null, IHttpContextAccessor accessor = null, UploadFileRespository uploadFileRespository = null)
         {
             repository = new GenericRepository<BenhAnPhuSan>(accessor);
+            repositoryThongTinBN = new GenericRepository<ThongTinBn>(accessor);
             _accessor = accessor;
            
         }
@@ -51,6 +55,19 @@ namespace Medyx_EMR.ApiAssets.Services
             }
 
             query = QueryFilter(query, parameters);
+            return query;
+        }
+        public IQueryable<BenhAnPhuSanByBN> GetByThongTinBN(BenhAnPhuSanParameters parameters)
+        {
+            var query = from a in repository.Table
+                        join ttbn in repositoryThongTinBN.Table on a.MaBn equals ttbn.MaBn
+                        select new BenhAnPhuSanByBN
+                        {
+                            MaBa = a.MaBa,
+                            HoTenMe = ttbn.HoTen,
+                            MaBn = a.MaBn,
+                            NgaySinhMe = ttbn.NgaySinh,
+                        };
             return query;
         }
     }

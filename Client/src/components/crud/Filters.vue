@@ -60,10 +60,11 @@
         :end-placeholder="`${field.filter.placeholder} tới`"
         clearable
         :format="
-          'dd/MM/yyyy' + (field.filter.type.includes('time') ? ' HH:mm' : '')
+          'dd/MM/yyyy'
         "
+        
         :value-format="
-          'yyyy-MM-dd' + (field.filter.type.includes('time') ? ' HH:mm:ss' : '')
+          'yyyy-MM-dd'
         "
         size="medium"
       >

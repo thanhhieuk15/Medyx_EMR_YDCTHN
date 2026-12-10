@@ -203,7 +203,25 @@
               <el-input size="small" v-model="benhAn.benhNhan.hoTenCha" placeholder="VD: Nguyễn Văn A"></el-input>
             </el-form-item>
           </v-col>
-          <v-col cols="12" xs="12" sm="12" md="3" lg="4" xl="3" class="padding-cols">
+          <v-col cols="12" xs="12" sm="12" md="3" lg="4" xl="3" class="padding-cols" v-if="form.maLoaiBa == 25">
+            <el-form-item label="26. Ngày sinh của cha" prop="ngaySinhCuaCha">
+              <el-date-picker type="date" size="small" style="width: 100%" format="dd/MM/yyyy"
+                value-format="yyyy-MM-ddTHH:mm:ss" v-model="benhAn.ngaySinhCuaCha" placeholder="23/04/2000"
+                :picker-options="pickerOptions">
+              </el-date-picker>
+            </el-form-item>
+          </v-col>
+          <v-col cols="12" xs="12" sm="12" md="3" lg="4" xl="3" class="padding-cols"
+            v-if="form.maLoaiBa == 25 && tenBenhNhan != null">
+            <el-form-item label="27. Họ tên mẹ">
+              <el-select size="small" v-model="benhAn.benhNhan.hoTenMe" placeholder="Tìm kiếm họ tên mẹ"
+                @change="getMaBA">
+                <el-option v-for="(item, index) in tenBenhNhan" :key="index" :value="item" :label="item.hoTenMe">
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </v-col>
+          <v-col cols="12" xs="12" sm="12" md="3" lg="4" xl="3" class="padding-cols" v-else>
             <el-form-item label="26. Họ tên mẹ">
               <el-input size="small" v-model="benhAn.benhNhan.hoTenMe" placeholder="VD: Nguyễn Thị B"></el-input>
             </el-form-item>
@@ -364,6 +382,7 @@ import {
   updateThongTinChung,
   createBa,
   updateDongThongTinChung,
+  GetByTTBN
 } from "@/api/benh-an.js";
 import { getNhanVien } from "@/api/phieu-kham-benh-vao-vien";
 import { getQuanHuyen, getTinhThanh, getXaPhuong } from "@/api/dia-gioi.js";
@@ -429,15 +448,16 @@ export default {
           maDt: null,
           tenDt: null,
         },
-        hoTenMe:null,
-        trinhDoVHBo:null,
-        maNgheNghiepBo:null,
-        trinhDoVHMe:null,
-        maNgheNghiepMe:null,
+        hoTenMe: null,
+        trinhDoVHBo: null,
+        maNgheNghiepBo: null,
+        trinhDoVHMe: null,
+        maNgheNghiepMe: null,
         gioiTinh: null,
         ghtbhyt: null,
         hoTen: null,
         hoTenCha: null,
+
         idba: null,
         lienHe: null,
         maBn: null,
@@ -499,6 +519,8 @@ export default {
       soVaoVien: null,
       tenBv: null,
       tenDvcq: null,
+      maBaLQ: null,
+      ngaySinhCuaCha: null,
     },
     pickerOptions: {
       disabledDate(time) {
@@ -507,6 +529,7 @@ export default {
     },
     doiTuongSelect: [],
     phanLoaiBenhAn: [],
+    tenBenhNhan: [],
     tinhThanhSelect: [],
     quanHuyenSelect: [],
     xaPhuongSelect: [],
@@ -609,6 +632,7 @@ export default {
     this.getNgoaiKieuSelect();
     this.getDanTocSelect();
     this.getDoiTuongSelect();
+    this.getThongTinnByMe();
     this.randomMaBA();
     window.addEventListener("keydown", this.handlerKeyPress, false);
   },
@@ -650,7 +674,7 @@ export default {
     async getData() {
       let data = await getDetailBenhAn(this.id);
       this.benhAn = data.data;
-      
+
       if (data.data.benhNhan.tinh.maTinh) {
         this.getQuanHuyenSelect(data.data.benhNhan.tinh.maTinh);
       }
@@ -685,6 +709,14 @@ export default {
     async getPhanLoai() {
       let data = await getLoaiBenhAn();
       this.phanLoaiBenhAn = data.data;
+    },
+    async getThongTinnByMe() {
+      let data = await GetByTTBN();
+      this.tenBenhNhan = data.data;
+    },
+    getMaBA(item) {
+      this.benhAn.maBaLQ = item.maBa
+      this.benhAn.benhNhan.hoTenMe = item.hoTenMe
     },
     async getDanTocSelect() {
       let data = await apiDanToc.index();

@@ -21,10 +21,14 @@ namespace Medyx_EMR_BCA.ApiAssets.QueryParameters
 		public byte? GioiTinh { get; set; }
 		public string NamSinh { get; set; }
 		public string SoBuong { get; set; }
-		public string SoGiuong { get; set; }
+        [FromQuery(Name = "kqdt[]")]
+        public List<string> Kqdt { get; set; } = new List<string>();
+        public string SoGiuong { get; set; }
 		public string SoLuuTru { get; set; }
 		public string SoVaoVien { get; set; }
-		public DateTime? TuNgayVaoVien { get; set; }
+        [FromQuery(Name = "plbn[]")]
+        public List<string> PLBN { get; set; } = new List<string>();
+        public DateTime? TuNgayVaoVien { get; set; }
 		public DateTime? DenNgayVaoVien { get; set; }
 		public DateTime? TuNgayRaVien { get; set; }
 		public DateTime? DenNgayRaVien { get; set; }
@@ -35,7 +39,9 @@ namespace Medyx_EMR_BCA.ApiAssets.QueryParameters
 		public List<DateTime?> ngayRaVien { get; set; } = new List<DateTime?>();
 		[FromQuery(Name = "maKhoa[]")]
 		public List<string> MaKhoa { get; set; } = new List<string>();
-		[FromQuery(Name = "loaiBenhAn[]")]
+		[FromQuery(Name = "maKhoaHT[]")]
+        public List<string> MaKhoaHT { get; set; } = new List<string>();
+        [FromQuery(Name = "loaiBenhAn[]")]
 		public List<string> LoaiBenhAn { get; set; } = new List<string>();
         public byte? XacNhanLuuTru { get; set; }
         public byte? XacNhanKetThucHs { get; set; }

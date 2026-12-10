@@ -112,7 +112,6 @@
         this.benhAnkdt.giuong=this.benhAnKhoaDieuTri[0].giuong.maGiuong
       },
       getThongTinBenhNhan(data) {debugger
-        console.log(data);
         for (let key in this.thongTinBenhNhan) {
           this.thongTinBenhNhan[key] = data[key];
          

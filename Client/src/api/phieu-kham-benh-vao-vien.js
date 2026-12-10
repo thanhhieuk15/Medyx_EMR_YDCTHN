@@ -1,5 +1,5 @@
 import request from "@/utils/request";
-
+import axios from "axios";
 export function getNhanVien(params) {
   return request({
     url: "/dm-nhan-vien",
@@ -61,6 +61,5 @@ export function downloadFile(id) {
 
 export async function printDigitalSig(idba, stt, sttkhoa) {
   const  paramsd= `${window.origin}/api/benh-an-kham-sang-loc-dd/${idba}/${stt}/${sttkhoa}/${ngayYLenh}//print-ba-file/${stt}/PhieuDinhDuong.pdf`;
-  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`);
- 
+  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`,{ responseType: 'blob'}); 
 }

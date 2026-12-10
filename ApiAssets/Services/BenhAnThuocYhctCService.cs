@@ -86,7 +86,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
 			}
 			if (parameters.Sttthuoc.HasValue)
 			{
-				query = query.Where(x => x.Sttthuoc == parameters.Sttthuoc);
+				query = query.Where(x => x.Stt == parameters.Sttthuoc);
 			}
 			return query;
 		}

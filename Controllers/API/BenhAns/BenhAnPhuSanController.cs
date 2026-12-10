@@ -1,4 +1,5 @@
-﻿using Medyx_EMR.ApiAssets.Models;
+﻿using Medyx_EMR.ApiAssets.Dto;
+using Medyx_EMR.ApiAssets.Models;
 using Medyx_EMR.ApiAssets.QueryParameters;
 using Medyx_EMR.ApiAssets.Services;
 using Medyx_EMR_BCA.ApiAssets.AttributeCustom;
@@ -53,7 +54,13 @@ namespace Medyx_EMR.Controllers.API.BenhAns
             }
             return model;
         }
-
+        [HttpGet("get-by-ttbn")]
+        [SetActionContextItem(ActionType.PagedList)]
+        public Response<BenhAnPhuSanByBN> GetByThongTinBN([FromQuery] BenhAnPhuSanParameters parameters)
+        {
+            IQueryable<BenhAnPhuSanByBN> query = _benhAnPhuSanService.GetByThongTinBN(parameters);
+            return Res<BenhAnPhuSanByBN>.Get(query, parameters.PageNumber, parameters.PageSize);
+        }
         // POST api/<BenhAnKhoaDieuTriController>
         [HttpPost]
         public ActionResult Post([FromBody] BenhAnPhuSan Info)

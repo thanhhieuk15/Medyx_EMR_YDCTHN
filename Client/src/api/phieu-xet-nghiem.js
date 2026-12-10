@@ -67,8 +67,7 @@ export function handleUpDateCrete(data) {
 }
 export function printDigitalSig(idba, stt,sttKhoa, ngayYLenh) {
   const  paramsd= `${window.origin}/api/benh-an-phieu-xet-nghiem/${idba}/${stt}/${sttKhoa}/${ngayYLenh}//print-ba-file/Phieuxetnghiem.pdf`;
-  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`);
-}
+  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`,{ responseType: 'blob'});}
 export function ViewFileKQ(idba, idhis) {
   return request({
     url: `/benh-an-chuan-doan-hinh-anh-ket-qua/${idba}/xem-file-kq/${idhis}`,

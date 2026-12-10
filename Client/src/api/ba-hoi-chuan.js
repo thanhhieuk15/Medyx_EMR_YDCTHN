@@ -46,8 +46,7 @@ export async function print(idba, stt) {
 }
 export function printDigitalSig(idba, stt,sttKhoa) {
   const  paramsd= `${window.origin}/api/benh-an-hoi-chuan/${idba}/${stt}/${sttKhoa}///print-ba-file/${stt}/Phieuxetnghiem.pdf`;
-  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`);
-}
+  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`,{ responseType: 'blob'});}
 // export async function printDigitalSig(idba, stt) {
 
 //   const  paramsd= `${window.origin}/api/benh-an-hoi-chuan/${idba}/print-ba-file/${stt}/${idba}.pdf`;

@@ -1,23 +1,10 @@
 <template>
   <component :is="wrapperComponent">
     <v-container fluid class="overflow-auto">
-      <component
-        :is="headerComponent"
-        :isSearching.sync="isSearching"
-        :title="title"
-        :onlyTable="onlyTable"
-        :hasExit="hasExit"
-        @creating="showCreateForm"
-        :actions="actions"
-        :paramHeader="paramHeader"
-        @reset="reset"
-        @reload="getData"
-        :hasCheckbox="hasCheckbox"
-        @getDataCheck="handleGetCheckBox"
-        :permission="permission"
-        @search="handleSearch"
-        @filter-change="getData(1)"
-      ></component>
+      <component :is="headerComponent" :isSearching.sync="isSearching" :title="title" :onlyTable="onlyTable"
+        :hasExit="hasExit" @creating="showCreateForm" :actions="actions" :paramHeader="paramHeader" @reset="reset"
+        @reload="getData()" :hasCheckbox="hasCheckbox" @getDataCheck="handleGetCheckBox" :permission="permission"
+        @search="handleSearch" :isSortingAsc.sync="isSortingAsc" @searchSort="handleSortAsc" @filter-change="getData(1)"></component>
       <!-- <component
         :is="filtersComponent"
         :filterParams="filterParams"
@@ -25,98 +12,38 @@
         :fields="fields"
         @filter-change="getData(1)"
       ></component> -->
-      <component
-        :is="filtersComponent"
-        :filterParams="filterParams"
-        :categories="categories"
-        :fields="fields"
-      ></component>
+      <component :is="filtersComponent" :filterParams="filterParams" :categories="categories" :fields="fields">
+      </component>
       <slot name="slot-header"></slot>
-      <component
-        :is="dataTableComponent"
-        ref="elTable"
-        :table-data="tableData"
-        :pagination="pagination"
-        :headers="headers"
-        :actions="actions"
-        :primaryKey="primaryKey"
-        :destroy="apiCrudFunctions.destroy"
-        :print="apiCrudFunctions.print"
-        :printDigitalSig="apiCrudFunctions.printDigitalSig"
-        :View="apiCrudFunctions.View"
-        :sign="apiCrudFunctions.sign"
-        :is-searching="isSearching"
-        :tableHeight="tableHeight"
-        :filter-params="filterParams"
-        :editing="editing"
-        :currentEditingRowId="currentEditingRowId"
-        :crudId="crudId"
-        @deleted="getData()"
-        @filter-change="getData(1)"
-        @search="handleSearch"
-        @exporting="exportData"
-        @editing="showEditForm($event)"
-        @show-file="showFileDialog($event)"
-        @current-editing-row-changed="currentEditingRowId = $event"
-        @clickFile="$emit('clickFile', $event)"
-       
-      ></component>
+      <component :is="dataTableComponent" ref="elTable" :table-data="tableData" :pagination="pagination"
+        :headers="headers" :actions="actions" :primaryKey="primaryKey" :destroy="apiCrudFunctions.destroy"
+        :print="apiCrudFunctions.print" :printDigitalSig="apiCrudFunctions.printDigitalSig"
+        :View="apiCrudFunctions.View" :sign="apiCrudFunctions.sign" :is-searching="isSearching"
+        :tableHeight="tableHeight" :filter-params="filterParams" :editing="editing"
+        :currentEditingRowId="currentEditingRowId" :crudId="crudId" @deleted="getData()" @filter-change="getData(1)"
+        @search="handleSearch" :isSortingAsc.sync="isSortingAsc" @searchSort="handleSortAsc" @exporting="exportData" @editing="showEditForm($event)"
+        @show-file="showFileDialog($event)" @current-editing-row-changed="currentEditingRowId = $event"
+        @clickFile="$emit('clickFile', $event)"></component>
 
-      <component
-        :is="fileComponent"
-        :show-file.sync="showFile"
-        :currentRowData="currentRowData"
-        :permission="permission"
-        @reload="getData"
-      ></component>
+      <component :is="fileComponent" :show-file.sync="showFile" :currentRowData="currentRowData"
+        :permission="permission" @reload="getData"></component>
 
-      <component
-        :is="createFormComponent"
-        :store="apiCrudFunctions.store"
-        :categories="categories"
-        :createForm="createForm"
-        :creatableFields="creatableFields"
-        :primaryKey="primaryKey"
-        :customFormFields="customFormFields"
-        :creating.sync="creating"
-        :crudId="crudId"
-        @reload="
+      <component :is="createFormComponent" :store="apiCrudFunctions.store" :categories="categories"
+        :createForm="createForm" :creatableFields="creatableFields" :primaryKey="primaryKey"
+        :customFormFields="customFormFields" :creating.sync="creating" :crudId="crudId" @reload="
           resetCreateForm();
-          getData(1);
-        "
-        @form-reset="resetCreateForm"
-      ></component>
-      <component
-        :is="editFormComponent"
-        :update="apiCrudFunctions.update"
-        :categories="categories"
-        :form="form"
-        :editableFields="editableFields"
-        :primaryKey="primaryKey"
-        :currentEditingRowId="currentEditingRowId"
-        :customFormFields="customFormFields"
-        :editing.sync="editing"
-        :crudId="crudId"
-        @editing-cancelled="editing = false"
-        @reload="getData"
-      ></component>
+        getData(1);
+        " @form-reset="resetCreateForm"></component>
+      <component :is="editFormComponent" :update="apiCrudFunctions.update" :categories="categories" :form="form"
+        :editableFields="editableFields" :primaryKey="primaryKey" :currentEditingRowId="currentEditingRowId"
+        :customFormFields="customFormFields" :editing.sync="editing" :crudId="crudId"
+        @editing-cancelled="editing = false" @reload="getData"></component>
 
-      <component
-        :is="dialogComponent"
-        :currentRowData="currentRowData"
-        :showDialog.sync="showDialog"
-        :editing="dialogEditing"
-        :permission="permission"
-        @reload="getData"
-      ></component>
+      <component :is="dialogComponent" :currentRowData="currentRowData" :showDialog.sync="showDialog"
+        :editing="dialogEditing" :permission="permission" @reload="getData"></component>
 
-      <component
-        :is="paginationComponent"
-        :pagination="pagination"
-        :filter-params="filterParams"
-        @page-changed="getData"
-        @per-page-changed="getData(1)"
-      ></component>
+      <component :is="paginationComponent" :pagination="pagination" :filter-params="filterParams"
+        @page-changed="getData" @per-page-changed="getData(1)"></component>
       <!-- v-if="!onlyTable" -->
       <div class="mt-4">
         <slot name="sub-table"></slot>
@@ -145,10 +72,13 @@ export default {
       return this.wrapper ? AppWrapper : "Fragment";
     },
   },
-  methods:{
+  methods: {
     handleSearch() {
-      console.log("Tìm kiếm")
       this.getData(1); // Hoặc phương thức tìm kiếm của bạn
+    },
+
+    refresh() {
+      this.getData();
     }
   },
   props: {
@@ -158,7 +88,7 @@ export default {
     },
     paramHeader: {
       type: Object,
-      default: () => {},
+      default: () => { },
     },
     fileComponent: {
       type: Object,
@@ -209,6 +139,10 @@ export default {
     },
     dialogComponent: {
       type: Object,
+    }, 
+    isSortingAsc: {
+      type: Boolean,
+      default: true,
     },
   },
 };

@@ -13,6 +13,7 @@ var KhoaArray = [];
 var LoaiKQArray = [];
 var NhanVienArray = [];
 var CoQuanArray = [];
+var DMBA_LoaiBA = [];
 //biến lưu class hình mũi tên lên và xuống khi kích vào header của bảng để sort các bản ghi trong bảng
 var descending = "fa fa-arrow-down";
 var ascending = "fa fa-arrow-up";
@@ -743,6 +744,48 @@ var GeneralCategory = {
                 },
                 error: function (ex) {
                     console.log('Có lỗi xảy ra khi load danh mục khoa' + ex)
+                }
+            });
+        })
+    },
+    //Load danh mục loai BA
+    //Element id=cboKhoa, id mặc định của combo: defaultID
+    LoadDMBA_LoaiBA: function (idCombo, defaultID) {
+        $(document).ready(function () {
+            $.ajax({
+                type: 'GET',
+                url: '/GeneralCategory/GetAllDMBA_LoaiBA',
+                dataType: 'json',
+                width: '100%',
+                data: {},
+                success: function (regions) {
+                    DMBA_LoaiBA = [];
+                    var dataResults = $.map(regions, function (value, key) {
+                        return {
+                            text: value.tenLoaiBA,
+                            id: value.maLoaiBA
+                        }
+                    });
+                    KhoaArray = dataResults.concat();
+                    $('#' + idCombo).select2({
+                        initSelection: function (element, callback) {
+                            for (var i = 0; i < dataResults.length; i++) {
+                                if (dataResults[i].id == element.val()) {
+                                    defaultID = element.val();
+                                    var defaultText = dataResults[i].text;
+                                }
+                            }
+                            callback({
+                                id: defaultID, text: defaultText
+                            });
+                        },
+                        width: '100%',
+                        placeholder: 'Chọn loại bệnh án',
+                        data: dataResults,
+                    }).select2('val', defaultID);
+                },
+                error: function (ex) {
+                    console.log('Có lỗi xảy ra khi load danh mục loại bệnh án' + ex)
                 }
             });
         })

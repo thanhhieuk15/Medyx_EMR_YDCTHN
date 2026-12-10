@@ -14,104 +14,234 @@
                   : "Thêm mới phiếu theo dõi chăm sóc bệnh nhân"
               }}
             </div>
-            <i
-              >(<span style="color: red; font-weight: bold">*</span>) : Mục bắt
-              buộc</i
-            >
+            <i>(<span style="color: red; font-weight: bold">*</span>) : Mục bắt buộc</i>
           </div>
         </div>
         <div>
           <div class="d-flex">
-            <v-btn
-              color="primary"
-              @click="submit('form')"
-              small
-              :disabled="edit ? disableActions.create : disableActions.modify"
-            >
-              <v-icon small left> mdi-pencil </v-icon
-              >{{ edit ? "Cập nhật" : "Thêm mới" }}
+            <v-btn color="primary" @click="submit('form')" small
+              :disabled="edit ? disableActions.create : disableActions.modify">
+              <v-icon small left> mdi-pencil </v-icon>{{ edit ? "Cập nhật" : "Thêm mới" }}
             </v-btn>
           </div>
         </div>
       </div>
-      <v-progress-linear
-        color="primary"
-        rounded
-        value="100"
-        height="2"
-      ></v-progress-linear>
+      <v-progress-linear color="primary" rounded value="100" height="2"></v-progress-linear>
       <el-form :model="form" :rules="rules" ref="form" class="px-2">
         <v-row class="mt-0">
           <v-col v-if="edit" cols="12">
-            <el-checkbox
-              v-model="form.huy"
-              :disabled="disableActions.modify || form.idhis"
-              >Đã hủy</el-checkbox
-            >
+            <el-checkbox v-model="form.huy" :disabled="disableActions.modify || form.idhis">Đã hủy</el-checkbox>
           </v-col>
-          <v-col xl="3" lg="4" md="6" class="padding-cols">
-            <el-form-item
-              label="Bệnh khoa điều trị (Mã bệnh - tên bệnh)"
-              prop="maBenh"
-            >
+          <!-- <v-col xl="3" lg="4" md="6" class="padding-cols">
+            <el-form-item label="Bệnh khoa điều trị (Mã bệnh - tên bệnh)" prop="maBenh">
               <el-input size="small" v-model="form.maBenh" disabled></el-input>
             </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="6" class="padding-cols">
+          </v-col> -->
+          <!-- <v-col xl="12" lg="12" md="12" class="padding-cols">
             <el-form-item label="Chẩn đoán">
-              <base-select-async
-                placeholder="Tìm kiếm theo mã bệnh"
-                v-model="form.chanDoan"
-                :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
-                keyValue="tenBenh"
-                :apiFunc="getBenhTat"
-                style="width: 100%"
-                size="small"
-              ></base-select-async>
+              <el-input size="small" v-model="form.diUngMota"></el-input>
             </el-form-item>
-          </v-col>
+          </v-col> -->
+          <v-row>
+            <v-col xl="12" lg="12" md="12" class="padding-cols">
+              <el-form-item label="Chẩn đoán 1" class="textStyle">
+                <el-input size="small" v-model="form.cD1"></el-input>
+              </el-form-item>
+            </v-col>
+            <v-col cols="6">
+              <v-col xl="4" lg="4" md="4" class="padding-cols">
+                <el-form-item label="Mục tiêu 1">
+                  <el-radio-group style="width: 100%" size="small" v-model="form.hoHapSloxy">
+                    <el-radio :label="1">Có</el-radio>
+                    <el-radio :label="2">Không</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+              </v-col>
+              <v-col xl="8" lg="8" md="8" class="padding-cols">
+                <el-form-item label="Mục tiêu 1">
+                  <el-input size="small" v-model="form.phuTinhChat"></el-input>
+                </el-form-item>
+              </v-col>
+            </v-col>
+            <v-col cols="6">
+              <v-col xl="4" lg="4" md="4" class="padding-cols">
+                <el-form-item label=" Mục tiêu 2">
+                  <el-radio-group style="width: 100%" size="small" v-model="form.soLanTieuChay">
+                    <el-radio :label="1">Có</el-radio>
+                    <el-radio :label="2">Không</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+              </v-col>
+              <v-col xl="8" lg="8" md="8" class="padding-cols">
+                <el-form-item label="Mục tiêu 2">
+                  <el-input size="small" v-model="form.mauSacTieuChay"></el-input>
+                </el-form-item>
+              </v-col>
+            </v-col>
+            <v-col xl="12" lg="12" md="12" class="padding-cols">
+              <el-form-item label="Chẩn đoán 2" class="textStyle">
+                <el-input size="small" v-model="form.cD2"></el-input>
+              </el-form-item>
+            </v-col>
+            <v-col cols="6">
+              <v-col xl="4" lg="4" md="4" class="padding-cols">
+                <el-form-item label="Mục tiêu 1">
+                  <el-radio-group style="width: 100%" size="small" v-model="form.tieuTienSoLuong">
+                    <el-radio :label="1">Có</el-radio>
+                    <el-radio :label="2">Không</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+              </v-col>
+              <v-col xl="8" lg="8" md="8" class="padding-cols">
+                <el-form-item label="Mục tiêu 1">
+                  <el-input size="small" v-model="form.tamThanKinhKhac"></el-input>
+                </el-form-item>
+              </v-col>
+            </v-col>
+            <v-col cols="6">
+              <v-col xl="4" lg="4" md="4" class="padding-cols">
+                <el-form-item label="Mục tiêu 2">
+                  <el-radio-group style="width: 100%" size="small" v-model="form.nguThoiGian">
+                    <el-radio :label="1">Có</el-radio>
+                    <el-radio :label="2">Không</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+              </v-col>
+              <v-col xl="8" lg="8" md="8" class="padding-cols">
+                <el-form-item label="Mục tiêu 2">
+                  <el-input size="small" v-model="form.vetThuongViTri"></el-input>
+                </el-form-item>
+              </v-col>
+            </v-col>
+            <v-col xl="12" lg="12" md="12" class="padding-cols">
+              <el-form-item label="Chẩn đoán 3" class="textStyle">
+                <el-input size="small" v-model="form.cD3"></el-input>
+              </el-form-item>
+            </v-col>
+            <v-col cols="6">
+              <v-col xl="4" lg="4" md="4" class="padding-cols">
+                <el-form-item label="Mục tiêu 1">
+                  <el-radio-group style="width: 100%" size="small" v-model="form.huongDanNoiQuy">
+                    <el-radio :label="1">Có</el-radio>
+                    <el-radio :label="2">Không</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+              </v-col>
+              <v-col xl="8" lg="8" md="8" class="padding-cols">
+                <el-form-item label="Mục tiêu 1">
+                  <el-input size="small" v-model="form.nhanDinhKhac"></el-input>
+                </el-form-item>
+              </v-col>
+            </v-col>
+            <v-col cols="6">
+              <v-col xl="4" lg="4" md="4" class="padding-cols">
+                <el-form-item label="Mục tiêu 2">
+                  <el-radio-group style="width: 100%" size="small" v-model="form.theoDoiDhst">
+                    <el-radio :label="1">Có</el-radio>
+                    <el-radio :label="2">Không</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+              </v-col>
+              <v-col xl="8" lg="8" md="8" class="padding-cols">
+                <el-form-item label="Mục tiêu 2">
+                  <el-input size="small" v-model="form.veSinhCaNhan"></el-input>
+                </el-form-item>
+              </v-col>
+            </v-col>
+            <v-col xl="12" lg="12" md="12" class="padding-cols">
+              <el-form-item label="Chẩn đoán 4" class="textStyle">
+                <el-input size="small" v-model="form.cD4"></el-input>
+              </el-form-item>
+            </v-col>
+            <v-col cols="6">
+              <v-col xl="4" lg="4" md="4" class="padding-cols">
+                <el-form-item label="Mục tiêu 1">
+                  <el-radio-group style="width: 100%" size="small" v-model="form.khiDungTanSo">
+                    <el-radio :label="1">Có</el-radio>
+                    <el-radio :label="2">Không</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+              </v-col>
+              <v-col xl="8" lg="8" md="8" class="padding-cols">
+                <el-form-item label="Mục tiêu 1">
+                  <el-input size="small" v-model="form.thuThuatDy"></el-input>
+                </el-form-item>
+              </v-col>
+            </v-col>
+            <v-col cols="6">
+              <v-col xl="4" lg="4" md="4" class="padding-cols">
+                <el-form-item label="Mục tiêu 2">
+                  <el-radio-group style="width: 100%" size="small" v-model="form.testDhmmSoLan">
+                    <el-radio :label="1">Có</el-radio>
+                    <el-radio :label="2">Không</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+              </v-col>
+              <v-col xl="8" lg="8" md="8" class="padding-cols">
+                <el-form-item label="Mục tiêu 2">
+                  <el-input size="small" v-model="form.thuThuatDyVltl"></el-input>
+                </el-form-item>
+              </v-col>
+            </v-col>
+            <v-col xl="12" lg="12" md="12" class="padding-cols">
+              <el-form-item label="Chẩn đoán 5" class="textStyle">
+                <el-input size="small" v-model="form.cD5"></el-input>
+              </el-form-item>
+            </v-col>
+            <v-col cols="6">
+              <v-col xl="4" lg="4" md="4" class="padding-cols">
+                <el-form-item label="Mục tiêu 1">
+                  <el-radio-group style="width: 100%" size="small" v-model="form.mucTieu1">
+                    <el-radio :label="1">Có</el-radio>
+                    <el-radio :label="2">Không</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+              </v-col>
+              <v-col xl="8" lg="8" md="8" class="padding-cols">
+                <el-form-item label="Mục tiêu 1">
+                  <el-input size="small" v-model="form.thuThuatDyThuoc"></el-input>
+                </el-form-item>
+              </v-col>
+            </v-col>
+            <v-col cols="6">
+              <v-col xl="4" lg="4" md="4" class="padding-cols">
+                <el-form-item label="Mục tiêu 2">
+                  <el-radio-group style="width: 100%" size="small" v-model="form.mucTieu2">
+                    <el-radio :label="1">Có</el-radio>
+                    <el-radio :label="2">Không</el-radio>
+                  </el-radio-group>
+                </el-form-item>
+              </v-col>
+              <v-col xl="8" lg="8" md="8" class="padding-cols">
+                <el-form-item label="Mục tiêu 2">
+                  <el-input size="small" v-model="form.thuThuatTayY"></el-input>
+                </el-form-item>
+              </v-col>
+            </v-col>
+          </v-row>
+
           <v-col xl="3" lg="4" md="4" class="padding-cols">
             <el-form-item label="Khoa chăm sóc">
-              <base-select-async
-                v-model="form.sttkhoa"
-                placeholder="Tìm kiếm theo stt khoa điều trị"
-                @get-item="getItemKhoaChamSoc"
-                :label="(item) => `${item.maKhoa} - ${item.khoa.tenKhoa}`"
-                keyValue="stt"
-                :apiFunc="getKhoaDieuTri"
-                style="width: 100%"
-                size="small"
-              ></base-select-async>
+              <base-select-async v-model="form.sttkhoa" placeholder="Tìm kiếm theo stt khoa điều trị"
+                @get-item="getItemKhoaChamSoc" :label="(item) => `${item.maKhoa} - ${item.khoa.tenKhoa}`" keyValue="stt"
+                :apiFunc="getKhoaDieuTri" style="width: 100%" size="small"></base-select-async>
             </el-form-item>
           </v-col>
           <v-col xl="3" lg="4" md="4" class="padding-cols">
             <el-form-item label="Ngày vào khoa">
-              <el-date-picker
-                size="small"
-                style="width: 100%"
-                v-model="ngayVaoKhoa"
-                type="datetime"
-                disabled
-                format="dd/MM/yyyy HH:mm"
-                value-format="yyyy-MM-ddTHH:mm:ss"
-              >
+              <el-date-picker size="small" style="width: 100%" v-model="ngayVaoKhoa" type="datetime" disabled
+                format="dd/MM/yyyy HH:mm" value-format="yyyy-MM-ddTHH:mm:ss">
               </el-date-picker>
             </el-form-item>
           </v-col>
 
           <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Ngày bắt đầu chăm sóc">
-              <el-date-picker
-                type="datetime"
-                value-format="yyyy-MM-ddTHH:mm:ss"
-                format="dd/MM/yyyy HH:mm"
-                v-model="form.ngayChamSocBd"
-                size="small"
-                style="width: 100%"
-              ></el-date-picker>
+            <el-form-item label="Ngày tháng">
+              <el-date-picker type="datetime" value-format="yyyy-MM-ddTHH:mm:ss" format="dd/MM/yyyy HH:mm"
+                v-model="form.ngayChamSocBd" size="small" style="width: 100%"></el-date-picker>
             </el-form-item>
           </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
+          <!-- <v-col xl="3" lg="4" md="4" class="padding-cols">
             <el-form-item label="Ngày kết thúc chăm sóc">
               <el-date-picker
                 type="datetime"
@@ -122,8 +252,8 @@
                 style="width: 100%"
               ></el-date-picker>
             </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
+          </v-col> -->
+          <!-- <v-col xl="3" lg="4" md="4" class="padding-cols">
             <el-form-item label="Ngày chăm sóc thứ">
               <el-input-number
                 style="width: 100%"
@@ -133,8 +263,8 @@
               >
               </el-input-number>
             </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
+          </v-col> -->
+          <!-- <v-col xl="3" lg="4" md="4" class="padding-cols">
             <el-form-item label="Ngày giờ chăm sóc" prop="ngayChamSoc">
               <el-date-picker
                 type="datetime"
@@ -145,22 +275,16 @@
                 style="width: 100%"
               ></el-date-picker>
             </el-form-item>
-          </v-col>
+          </v-col> -->
           <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Điều dưỡng chăm sóc" prop="dieuDuong">
-              <base-select-async
-                placeholder="Tìm kiếm theo tên"
-                v-model="form.dieuDuong"
-                :label="(item) => `${item.hoTen}`"
-                keyValue="maNv"
-                :apiFunc="getNhanVien"
-                style="width: 100%"
-                size="small"
-              ></base-select-async>
+            <el-form-item label="Tên Điều dưỡng thực hiện" prop="dieuDuong">
+              <base-select-async placeholder="Tìm kiếm theo tên" v-model="form.dieuDuong"
+                :label="(item) => `${item.hoTen}`" keyValue="maNv" :apiFunc="getNhanVien" style="width: 100%"
+                size="small"></base-select-async>
             </el-form-item>
           </v-col>
           <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Dị ứng">
+            <el-form-item label="Tiền sử dị ứng">
               <el-radio-group style="width: 100%" v-model="form.diUng">
                 <el-radio :label="1">Có</el-radio>
                 <el-radio :label="2">Không</el-radio>
@@ -172,62 +296,28 @@
               <el-input size="small" v-model="form.diUngMota"></el-input>
             </el-form-item>
           </v-col>
-          <v-col xl="6" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Thuốc">
-              <el-input size="small" v-model="form.thuoc"></el-input>
+          <v-col xl="6" lg="4" md="4" class="padding-cols">
+            <el-form-item label="tiền sử bệnh">
+              <el-input size="small" v-model="form.tienSuGiaDinh"></el-input>
             </el-form-item>
           </v-col>
-          <v-col xl="3" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Tiền sử gia đình">
-              <br />
-              <el-checkbox
-                size="small"
-                @change="setModelCheckBox"
-                v-for="(item, index) in checkBoxData.tienSuGiaDinh"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
-          </v-col>
+
           <v-col xl="3" lg="4" md="4" class="padding-cols">
             <el-form-item label="Cấp chăm sóc">
-              <el-select
-                size="small"
-                style="width: 100%"
-                v-model="form.capCs"
-                @change="changeCapCs"
-              >
-                <el-option
-                  v-for="item in checkBoxData.CapCS"
-                  :key="item.ma"
-                  :label="item.ten"
-                  :value="item.ma"
-                >
+              <el-select size="small" style="width: 100%" v-model="form.capCs" @change="changeCapCs">
+                <el-option v-for="item in checkBoxData.CapCS" :key="item.ma" :label="item.ten" :value="item.ma">
                 </el-option>
               </el-select>
             </el-form-item>
           </v-col>
           <v-col xl="2" lg="4" md="4" class="padding-cols">
             <el-form-item label="Mạch (nhịp/phút)">
-              <el-input
-                size="small"
-                type="number"
-                controls-position="right"
-                v-model="form.mach"
-              ></el-input>
+              <el-input size="small" type="number" controls-position="right" v-model="form.mach"></el-input>
             </el-form-item>
           </v-col>
           <v-col xl="2" lg="4" md="4" class="padding-cols">
             <el-form-item label="Nhiệt độ (℃)" prop="nhietDo">
-              <el-input
-                size="small"
-                v-model="form.nhietDo"
-                type="number"
-                step="0.1"
-                controls-position="right"
-              >
+              <el-input size="small" v-model="form.nhietDo" type="number" step="0.1" controls-position="right">
               </el-input>
             </el-form-item>
           </v-col>
@@ -238,125 +328,28 @@
           </v-col>
           <v-col xl="2" lg="3" md="3" class="padding-cols">
             <el-form-item label="Cân nặng (Kg)">
-              <el-input
-                size="small"
-                type="number"
-                :min="0"
-                controls-position="right"
-                step="0.1"
-                v-model="form.canNang"
-              >
+              <el-input size="small" type="number" :min="0" controls-position="right" step="0.1" v-model="form.canNang">
               </el-input>
             </el-form-item>
           </v-col>
           <v-col xl="2" lg="3" md="3" class="padding-cols">
             <el-form-item label="Nhịp thở (lần/phút)">
-              <el-input
-                size="small"
-                type="number"
-                controls-position="right"
-                v-model="form.nhipTho"
-              >
+              <el-input size="small" type="number" controls-position="right" v-model="form.nhipTho">
               </el-input>
             </el-form-item>
           </v-col>
           <v-col xl="2" lg="3" md="3" class="padding-cols">
             <el-form-item label="SpO2">
-              <el-input
-                size="small"
-                type="number"
-                controls-position="right"
-                step="0.1"
-                v-model="form.spO2"
-              ></el-input>
+              <el-input size="small" type="number" controls-position="right" step="0.1" v-model="form.spO2"></el-input>
+            </el-form-item>
+          </v-col>
+          <v-col xl="2" lg="3" md="3" class="padding-cols">
+            <el-form-item label="chiều cao">
+              <el-input type="number" size="small" :min="0" :step="0.01" v-model="form.chieuCao"></el-input>
             </el-form-item>
           </v-col>
 
-          <v-col xl="12" lg="12" md="12" class="padding-cols">
-            <el-form-item label="Ý thức">
-              <br />
-              <div v-if="capChamSoc == MA_CAP_I">
-                <el-checkbox
-                  class="width-checkbox"
-                  @change="setModelCheckBox"
-                  size="small"
-                  v-for="(item, index) in checkBoxData.YThucCSCapI"
-                  :key="index"
-                  v-model="item.checkbox"
-                >
-                  {{ item.ten }}
-                </el-checkbox>
-              </div>
-              <div v-else>
-                <el-checkbox
-                  class="width-checkbox"
-                  @change="setModelCheckBox"
-                  size="small"
-                  v-for="(item, index) in checkBoxData.YThucCSCapII"
-                  :key="index"
-                  v-model="item.checkbox"
-                >
-                  {{ item.ten }}
-                </el-checkbox>
-              </div>
-            </el-form-item>
-          </v-col>
-          <v-col xl="6" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Thể trạng">
-              <br />
-              <div v-if="capChamSoc == MA_CAP_I">
-                <el-checkbox
-                  class="width-checkbox"
-                  @change="setModelCheckBox"
-                  size="small"
-                  v-for="(item, index) in checkBoxData.TheTrangCSCapI"
-                  :key="index"
-                  v-model="item.checkbox"
-                >
-                  {{ item.ten }}
-                </el-checkbox>
-              </div>
-              <div v-else>
-                <el-checkbox
-                  class="width-checkbox"
-                  @change="setModelCheckBox"
-                  size="small"
-                  v-for="(item, index) in checkBoxData.TheTrangCSCapII"
-                  :key="index"
-                  v-model="item.checkbox"
-                >
-                  {{ item.ten }}
-                </el-checkbox>
-              </div>
-            </el-form-item>
-          </v-col>
-          <v-col xl="6" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Thể trạng-chiều cao">
-              <el-input
-                type="number"
-                size="small"
-                :min="0"
-                :step="0.01"
-                v-model="form.chieuCao"
-              ></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="6" lg="6" md="4" class="padding-cols">
-            <el-form-item label="Phù">
-              <br />
-              <el-checkbox
-                class="width-checkbox"
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.phu"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="3" md="4" class="padding-cols">
+          <!-- <v-col xl="3" lg="3" md="4" class="padding-cols">
             <el-form-item label="Vị trí phù">
               <el-input size="small" v-model="form.phuVitri"></el-input>
             </el-form-item>
@@ -365,171 +358,88 @@
             <el-form-item label="Tính chất phù">
               <el-input size="small" v-model="form.phuTinhChat"></el-input>
             </el-form-item>
+          </v-col> -->
+
+          <v-col xl="12" lg="12" md="12" class="padding-cols">
+            <el-form-item label="Toàn thân" class="textStyle"> </el-form-item>
           </v-col>
           <v-col xl="6" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Da niêm mạc">
-              <br />
-              <el-checkbox
-                class="width-checkbox"
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.DaNiemMac"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
-          </v-col>
-          <v-col xl="2" lg="2" md="2" class="padding-cols">
-            <el-form-item label="Tuần hoàn">
-              <el-select
-                size="small"
-                style="width: 100%"
-                v-model="form.tuanHoan"
-              >
-                <el-option
-                  v-for="item in checkBoxData.TuanHoanCS"
-                  :key="item.ma"
-                  :label="item.ten"
-                  :value="item.ma"
-                >
-                </el-option>
-              </el-select>
-            </el-form-item>
-          </v-col>
-          <v-col xl="4" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Tính chất đau ngực">
-              <el-input
-                size="small"
-                v-model="form.tuanHoanTchatDauNguc"
-              ></el-input>
-            </el-form-item>
+            <v-combobox v-model="daNiemMac" :items="getDanhMucChamSoc('DaNiemMac')" item-text="ten" item-value="ma"
+              label="Da niêm mạc" multiple chips @change="setModelCheckBoxChamSoc('daNiemMac')"></v-combobox>
           </v-col>
           <v-col xl="6" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Hô hấp">
-              <br />
-              <div v-if="capChamSoc == MA_CAP_I">
-                <el-checkbox
-                  class="width-checkbox"
-                  @change="setModelCheckBox"
-                  size="small"
-                  v-for="(item, index) in checkBoxData.HoHapCSCapI"
-                  :key="index"
-                  v-model="item.checkbox"
-                >
-                  {{ item.ten }}
-                </el-checkbox>
-              </div>
-              <div v-else>
-                <el-checkbox
-                  class="width-checkbox"
-                  @change="setModelCheckBox"
-                  size="small"
-                  v-for="(item, index) in checkBoxData.HoHapCSCapII"
-                  :key="index"
-                  v-model="item.checkbox"
-                >
-                  {{ item.ten }}
-                </el-checkbox>
-              </div>
-            </el-form-item>
-          </v-col>
-          <v-col xl="2" lg="2" md="2" class="padding-cols">
-            <el-form-item label="Thở oxi">
-              <el-input
-                size="small"
-                type="number"
-                :min="0"
-                v-model="form.hoHapSloxy"
-              ></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="2" lg="2" md="2" class="padding-cols">
-            <el-form-item label="Tính chất đờm">
-              <el-input size="small" v-model="form.hoHapTchatDom"></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="2" lg="2" md="2" class="padding-cols">
-            <el-form-item label="Dẫn lưu">
-              <el-input size="small" v-model="form.hoHapDanLuu"></el-input>
-            </el-form-item>
+            <v-combobox v-model="dienBien" :items="getDanhMucChamSoc('TriGiac')" item-text="ten" item-value="ma"
+              label="Tri giác/G" multiple chips @change="setModelCheckBoxChamSoc('dienBien')"></v-combobox>
           </v-col>
           <v-col xl="6" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Tiêu hóa">
-              <br />
-              <el-checkbox
-                class="width-checkbox"
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.TieuHoa"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
+            <v-combobox v-model="ylenh" :items="getDanhMucChamSoc('TheTrang')" item-text="ten" item-value="ma"
+              label="Thể trạng" multiple chips @change="setModelCheckBoxChamSoc('ylenh')"></v-combobox>
+          </v-col>
+
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="phu" :items="getDanhMucChamSoc('Phu')" item-text="ten" item-value="ma" label="Phù"
+              multiple chips @change="setModelCheckBoxChamSoc('phu')"></v-combobox>
+          </v-col>
+          <v-col xl="12" lg="12" md="12" class="padding-cols">
+            <el-form-item label="Tuần hoàn" class="textStyle"> </el-form-item>
           </v-col>
           <v-col xl="6" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Vị trí đau bụng">
-              <el-input
-                size="small"
-                v-model="form.tieuHoaVitriDauBung"
-              ></el-input>
-            </el-form-item>
+            <v-combobox v-model="phuVitri" :items="getDanhMucChamSoc('TinhChatMach')" item-text="ten" item-value="ma"
+              label="Tính chất mạch" multiple chips @change="setModelCheckBoxChamSoc('phuVitri')"></v-combobox>
           </v-col>
           <v-col xl="6" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Đại tiện">
-              <br />
-              <el-checkbox
-                class="width-checkbox"
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.DaiTien"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
+            <v-combobox v-model="tuanHoanTchatDauNguc" :items="getDanhMucChamSoc('DauNguc')" item-text="ten"
+              item-value="ma" label="Đau ngực" multiple chips
+              @change="setModelCheckBoxChamSoc('tuanHoanTchatDauNguc')"></v-combobox>
           </v-col>
-          <v-col xl="3" lg="3" md="3" class="padding-cols">
-            <el-form-item label="Đại tiện-số lần">
-              <el-input
-                size="small"
-                type="number"
-                :min="0"
-                v-model="form.tieuTienSoLuong"
-              ></el-input>
-            </el-form-item>
+          <v-col xl="12" lg="12" md="12" class="padding-cols">
+            <el-form-item label="Hô hấp" class="textStyle"> </el-form-item>
           </v-col>
-          <v-col xl="3" lg="3" md="3" class="padding-cols">
-            <el-form-item label="Đại tiện-màu sắc">
-              <el-input size="small" v-model="form.tieuTienMauSac"></el-input>
-            </el-form-item>
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="tuanHoan" :items="getDanhMucChamSoc('KieuTho')" item-text="ten" item-value="ma"
+              label="Kiểu thở" multiple chips @change="setModelCheckBoxChamSoc('tuanHoan')"></v-combobox>
           </v-col>
-          <v-col
-            v-if="capChamSoc == MA_CAP_I"
-            xl="6"
-            lg="12"
-            md="12"
-            class="padding-cols"
-          >
-            <el-form-item label="Thận, tiết niệu">
-              <br />
-              <el-checkbox
-                class="width-checkbox"
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.TietNieuCSCapI"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="hoHap" :items="getDanhMucChamSoc('Ho')" item-text="ten" item-value="ma" label="Ho"
+              multiple chips @change="setModelCheckBoxChamSoc('hoHap')"></v-combobox>
           </v-col>
-          <v-col
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="hoHapTchatDom" :items="getDanhMucChamSoc('Dom')" item-text="ten" item-value="ma"
+              label="Đờm" multiple chips @change="setModelCheckBoxChamSoc('hoHapTchatDom')"></v-combobox>
+          </v-col>
+          <v-col xl="12" lg="12" md="12" class="padding-cols">
+            <el-form-item label="Dinh dưỡng" class="textStyle"> </el-form-item>
+          </v-col>
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="hoHapDanLuu" :items="getDanhMucChamSoc('TinhTrang')" item-text="ten" item-value="ma"
+              label="Tình trạng" multiple chips @change="setModelCheckBoxChamSoc('hoHapDanLuu')"></v-combobox>
+          </v-col>
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="tieuHoa" :items="getDanhMucChamSoc('CheDoAn')" item-text="ten" item-value="ma"
+              label="Chế độ ăn" multiple chips @change="setModelCheckBoxChamSoc('tieuHoa')"></v-combobox>
+          </v-col>
+          <v-col xl="12" lg="12" md="12" class="padding-cols">
+            <el-form-item label="Bài tiết" class="textStyle"> </el-form-item>
+          </v-col>
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="daiTien" :items="getDanhMucChamSoc('DaiTien')" item-text="ten" item-value="ma"
+              label="Đại tiện" multiple chips @change="setModelCheckBoxChamSoc('daiTien')"></v-combobox>
+          </v-col>
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="tieuTien" :items="getDanhMucChamSoc('TieuTien')" item-text="ten" item-value="ma"
+              label="Tiểu tiện" multiple chips @change="setModelCheckBoxChamSoc('tieuTien')"></v-combobox>
+          </v-col>
+          <coQuanKhac :stt="stt" :id="id"/>
+
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="veSinhThanThe" :items="getDanhMucChamSoc('VSCN')" item-text="ten" item-value="ma"
+              label="VSCN" multiple chips @change="setModelCheckBoxChamSoc('veSinhThanThe')"></v-combobox>
+          </v-col>
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="ngu" :items="getDanhMucChamSoc('GiacNgu')" item-text="ten" item-value="ma"
+              label="Giấc ngủ" multiple chips @change="setModelCheckBoxChamSoc('ngu')"></v-combobox>
+          </v-col>
+          <!-- <v-col
             v-if="capChamSoc == MA_CAP_II || capChamSoc == MA_CAP_III"
             xl="12"
             lg="12"
@@ -549,457 +459,53 @@
                 {{ item.ten }}
               </el-checkbox>
             </el-form-item>
-          </v-col>
-          <v-col
-            v-if="capChamSoc == MA_CAP_I"
-            xl="6"
-            lg="12"
-            md="12"
-            class="padding-cols"
-          >
-            <el-form-item label="Tiểu tiện">
-              <br />
-              <el-checkbox
-                class="width-checkbox"
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.TieuTienCSCapI"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
-          </v-col>
-          <v-col xl="6" lg="4" md="6" class="padding-cols">
-            <el-form-item label="Tâm, thần kinh bình thường">
-              <el-radio-group
-                size="small"
-                style="width: 100%"
-                v-model="form.tamThanKinh"
-              >
-                <el-radio :label="'1'">Bình thường</el-radio>
-                <el-radio :label="'2'">Khác</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="6" class="padding-cols">
-            <el-form-item label="Tâm, thần kinh khác">
-              <el-input size="small" v-model="form.tamThanKinhKhac"></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="12" class="padding-cols">
-            <el-form-item label="Tâm lý người bệnh">
-              <el-radio-group
-                size="small"
-                style="width: 100%"
-                v-model="form.tamLyNguoiBenh"
-              >
-                <el-radio :label="'1'">Lo lắng</el-radio>
-                <el-radio :label="'2'">Không lo lắng</el-radio>
-                <el-radio :label="'3'">Không biết</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </v-col>
-          <v-col xl="6" lg="6" md="12" class="padding-cols">
-            <el-form-item label="Ngủ">
-              <br />
-              <el-checkbox
-                class="width-checkbox"
-                size="small"
-                v-for="(item, index) in checkBoxData.NguCS"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
-          </v-col>
-          <v-col xl="2" lg="2" md="4" class="padding-cols">
-            <el-form-item label="Thời gian ngủ">
-              <el-input
-                size="small"
-                type="number"
-                :min="0"
-                :max="24"
-                v-model="form.nguThoiGian"
-              ></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="2" lg="2" md="4" class="padding-cols">
-            <el-form-item label="Vận động">
-              <el-select
-                size="small"
-                style="width: 100%"
-                v-model="form.VanDong"
-              >
-                <el-option
-                  v-for="item in checkBoxData.VanDong"
-                  :key="item.ma"
-                  :label="item.ten"
-                  :value="item.ma"
-                >
-                </el-option>
-              </el-select>
-            </el-form-item>
-          </v-col>
-          <v-col xl="2" lg="2" md="4" class="padding-cols">
-            <el-form-item label="Vận động - tính chất liệt">
-              <el-input size="small" v-model="form.vanDongTchatLiet"></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="6" lg="12" md="12" class="padding-cols">
-            <el-form-item label="Cơ, xương, khớp">
-              <br />
-              <el-checkbox
-                class="width-checkbox"
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.CoXuongKhopCS"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
+          </v-col> -->
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="tamThanKinh" :items="getDanhMucChamSoc('TinhThan')" item-text="ten" item-value="ma"
+              label="Tinh thần" multiple chips @change="setModelCheckBoxChamSoc('tamThanKinh')"></v-combobox>
           </v-col>
           <v-col xl="6" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Vết thương/Mổ-vị trí">
-              <el-input size="small" v-model="form.vetThuongViTri"></el-input>
-            </el-form-item>
+            <v-combobox v-model="vanDong" :items="getDanhMucChamSoc('VanDongPHCN')" item-text="ten" item-value="ma"
+              label="Vận động, PHCN" multiple chips @change="setModelCheckBoxChamSoc('vanDong')"></v-combobox>
           </v-col>
           <v-col xl="6" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Vết thương/Mổ">
-              <br />
-              <el-checkbox
-                class="width-checkbox"
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.VetThuong"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Vết thương/Mổ-khác">
-              <el-input size="small" v-model="form.vetThuongKhac"></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Dẫn lưu - mô tả">
-              <el-input
-                size="small"
-                v-model="form.vetThuongMotaDanLuu"
-              ></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="6" lg="12" md="12" class="padding-cols">
-            <el-form-item label="Dẫn lưu">
-              <br />
-              <el-checkbox
-                class="width-checkbox"
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.DanLuu"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Chân dẫn lưu">
-              <el-input
-                size="small"
-                v-model="form.vetThuongChanDanLuu"
-              ></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Nhận định khác">
-              <el-input size="small" v-model="form.nhanDinhKhac"></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="6" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Chẩn đoán chăm sóc">
-              <el-input size="small" v-model="form.chanDoanChamSoc"></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Hướng dẫn nội quy, thủ tục nhập viện">
-              <el-radio-group
-                style="width: 100%"
-                size="small"
-                v-model="form.huongDanNoiQuy"
-              >
-                <el-radio :label="'1'">Có</el-radio>
-                <el-radio :label="'2'">Không</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Theo dõi dấu hiệu sinh tồn">
-              <el-radio-group
-                style="width: 100%"
-                size="small"
-                v-model="form.theoDoiDhst"
-              >
-                <el-radio :label="'1'">Có</el-radio>
-                <el-radio :label="'2'">Không</el-radio>
-              </el-radio-group>
-            </el-form-item>
-          </v-col>
-          <v-col
-            v-if="capChamSoc == MA_CAP_I"
-            xl="6"
-            lg="4"
-            md="4"
-            class="padding-cols"
-          >
-            <el-form-item label="Vệ sinh thân thể">
-              <br />
-              <el-checkbox
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.VeSinhThanThe"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
-          </v-col>
-          <v-col xl="6" lg="12" md="12" class="padding-cols">
-            <el-form-item label="Thực hiện y lệnh">
-              <br />
-              <el-checkbox
-                class="width-checkbox"
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.ThucHienYLenh"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
-          </v-col>
-          <v-col xl="12" lg="12" md="12" class="padding-cols">
-            <el-form-item label="Thủ thuật tây y">
-              <br />
-              <div v-if="capChamSoc == MA_CAP_I">
-                <el-checkbox
-                  class="width-checkbox-long"
-                  size="small"
-                  @change="setModelCheckBox"
-                  v-for="(item, index) in checkBoxData.ThuThuat_TayYCSCapI"
-                  :key="index"
-                  v-model="item.checkbox"
-                >
-                  {{ item.ten }}
-                </el-checkbox>
-              </div>
-              <div v-else>
-                <el-checkbox
-                  class="width-checkbox-long"
-                  size="small"
-                  @change="setModelCheckBox"
-                  v-for="(item, index) in checkBoxData.ThuThuat_TayYCSCapII"
-                  :key="index"
-                  v-model="item.checkbox"
-                >
-                  {{ item.ten }}
-                </el-checkbox>
-              </div>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Giờ truyền dịch">
-              <el-date-picker
-                type="datetime"
-                size="small"
-                format="dd/MM/yyyy HH:mm"
-                style="width: 100%"
-                v-model="form.gioTruyenDichBd"
-              >
-              </el-date-picker>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Giờ kết thúc truyền dịch">
-              <el-date-picker
-                type="datetime"
-                size="small"
-                format="dd/MM/yyyy HH:mm"
-                style="width: 100%"
-                v-model="form.gioTruyenDichKt"
-              >
-              </el-date-picker>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Khí dung - tần số (lần/phút)">
-              <el-input
-                type="number"
-                size="small"
-                v-model="form.khiDungTanSo"
-              ></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Thời gian test đường huyết mao mạch">
-              <el-date-picker
-                type="datetime"
-                size="small"
-                format="dd/MM/yyyy HH:mm"
-                style="width: 100%"
-                v-model="form.testDhmmGio"
-              >
-              </el-date-picker>
-            </el-form-item>
-          </v-col>
-          <v-col xl="12" lg="12" md="12" class="padding-cols">
-            <el-form-item label="Thủ thuật - đông y">
-              <br />
-              <el-checkbox
-                class="width-checkbox-long"
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.ThuThuat_DYCS"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Test đường huyết mao mạch">
-              <el-input
-                type="number"
-                size="small"
-                v-model="form.testDhmmSoLan"
-              ></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Thủ thuật đông y - vltl">
-              <el-input size="small" v-model="form.thuThuatDyVltl"></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="6" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Thủ thuật đông y - ngâm thuốc">
-              <el-input size="small" v-model="form.thuThuatDyThuoc"></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="6" lg="12" md="12" class="padding-cols">
-            <el-form-item label="Thủ thuật - thay băng">
-              <br />
-              <div v-if="capChamSoc == MA_CAP_I">
-                <el-checkbox
-                  class="width-checkbox-long"
-                  size="small"
-                  @change="setModelCheckBox"
-                  v-for="(item, index) in checkBoxData.ThayBangCSCapI"
-                  :key="index"
-                  v-model="item.checkbox"
-                >
-                  {{ item.ten }}
-                </el-checkbox>
-              </div>
-              <div v-else>
-                <el-checkbox
-                  class="width-checkbox-long"
-                  size="small"
-                  @change="setModelCheckBox"
-                  v-for="(item, index) in checkBoxData.ThayBangCSCapII"
-                  :key="index"
-                  v-model="item.checkbox"
-                >
-                  {{ item.ten }}
-                </el-checkbox>
-              </div>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="6" md="6" class="padding-cols">
-            <el-form-item
-              label="Thủ thuật - vị trí thay băng"
-              prop="thayBangViTriThay"
-            >
-              <el-input
-                size="small"
-                v-model="form.thayBangViTriThay"
-              ></el-input>
-            </el-form-item>
-          </v-col>
-          <v-col xl="3" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Vệ sinh cá nhân">
-              <br />
-              <el-checkbox
-                class="width-checkbox"
-                size="small"
-                @change="setModelCheckBox"
-                v-for="(item, index) in checkBoxData.VeSinhCaNhan"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
-          </v-col>
-          <v-col xl="12" lg="12" md="12" class="padding-cols">
-            <el-form-item label="Dinh dưỡng">
-              <br />
-              <el-checkbox
-                class="width-checkbox"
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.DinhDuongCS"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
-          </v-col>
-          <v-col xl="12" lg="12" md="12" class="padding-cols">
-            <el-form-item label="GDSK">
-              <br />
-              <el-checkbox
-                class="width-checkbox-long"
-                @change="setModelCheckBox"
-                size="small"
-                v-for="(item, index) in checkBoxData.GDSK"
-                :key="index"
-                v-model="item.checkbox"
-              >
-                {{ item.ten }}
-              </el-checkbox>
-            </el-form-item>
+            <v-combobox v-model="vanDongTchatLiet" :items="getDanhMucChamSoc('NhuCauGDSK')" item-text="ten"
+              item-value="ma" label="Nhu cầu GDSK" multiple chips
+              @change="setModelCheckBoxChamSoc('vanDongTchatLiet')"></v-combobox>
           </v-col>
           <v-col xl="6" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Thực hiện y lệnh khác">
-              <el-input
-                type="textarea"
-                :rows="2"
-                size="small"
-                v-model="form.thucHienYlenhKhac"
-              ></el-input>
-            </el-form-item>
+            <v-combobox v-model="coXuongKhop" :items="getDanhMucChamSoc('NguyCoNga')" item-text="ten" item-value="ma"
+              label="Nguy cơ ngã (Morse)" multiple chips @change="setModelCheckBoxChamSoc('coXuongKhop')"></v-combobox>
           </v-col>
           <v-col xl="6" lg="6" md="6" class="padding-cols">
-            <el-form-item label="Xử trí">
-              <el-input
-                type="textarea"
-                :rows="2"
-                size="small"
-                v-model="form.xuTri"
-              ></el-input>
-            </el-form-item>
+            <v-combobox v-model="vetThuong" :items="getDanhMucChamSoc('LoetDoTyDe')" item-text="ten" item-value="ma"
+              label="Loét do tỳ đè (Braden)" multiple chips @change="setModelCheckBoxChamSoc('vetThuong')"></v-combobox>
+          </v-col>
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="vetThuongKhac" :items="getDanhMucChamSoc('ViemTinhMach')" item-text="ten"
+              item-value="ma" label="Viêm tĩnh mạch (Vipcore)" multiple chips
+              @change="setModelCheckBoxChamSoc('vetThuongKhac')"></v-combobox>
+          </v-col>
+          <v-col xl="12" lg="12" md="12" class="padding-cols">
+            <el-form-item label="Can thiệp điều dưỡng" class="textStyle"> </el-form-item>
+          </v-col>
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="thuoc" :items="getDanhMucChamSoc('TCLS')" item-text="ten" item-value="ma"
+              label="Thực hiện theo y lênh thuốc và CLS" multiple chips
+              @change="setModelCheckBoxChamSoc('thuoc')"></v-combobox>
+          </v-col>
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="chanDoanChamSoc" :items="getDanhMucChamSoc('CSCK')" item-text="ten" item-value="ma"
+              label="Chăm sóc điều dưỡng" multiple chips
+              @change="setModelCheckBoxChamSoc('chanDoanChamSoc')"></v-combobox>
+          </v-col>
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="gdsk" :items="getDanhMucChamSoc('HD')" item-text="ten" item-value="ma"
+              label="Tư vấn giáo dục sức khỏe" multiple chips @change="setModelCheckBoxChamSoc('gdsk')"></v-combobox>
+          </v-col>
+          <v-col xl="6" lg="6" md="6" class="padding-cols">
+            <v-combobox v-model="thayBangViTriThay" :items="getDanhMucChamSoc('B')" item-text="ten" item-value="ma"
+              label="Bàn giao" multiple chips @change="setModelCheckBoxChamSoc('thayBangViTriThay')"></v-combobox>
           </v-col>
         </v-row>
         <v-row v-if="edit">
@@ -1011,96 +517,43 @@
               </div>
               <div>
                 <div class="mt-4">
-                  <input
-                    name="file"
-                    ref="upload-image"
-                    style="display: none"
-                    type="file"
-                    :multiple="!edit"
-                    @change="handleUpload($event)"
-                  />
-                  <v-tooltip
-                    bottom
-                    v-if="tienTrinhUpload == 0 || tienTrinhUpload == 100"
-                  >
+                  <input name="file" ref="upload-image" style="display: none" type="file" :multiple="!edit"
+                    @change="handleUpload($event)" />
+                  <v-tooltip bottom v-if="tienTrinhUpload == 0 || tienTrinhUpload == 100">
                     <template v-slot:activator="{ on, attrs }">
-                      <div
-                        class="box-file d-flex align-center justify-center flex-column"
-                        v-bind="attrs"
-                        v-on="on"
-                        @click="clickUpload"
-                        v-if="!loading"
-                      >
+                      <div class="box-file d-flex align-center justify-center flex-column" v-bind="attrs" v-on="on"
+                        @click="clickUpload" v-if="!loading">
                         <v-icon large color="#8c939d"> mdi-upload </v-icon>
-                        <div style="font-size: 12px" class="mt-1">
-                          Tải lên tập tin
-                        </div>
+                        <div style="font-size: 12px" class="mt-1">Tải lên tập tin</div>
                       </div>
-                      <div
-                        class="box-file d-flex align-center justify-center mr-6 ml-2"
-                        v-bind="attrs"
-                        v-on="on"
-                        v-else
-                      >
-                        <v-progress-circular
-                          :rotate="-90"
-                          :size="50"
-                          :width="15"
-                          :value="tienTrinhUpload"
-                          color="primary"
-                        >
+                      <div class="box-file d-flex align-center justify-center mr-6 ml-2" v-bind="attrs" v-on="on"
+                        v-else>
+                        <v-progress-circular :rotate="-90" :size="50" :width="15" :value="tienTrinhUpload"
+                          color="primary">
                           {{ tienTrinhUpload }}
                         </v-progress-circular>
                       </div>
                     </template>
-                    <span>{{
-                      !loading ? "Thêm tập tin" : "Đang tải lên..."
-                    }}</span>
+                    <span>{{ !loading ? "Thêm tập tin" : "Đang tải lên..." }}</span>
                   </v-tooltip>
                 </div>
                 <div>
                   <div class="mb-2 mt-4">Danh sách file phi cấu trúc:</div>
-                  <div
-                    v-if="files && files.length > 0"
-                    style="height: 250px; overflow-y: scroll"
-                  >
-                    <div
-                      v-for="(item, index) in files"
-                      :key="index"
-                      class="pl-3"
-                    >
+                  <div v-if="files && files.length > 0" style="height: 250px; overflow-y: scroll">
+                    <div v-for="(item, index) in files" :key="index" class="pl-3">
                       <div class="files" v-if="!item.huy">
                         <div class="d-flex align-center">
                           <div>{{ index + 1 }}</div>
                           <v-icon small class="mr-3 ml-3">mdi-file</v-icon>
-                          <div
-                            style="
-                              width: 250px;
-                              overflow: hidden;
-                              font-size: 13px;
-                            "
-                          >
+                          <div style="width: 250px; overflow: hidden; font-size: 13px">
                             {{ item.name }}
                           </div>
                         </div>
                         <div class="d-flex align-center">
                           <v-tooltip bottom class="mr-4">
                             <template v-slot:activator="{ on, attrs }">
-                              <i
-                                style="padding-right: 10px"
-                                color="rgba(0, 0, 0, 0.54)"
-                                dark
-                                v-bind="attrs"
-                                v-on="on"
-                                @click="
-                                  getDownloadFile(
-                                    item.idba,
-                                    item.stt,
-                                    item.name
-                                  )
-                                "
-                                class="el-icon-download"
-                              >
+                              <i style="padding-right: 10px" color="rgba(0, 0, 0, 0.54)" dark v-bind="attrs" v-on="on"
+                                @click="getDownloadFile(item.idba, item.stt, item.name)" class="el-icon-download">
                               </i>
                             </template>
                             <span>Tải xuống</span>
@@ -1108,15 +561,8 @@
                           <v-tooltip bottom class="mr-4">
                             <template v-slot:activator="{ on, attrs }">
                               <template>
-                                <el-popconfirm
-                                  title="Bạn có chắc muốn xóa không?"
-                                  @confirm="removeFile(index, item)"
-                                >
-                                  <i
-                                    slot="reference"
-                                    size="medium"
-                                    class="el-icon-close"
-                                  >
+                                <el-popconfirm title="Bạn có chắc muốn xóa không?" @confirm="removeFile(index, item)">
+                                  <i slot="reference" size="medium" class="el-icon-close">
                                   </i>
                                 </el-popconfirm>
                               </template>
@@ -1129,49 +575,31 @@
                         <div class="d-flex align-center" style="flex: 1">
                           <div>{{ index + 1 }}</div>
                           <v-icon class="mr-3 ml-3" small>mdi-file</v-icon>
-                          <div
-                            style="
+                          <div style="
                               max-width: 250px;
                               overflow: hidden;
                               text-decoration: line-through;
-                            "
-                          >
+                            ">
                             {{ item.name }}
                           </div>
                         </div>
                         <div>
-                          <v-chip
-                            class="ma-2"
-                            color="red"
-                            text-color="white"
-                            small
-                          >
+                          <v-chip class="ma-2" color="red" text-color="white" small>
                             Đã hủy
                           </v-chip>
                         </div>
                       </div>
-                      <div
-                        style="
+                      <div style="
                           border-bottom: 0.5px solid #d9d9d9;
                           width: 100%;
                           height: 0px;
-                        "
-                      ></div>
+                        "></div>
                     </div>
                   </div>
-                  <div
-                    v-else
-                    style="height: 160px"
-                    class="d-flex align-center justify-center"
-                  >
+                  <div v-else style="height: 160px" class="d-flex align-center justify-center">
                     <div>
-                      <v-icon
-                        large
-                        color="#8c939d"
-                        class="d-flex align-center justify-center mb-2"
-                      >
-                        mdi-file-find</v-icon
-                      >
+                      <v-icon large color="#8c939d" class="d-flex align-center justify-center mb-2">
+                        mdi-file-find</v-icon>
                       <div style="font-size: 12px">Không có tệp đính kèm</div>
                     </div>
                   </div>
@@ -1200,7 +628,7 @@ import {
 } from "./helperData.js";
 import { getSelectBox } from "@/api/danh-muc.js";
 import * as apiChamSoc from "@/api/benh-an-phieu-cham-soc.js";
-
+import coQuanKhac from "./coQuanKhac.vue";
 import {
   uploadFile,
   getListFile,
@@ -1208,9 +636,12 @@ import {
   deleteFile,
 } from "@/api/file-phi-cau-truc.js";
 import { saveAs } from "file-saver";
-import { getDichVu } from "@/api/danh-muc";
+import { getDichVu, getSelectBoxChamSoc } from "@/api/danh-muc";
 
 export default {
+  components: {
+    coQuanKhac,
+  },
   props: {
     id: {
       type: Number,
@@ -1242,20 +673,42 @@ export default {
       files: null,
       ngayVaoKhoa: null,
       edit: false,
+      daNiemMac: null,
+      dienBien: null,
+      ylenh: null,
+      phu: null,
+      phuVitri: null,
+      tuanHoanTchatDauNguc: null,
+      tuanHoan: null,
+      hoHap: null,
+      hoHapTchatDom: null,
+      hoHapDanLuu: null,
+      tieuHoa: null,
+      daiTien: null,
+      tieuTien: null,
+      veSinhThanThe: null,
+      ngu: null,
+      tamThanKinh: null,
+      vanDong: null,
+      vanDong: null,
+      coXuongKhop: null,
+      vetThuong: null,
+      vetThuongKhac: null,
+      thuoc: null,
+      chanDoanChamSoc: null,
+      gdsk: null,
+      thayBangViTriThay: null,
       form,
       dialogVisible: false,
       formDataBa: null,
       capChamSoc: MA_CAP_I,
+      danhMucMap: {},
       rules: {
-        sttkhoa: [
-          { required: true, message: "Phải chọn khoa", trigger: "change" },
-        ],
+        sttkhoa: [{ required: true, message: "Phải chọn khoa", trigger: "change" }],
         maKhoaThucHien: [
           { required: true, message: "Phải chọn khoa", trigger: "change" },
         ],
-        ketLuan: [
-          { required: true, message: "Mục phải điền", trigger: "change" },
-        ],
+        ketLuan: [{ required: true, message: "Mục phải điền", trigger: "change" }],
       },
       checkBoxData: {
         ...dataCheckBoxAsyn,
@@ -1265,21 +718,11 @@ export default {
         thayBangViTriThay: [
           { required: true, message: "Mục bắt buộc", trigger: "change" },
         ],
-        dieuDuong: [
-          { required: true, message: "Mục bắt buộc", trigger: "change" },
-        ],
-        maBenh: [
-          { required: true, message: "Mục bắt buộc", trigger: "change" },
-        ],
-        ngayChamSoc: [
-          { required: true, message: "Mục bắt buộc", trigger: "change" },
-        ],
-        // mach: [
-        //   { required: true, message: 'Mục bắt buộc', trigger: 'change' },
-        // ],
-        nhietDo: [
-          { required: true, message: "Mục bắt buộc", trigger: "change" },
-        ],
+        dieuDuong: [{ required: true, message: "Mục bắt buộc", trigger: "change" }],
+        maBenh: [{ required: true, message: "Mục bắt buộc", trigger: "change" }],
+        ngayChamSoc: [{ required: true, message: "Mục bắt buộc", trigger: "change" }],
+       
+        nhietDo: [{ required: true, message: "Mục bắt buộc", trigger: "change" }],
         // huyetAp: [
         //   { required: true, message: 'Mục bắt buộc', trigger: 'change' },
         // ],
@@ -1311,34 +754,12 @@ export default {
     } else {
       this.getDanhMuc();
     }
+    this.getDanhMucChamSocs();
     this.getBenhKhoaDieuTri();
   },
   methods: {
     changeCapCs() {
       this.capChamSoc = this.form.capCs;
-      const modelChecBoxReset = [
-        "ythuc",
-        "theTrang",
-        "hoHap",
-        "tietNieu",
-        "tieuTien",
-        "thuThuatTayY",
-        "thayBang",
-      ];
-      modelChecBoxReset.forEach((it) => {
-        this.form[it] = null;
-      });
-      let dm = danhMucCheckBox.filter((el) =>
-        modelChecBoxReset.includes(el.model)
-      );
-      dm.forEach((el) => {
-        this.checkBoxData[el.tenParent] = this.checkBoxData[el.tenParent].map(
-          (it) => {
-            it.checkbox = false;
-            return it;
-          }
-        );
-      });
     },
     setModelCheckBox() {
       danhMucCheckBox.forEach((el) => {
@@ -1347,12 +768,7 @@ export default {
           if (it.checkbox) {
             this.form[el.model] = this.form[el.model] + "," + it.ma;
 
-            // this.form[el.model] = this.form[el.model] ? this.form[el.model].trim() : null;
-            // let arrModelCB = this.form[el.model] ? this.form[el.model].split(",") : [];
-            // if (!arrModelCB.includes(it.ma)) {
-            //   this.form[el.model] = this.form[el.model] ? this.form[el.model] : ''
-            //   this.form[el.model] = this.form[el.model] + ',' + it.ma
-            // }
+          
           }
         });
         this.form.phu = "";
@@ -1374,6 +790,17 @@ export default {
         });
       });
     },
+    setModelCheckBoxChamSoc(fieldName) {
+      if (Array.isArray(this[fieldName]) && this[fieldName].length > 0) {
+        let ma = "";
+        this[fieldName].forEach((item) => {
+          ma = ma + item.ma + ",";
+        });
+        this.form[fieldName] = ma;
+      } else {
+        this.form[fieldName] = "";
+      }
+    },
     async getDanhMuc() {
       let arrPromis = [];
       danhMucCheckBox.forEach((item) => {
@@ -1388,6 +815,39 @@ export default {
           });
         });
     },
+    async getDanhMucChamSocs() {
+      const arrPromises = danhMucCheckBox.map(async (item) => {
+        const res = await getSelectBoxChamSoc({ MaParent: item.maParent });
+        const data = res.data || [];
+        // Lưu vào map
+        this.$set(this.danhMucMap, item.maParent, data);
+        // Đồng thời chuyển string → array object hiển thị lên combobox
+        const str = this.form[item.model];
+        if (str) {
+          let maArr = str.split(",");
+          maArr = maArr.map((item) => (item = item.trim()));
+          this[item.model] = maArr
+            .map((ma) => {
+              const found = data.find((d) => d.ma === ma);
+              return found ? { ma: found.ma, ten: found.ten } : null;
+            })
+            .filter(Boolean);
+        } else {
+          this[item.model] = [];
+        }
+        return true;
+        // return {
+        //   key: item.maParent,
+        //   data: res.data || [],
+        // };
+      });
+      await Promise.all(arrPromises);
+      // const results = await Promise.all(arrPromises);
+      // results.forEach((result) => {
+      //   this.$set(this.danhMucMap, result.key, result.data);
+      // });
+    },
+
     setCheckbox(model, checkBoxArray) {
       if (model) {
         model = model.trim();
@@ -1445,6 +905,10 @@ export default {
     async getDSDichVu(params) {
       return await getDichVu({ ...params, MaChungLoai: 4 });
     },
+    getDanhMucChamSoc(maParent) {
+      return this.danhMucMap[maParent] || [];
+      //return await getSelectBoxChamSoc(params);
+    },
     submit(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
@@ -1473,6 +937,10 @@ export default {
         });
       }
     },
+    methods: {
+      // Hàm xử lý dữ liệu trước khi gửi lên server
+    },
+
     async addData() {
       this.form.idba = this.id;
       try {
@@ -1482,17 +950,18 @@ export default {
           type: "success",
         });
         this.goBack();
-      } catch (error) {}
+      } catch (error) { }
     },
     async getDsFile() {
       let data = await getListFile({
         idba: this.id,
-        loaiTaiLieu: 11,
+        loaiTaiLieu: 19,
         sttDv: this.stt,
       });
       this.files = data.data;
       this.files.forEach((item) => {
-        item.name = item.link.split("\\").at(-1);
+        item.name = item.taiLiieuDinhKem?.split("\\").at(-1) || '';
+
       });
     },
     async handleUpload(e) {
@@ -1508,7 +977,7 @@ export default {
         }
         data.append("file", files[0]);
         data.append("idba", this.id);
-        data.append("loaiTaiLieu", 11);
+        data.append("loaiTaiLieu", 19);
         data.append("sttDv", this.stt);
         if (!isValidate) return;
         try {
@@ -1540,8 +1009,8 @@ export default {
       if (!this.edit) {
         this.files.splice(index, 1);
       } else {
-        var loaiTaiLieu = 11;
-        await deleteFile(item.idba, item.stt,loaiTaiLieu);
+        var loaiTaiLieu = 19;
+        await deleteFile(item.idba, item.stt, loaiTaiLieu);
         this.getDsFile();
       }
     },
@@ -1563,6 +1032,7 @@ export default {
       }
       this.form.dieuDuong = data.data.dieuDuong.maNv;
       this.getDanhMuc();
+      this.getDanhMucChamSocs();
       data = await apiKhoaDT.index(this.id);
       data.data.forEach((item) => {
         if (this.form.sttkhoa == item.stt) {
@@ -1670,5 +1140,11 @@ label {
 
 .width-checkbox-long {
   width: 170px;
+}
+
+.textStyle>.el-form-item__label {
+  font-weight: bold;
+  font-size: 16px;
+  /* color: black; */
 }
 </style>

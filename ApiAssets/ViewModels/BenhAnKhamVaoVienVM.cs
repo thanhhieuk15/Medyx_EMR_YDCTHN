@@ -27,6 +27,9 @@ namespace Medyx_EMR_BCA.ApiAssets.ViewModels
         public string HuyetAp { get; set; }
         [Range(1, 99, ErrorMessage = "Nhịp thở nằm trong khoảng từ {1} đến {2}.")]
         public int? NhipTho { get; set; }
+        public decimal? BMI { get; set; }
+        public decimal? ChieuCao { get; set; }
+        public decimal? CanNang { get; set; }
         public string CacBoPhan { get; set; }
         public string TomTatKqcls { get; set; }
         public string ChanDoanKkb { get; set; }

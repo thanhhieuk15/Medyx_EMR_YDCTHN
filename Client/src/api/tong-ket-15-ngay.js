@@ -52,6 +52,5 @@ export async function print(idba, stt) {
 }
 export async function printDigitalSig(idba, stt) {
   const  paramsd= `${window.origin}/api/benh-an-tong-ket-15-ngay/${idba}/${stt}/${sttKhoa}/${ngayYLenh}//print-ba-file/${stt}/tongket15ngaydieutri.pdf`;
-  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`);
- 
+  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`,{ responseType: 'blob'}); 
 }

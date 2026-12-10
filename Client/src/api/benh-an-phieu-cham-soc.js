@@ -61,5 +61,5 @@ export async function printSoDo(idba, params) {
 }
 export async function printDigitalSig(idba, stt,sttKhoa) {
   const  paramsd= `${window.origin}/api/benh-an-phieu-cham-soc/${idba}/${stt}/${sttKhoa}///print-ba-file/${stt}/phieu-cham-soc.pdf`;
-  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`);
+  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`,{ responseType: 'blob'});
 }

@@ -2,38 +2,15 @@
   <app-wrapper :idba="id">
     <div class="pa-2">
       <div class="flex-grow-1 mb-2">
-        <form-option
-          :options="optionHis"
-          :fields="fieldHis"
-          :actions="actionHis"
-          :dataForm="dataHis"
-          @update="handleUpdate"
-          @create="handleCreate"
-          @print="handlePrint"
-          @sign="kySo"
-          :edit="edit"
-        >
-          <file-dinh-kem
-            :idba="id"
-            :stt="stt"
-            title="32.Danh Sách file đính kèm chế phẩm máu"
-          ></file-dinh-kem>
+        <form-option :options="optionHis" :fields="fieldHis" :actions="actionHis" :dataForm="dataHis"
+          @update="handleUpdate" @create="handleCreate" @print="handlePrint" @sign="kySo" :edit="edit">
+          <file-dinh-kem :idba="id" :stt="stt" title="32.Danh Sách file đính kèm chế phẩm máu"></file-dinh-kem>
         </form-option>
       </div>
       <div class="flex-grow-1">
-        <Crud
-          :fields="fields"
-          :apiCrudFunctions="apiCrudFunctions"
-          :apiCategoryFunctions="apiCategoryFunctions"
-          :actions="actions"
-          :disableActions="disableActions"
-          :headerComponent="headerComponent"
-          :wrapper="false"
-          primaryKey="stt"
-          label-width="100px"
-          title="Theo dõi truyền máu"
-          tableHeight="400px"
-        />
+        <Crud :fields="fields" :apiCrudFunctions="apiCrudFunctions" :apiCategoryFunctions="apiCategoryFunctions"
+          :actions="actions" :disableActions="disableActions" :headerComponent="headerComponent" :wrapper="false"
+          primaryKey="stt" label-width="100px" title="Theo dõi truyền máu" tableHeight="400px" />
       </div>
     </div>
   </app-wrapper>
@@ -127,7 +104,7 @@ export default {
           ),
         },
 
-    
+
       ],
       actionCreate: [
         {
@@ -223,21 +200,23 @@ export default {
     },
 
     kySo() {
-      const host = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port: '')
-          const fileSignUrl =  `${window.origin}/api/benh-an-theo-doi-truyen-mau/${this.id}/print-ba-file/${this.stt}/ThongTinTruyenMau_idba_${this.id}.pdf`
-          window.open(host + "/client/sample/Demo.htm?fileSignUrl=" + fileSignUrl)
+      const host = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : '')
+      const fileSignUrl = `${window.origin}/api/benh-an-theo-doi-truyen-mau/${this.id}/print-ba-file/${this.stt}/ThongTinTruyenMau_idba_${this.id}.pdf`
+      window.open(host + "/client/sample/Demo.htm?fileSignUrl=" + fileSignUrl)
     },
     async printDigitalSig(...item) {
-      // const response = await ApiTruyenMau.printDigitalSig(this.id, ...item)
-      const response = await printDigitalSig(this.id, item[1].stt,item[1].sttkhoa);
-      if (response && response.data.data) {
-        window.open(response.data.data, "_blank");
+      const response = await printDigitalSig(this.id, item[1].stt, item[1].sttkhoa);
+      if (response && response.data) {
+        console.log(response);
+        const file = new Blob([response.data], { type: 'application/pdf' });
+        const fileURL = URL.createObjectURL(file);
+        window.open(fileURL);
       } else {
         alert("Không có file đã ký nào!");
         console.log("Không có dữ liệu:", response);
       }
     },
-  
+
   },
   computed: {
     apiCrudFunctions() {
@@ -266,7 +245,7 @@ export default {
           }),
         update: (...data) => ApiTruyenMau.updateC(this.id, ...data),
         destroy: (...data) => ApiTruyenMau.detroyC(this.id, ...data),
-        printDigitalSig: (...item) => this.printDigitalSig(this.id,...item),
+        printDigitalSig: (...item) => this.printDigitalSig(this.id, ...item),
       };
     },
   },

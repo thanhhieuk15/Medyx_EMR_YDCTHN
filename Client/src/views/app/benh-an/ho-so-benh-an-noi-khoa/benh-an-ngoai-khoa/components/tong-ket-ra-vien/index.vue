@@ -143,27 +143,32 @@ export default {
   },
   data: () => ({
     ketQuaDieuTri: [
-      {
-        ma: "130001",
-        ten: "Khỏi",
-      },
-      {
-        ma: "130002",
-        ten: "Đỡ",
-      },
-      {
-        ma: "130003",
-        ten: "Không thay đổi",
-      },
-      {
-        ma: "130004",
-        ten: "Nặng hơn"
-      },
-      {
-        ma: "130005",
-        ten: "Tử vong"
-      }
-    ],
+            {
+                ma: '1',
+                ten: 'Khỏi',
+            },
+            {
+                ma: '2',
+                ten: 'Đỡ',
+            },
+            {
+                ma: '3',
+                ten: 'Không thay đổi',
+            },
+            {
+                ma: '4',
+                ten: 'Nặng hơn',
+            },
+            {
+                ma: '5',
+                ten: 'Tử Vong'
+            }
+            ,
+            {
+                ma: '6',
+                ten: 'Chuyển viện'
+            }
+        ],
     form: {
       phauthuatngoaikhoa: null,
       thuthuatngoaikhoa: null,

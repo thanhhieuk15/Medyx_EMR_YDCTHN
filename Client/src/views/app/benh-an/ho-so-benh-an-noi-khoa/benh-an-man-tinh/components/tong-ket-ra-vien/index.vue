@@ -80,24 +80,24 @@
               <v-col cols="12" class="padding-cols">
                 <el-form-item label="Bệnh chính">
                   <base-select-async v-model="form2.maBenhChinhVvyhct"
-                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh" :apiFunc="getChanDoanBenhCT"
-                    placeholder="" style="width: 100%" size="small">
+                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh"
+                    :apiFunc="getChanDoanBenhCT" placeholder="" style="width: 100%" size="small">
                   </base-select-async>
                 </el-form-item>
               </v-col>
               <v-col cols="12" class="padding-cols">
                 <el-form-item label="Bệnh kèm theo 1">
                   <base-select-async v-model="form2.maBenhKemVv1yhct"
-                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh" :apiFunc="getChanDoanBenhCT"
-                    placeholder="" style="width: 100%" size="small">
+                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh"
+                    :apiFunc="getChanDoanBenhCT" placeholder="" style="width: 100%" size="small">
                   </base-select-async>
                 </el-form-item>
               </v-col>
               <v-col cols="12" class="padding-cols">
                 <el-form-item label="Bệnh kèm theo 2">
                   <base-select-async v-model="form2.maBenhKemVv2yhct"
-                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh" :apiFunc="getChanDoanBenhCT"
-                    placeholder="" style="width: 100%" size="small">
+                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh"
+                    :apiFunc="getChanDoanBenhCT" placeholder="" style="width: 100%" size="small">
                   </base-select-async>
                 </el-form-item>
               </v-col>
@@ -176,32 +176,32 @@
               <v-col cols="12" class="padding-cols">
                 <el-form-item label="Bệnh chính">
                   <base-select-async v-model="form2.maBenhChinhRvyhct"
-                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh" :apiFunc="getChanDoanBenhCT"
-                    placeholder="" style="width: 100%" size="small">
+                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh"
+                    :apiFunc="getChanDoanBenhCT" placeholder="" style="width: 100%" size="small">
                   </base-select-async>
                 </el-form-item>
               </v-col>
               <v-col cols="12" class="padding-cols">
                 <el-form-item label="Bệnh kèm theo 1">
                   <base-select-async v-model="form2.maBenhKemRv1yhct"
-                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh" :apiFunc="getChanDoanBenhCT"
-                    placeholder="" style="width: 100%" size="small">
+                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh"
+                    :apiFunc="getChanDoanBenhCT" placeholder="" style="width: 100%" size="small">
                   </base-select-async>
                 </el-form-item>
               </v-col>
               <v-col cols="12" class="padding-cols">
                 <el-form-item label="Bệnh kèm theo 2">
                   <base-select-async v-model="form2.maBenhKemRv2yhct"
-                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh" :apiFunc="getChanDoanBenhCT"
-                    placeholder="" style="width: 100%" size="small">
+                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh"
+                    :apiFunc="getChanDoanBenhCT" placeholder="" style="width: 100%" size="small">
                   </base-select-async>
                 </el-form-item>
               </v-col>
               <v-col cols="12" class="padding-cols">
                 <el-form-item label="Bệnh kèm theo 3">
                   <base-select-async v-model="form2.maBenhKemRv3yhct"
-                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh" :apiFunc="getChanDoanBenhCT"
-                    placeholder="" style="width: 100%" size="small">
+                    :label="(item) => `${item.maBenh} - ${item.tenBenhBhyt}`" keyValue="maBenh"
+                    :apiFunc="getChanDoanBenhCT" placeholder="" style="width: 100%" size="small">
                   </base-select-async>
                 </el-form-item>
               </v-col>
@@ -268,28 +268,29 @@
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Người giao hồ sơ">
             <base-select-async v-model="form.nguoiGiaoHs" placeholder="Tìm kiếm theo tên"
-              :label="(item) => `${item.hoTen} - ${item.maNv} - ${item.khoa.tenKhoa}`" keyValue="maNv" :apiFunc="getNhanVien" style="width: 100%"
-              size="small"></base-select-async>
+              :label="(item) => `${item.hoTen} - ${item.maNv} - ${item.khoa.tenKhoa}`" keyValue="maNv"
+              :apiFunc="getNhanVien" style="width: 100%" size="small"></base-select-async>
           </el-form-item>
         </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Người nhận hồ sơ">
             <base-select-async v-model="form.nguoiNhanHs" placeholder="Tìm kiếm theo tên"
-              :label="(item) => `${item.hoTen} - ${item.maNv} - ${item.khoa.tenKhoa}`" keyValue="maNv" :apiFunc="getNhanVien" style="width: 100%"
-              size="small"></base-select-async>
+              :label="(item) => `${item.hoTen} - ${item.maNv} - ${item.khoa.tenKhoa}`" keyValue="maNv"
+              :apiFunc="getNhanVien" style="width: 100%" size="small"></base-select-async>
           </el-form-item>
         </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Ngày tháng năm ký">
-            <el-date-picker type="datetime" style="width: 100%" size="small" v-model="form.ngayKy" format="dd/mm/yyyy HH:mm:ss" value-format="yyyy-MM-ddTHH:mm:ss"
+            <el-date-picker type="datetime" style="width: 100%" size="small" v-model="form.ngayKy"
+              format="dd/mm/yyyy HH:mm:ss" value-format="yyyy-MM-ddTHH:mm:ss"
               placeholder="dd/mm/yyyy HH:mm"></el-date-picker>
           </el-form-item>
         </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="Bác sĩ khám, chữa bệnh">
             <base-select-async v-model="form.bsdieuTri" placeholder="Tìm kiếm theo tên"
-              :label="(item) => `${item.hoTen} - ${item.maNv} - ${item.khoa.tenKhoa}`" keyValue="maNv" :apiFunc="getNhanVien" style="width: 100%"
-              size="small"></base-select-async>
+              :label="(item) => `${item.hoTen} - ${item.maNv} - ${item.khoa.tenKhoa}`" keyValue="maNv"
+              :apiFunc="getNhanVien" style="width: 100%" size="small"></base-select-async>
           </el-form-item>
         </v-col>
       </v-row>
@@ -315,33 +316,34 @@ export default {
   data: () => ({
     ketQuaDieuTri: [
       {
-        ma: "130001",
-        ten: "Khỏi",
+        ma: '1',
+        ten: 'Khỏi',
       },
       {
-        ma: "130002",
-        ten: "Đỡ",
+        ma: '2',
+        ten: 'Đỡ',
       },
       {
-        ma: "130003",
-        ten: "Không thay đổi",
+        ma: '3',
+        ten: 'Không thay đổi',
       },
       {
-        ma: "130004",
-        ten: "Chuyển viện"
+        ma: '4',
+        ten: 'Nặng hơn',
       },
       {
-        ma: "130005",
-        ten: "Tử vong"
-      },
+        ma: '5',
+        ten: 'Tử Vong'
+      }
+      ,
       {
-        ma: "130006",
-        ten: "Tiên lượng nặng gia đình xin về"
+        ma: '6',
+        ten: 'Chuyển viện'
       }
     ],
     form: {
-      ppdttheoYhct:null,
-      ppdttheoYhhd:null,
+      ppdttheoYhct: null,
+      ppdttheoYhhd: null,
       lyDoVv: null,
       quaTrinhBenhLy: null,
       tomTatKetQuaCls: null,
@@ -361,7 +363,7 @@ export default {
       kqdt: null,
       huongDt: null,
     },
-    form2:{
+    form2: {
       maBenhChinhRv: null,
       maBenhChinhRvyhct: null,
       maBenhKemRv1: null,
@@ -395,7 +397,7 @@ export default {
   watch: {
     form: {
       handler(val) {
-        this.form.soToToanBoHs = this.form.soToXquang + this.form.soToCt +this.form.soToKhac + this.form.soToMri + this.form.soToSa + this.form.soToXn
+        this.form.soToToanBoHs = this.form.soToXquang + this.form.soToCt + this.form.soToKhac + this.form.soToMri + this.form.soToSa + this.form.soToXn
         this.$emit('get-tongKetRaVien', val)
       },
       deep: true
@@ -418,7 +420,7 @@ export default {
     }
   },
   computed: {
-    CHANDOAN(){
+    CHANDOAN() {
       return this.$store.state.hosobenhan.dataChanDoan
     }
   },
@@ -441,7 +443,7 @@ export default {
           this.form2[key] = data.data[key]
         }
       }
-      data = await getKhoaDieuTri({ idba: id, forSelect: true});
+      data = await getKhoaDieuTri({ idba: id, forSelect: true });
       data = data.data[0]
       for (let key in this.form2) {
         if (data && data.data && data.hasOwnProperty(key)) {

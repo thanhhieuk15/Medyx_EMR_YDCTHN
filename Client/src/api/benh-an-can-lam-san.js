@@ -59,5 +59,4 @@ export async function print(idba, stt, MaChungLoai, LoaiTaiLieu) {
 }
 export async function printDigitalSig(idba, stt,sttKhoa,LoaiTaiLieu) {
   const  paramsd= `${window.origin}/api/benh-an-cls/${idba}/${stt}/${sttKhoa}//${LoaiTaiLieu}/print-ba-file/${stt}/BACLS_stt_${stt}.pdf`;
-  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`);
-}
+  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`,{ responseType: 'blob'});}

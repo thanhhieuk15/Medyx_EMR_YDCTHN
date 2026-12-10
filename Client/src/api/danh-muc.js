@@ -8,6 +8,14 @@ export function getSelectBox(params) {
     cache: true,
   });
 }
+export function getSelectBoxChamSoc(params) {
+  return request({
+    url: "/ma-hoa-cham-soc",
+    method: "get",
+    params,
+    cache: true,
+  });
+}
 // export function getDetailSelectBox(params) {
 //   return request({
 //     url: "/benh-an-combods/GetComboDetail",
@@ -31,7 +39,13 @@ export function getDichVu(params) {
     params,
   });
 }
-
+export function GetMaGayMe(params) {
+  return request({
+    url: "/dm-cach-gay-me",
+    method: "get",
+    params,
+  });
+}
 export function getDanhSachThuoc(params) {
   return request({
     url: `/thuoc`,

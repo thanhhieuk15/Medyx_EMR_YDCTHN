@@ -11,14 +11,14 @@
                         </el-select>
                     </el-form-item>
                 </v-col>
-                 <v-col xl="3" lg="3" md="6" sm="6" class="padding-cols">
+                <v-col xl="3" lg="3" md="6" sm="6" class="padding-cols">
                     <el-form-item label="Giải phẫu bệnh (khi có sinh thiết)">
                         <el-select v-model="form.giaiPhauBenh" style="width:100%" size="small">
                             <el-option v-for="(item, index) in giaiPhauBenh" :key="index" :value="item.ma"
                                 :label="item.ten"></el-option>
                         </el-select>
                     </el-form-item>
-                </v-col> 
+                </v-col>
                 <v-col xl="3" lg="3" md="6" sm="6" class="padding-cols">
                     <el-form-item label="Ngày giờ tử vong">
                         <el-date-picker v-model="form.ngayTuVong" type="datetime" style="width:100%" size="small"
@@ -57,21 +57,22 @@
                 </v-col>
                 <v-col xl="4" lg="4" md="4" sm="6" class="padding-cols">
                     <el-form-item label="Ngày ký">
-                        <el-date-picker v-model="form.ngayKy" style="width:100%" size="small" format="dd/MM/yyyy" value-format="yyyy-MM-ddTHH:mm:ss">
+                        <el-date-picker v-model="form.ngayKy" style="width:100%" size="small" format="dd/MM/yyyy"
+                            value-format="yyyy-MM-ddTHH:mm:ss">
                         </el-date-picker>
                     </el-form-item>
                 </v-col>
                 <v-col xl="4" lg="4" md="6" sm="6" class="padding-cols">
                     <el-form-item label="Giám đốc">
                         <base-select-async v-model="form.giamDoc" placeholder="Tìm kiếm theo tên"
-                            :label="(item) => `${item.hoTen}`" keyValue="maNv" :apiFunc="getNhanVien"
+                            :label="(item) => `${item.maNv} -${item.hoTen}`" keyValue="maNv" :apiFunc="getNhanVien"
                             style="width: 100%" size="small"></base-select-async>
                     </el-form-item>
                 </v-col>
                 <v-col xl="4" lg="4" md="6" sm="6" class="padding-cols">
                     <el-form-item label="Trưởng khoa">
                         <base-select-async v-model="form.truongKhoa" placeholder="Tìm kiếm theo tên"
-                            :label="(item) => `${item.hoTen}`" keyValue="maNv" :apiFunc="getNhanVien"
+                            :label="(item) => `${item.maNv} -${item.hoTen}`" keyValue="maNv" :apiFunc="getNhanVien"
                             style="width: 100%" size="small"></base-select-async>
                     </el-form-item>
                 </v-col>
@@ -106,7 +107,7 @@ export default {
             },
             {
                 ma: '2',
-                ten: 'Đỡ, giảm', 
+                ten: 'Đỡ',
             },
             {
                 ma: '3',
@@ -119,6 +120,11 @@ export default {
             {
                 ma: '5',
                 ten: 'Tử Vong'
+            }
+            ,
+            {
+                ma: '6',
+                ten: 'Chuyển viện'
             }
         ],
         giaiPhauBenh: [
@@ -177,7 +183,7 @@ export default {
         benhAn: function (val) {
             for (let key in this.form) {
                 if (val && val.hasOwnProperty(key)) {
-                this.form[key] = val[key];
+                    this.form[key] = val[key];
                 }
             }
         },

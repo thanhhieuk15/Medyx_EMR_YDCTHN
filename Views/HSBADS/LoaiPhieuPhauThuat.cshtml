@@ -10,8 +10,9 @@
     var Create = ListRoleSession.Where(x => x.ActionDetailsName == "/HSBA/Index/Create").Count() > 0;
     var id = ViewData["id"];
     var stt = ViewData["stt"];
+    var sttkhoa = ViewData["sttkhoa"];
 }
 
 <div id="app">
-    <loai-phieu-phau-thuat :id="@id" :stt="@stt" :permission="@(Newtonsoft.Json.JsonConvert.SerializeObject(ListRoleSession))" />
+    <loai-phieu-phau-thuat :id="@id" :stt="@stt" :sttkhoa="@sttkhoa" :permission="@(Newtonsoft.Json.JsonConvert.SerializeObject(ListRoleSession))" />
 </div>

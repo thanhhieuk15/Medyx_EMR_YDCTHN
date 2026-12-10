@@ -4,25 +4,50 @@
       <v-row :gutters="20">
         <v-col cols="4" class="padding-cols">
           <el-form-item label="Ngày giờ vào viện">
-            <el-date-picker v-model="form.ngayVv" type="datetime" size="small" placeholder="dd/mm/yyyy hh:mm"
-              style="width: 100%" format="dd/MM/yyyy HH:mm" value-format="yyyy-MM-ddTHH:mm:ss"></el-date-picker>
+            <el-date-picker
+              v-model="form.ngayVv"
+              type="datetime"
+              size="small"
+              placeholder="dd/mm/yyyy hh:mm"
+              style="width: 100%"
+              format="dd/MM/yyyy HH:mm"
+              value-format="yyyy-MM-ddTHH:mm:ss"
+            ></el-date-picker>
           </el-form-item>
         </v-col>
         <v-col cols="4" class="padding-cols">
           <el-form-item label="Trực tiếp vào">
-            <el-select v-model="form.trucTiepVao" filterable clearable placeholder="Trực tiếp vào" style="width: 100%" size="small">
-              <el-option v-for="item in trucTiepVaos" :key="item.ma" :label="item.ten" :value="item.ma">
+            <el-select
+              v-model="form.trucTiepVao"
+              filterable
+              clearable
+              placeholder="Trực tiếp vào"
+              style="width: 100%"
+              size="small"
+            >
+              <el-option
+                v-for="item in trucTiepVaos"
+                :key="item.ma"
+                :label="item.ten"
+                :value="item.ma"
+              >
               </el-option>
             </el-select>
           </el-form-item>
         </v-col>
         <v-col cols="4" class="padding-cols">
           <el-form-item label="Thời gian ra viện">
-            <el-date-picker v-model="form.ngayRv" type="datetime" placeholder="dd/mm/yyyy hh:mm" size="small"
-              style="width: 100%" format="dd/MM/yyyy HH:mm" value-format="yyyy-MM-ddTHH:mm:ss"></el-date-picker>
+            <el-date-picker
+              v-model="form.ngayRv"
+              type="datetime"
+              placeholder="dd/mm/yyyy hh:mm"
+              size="small"
+              style="width: 100%"
+              format="dd/MM/yyyy HH:mm"
+              value-format="yyyy-MM-ddTHH:mm:ss"
+            ></el-date-picker>
           </el-form-item>
         </v-col>
-      
       </v-row>
     </el-form>
   </div>
@@ -35,7 +60,7 @@ export default {
   props: ["benhAn", "benhAnKhoaDieuTri"],
   data: () => ({
     form: {
-      tongSoNgayDtsauPt:null,
+      tongSoNgayDtsauPt: null,
       ngayVv: null,
       trucTiepVao: null,
       noiGt: null,
@@ -49,9 +74,9 @@ export default {
       ngayRv: null,
       htraVien: null,
       maBv: null,
-      tongSoNgayDt: null, 
-      tongsolanpt:null,
-      maBvChuyenDen:null
+      tongSoNgayDt: null,
+      tongsolanpt: null,
+      maBvChuyenDen: null,
     },
 
     pickerOptions: {
@@ -158,13 +183,10 @@ export default {
             );
           } else if (index == val.length - 1) {
             if (this.form.ngayRv) {
-              a.soNgayDt = this.gettongSoNgayDieuTri(
-                this.form.ngayRv,
-                item.ngayVaoKhoa
-              );
+              a.soNgayDt = this.gettongSoNgayDieuTri(this.form.ngayRv, item.ngayVaoKhoa);
             }
           }
-          if(index!=0){
+          if (index != 0) {
             this.khoaDieuTris.push(a);
           }
         });
@@ -172,12 +194,12 @@ export default {
     },
     form: {
       handler(val) {
-        this.$emit('get-quanLyNguoibenh', val)
+        this.$emit("get-quanLyNguoibenh", val);
       },
-      deep: true
-    }
+      deep: true,
+    },
   },
-  mounted() { },
+  mounted() {},
   methods: {
     async getSelectKhoa(params) {
       return await getKhoa({ ...params, loai: 1 });

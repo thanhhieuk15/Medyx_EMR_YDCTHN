@@ -219,13 +219,14 @@ export default {
   methods: {
     async printDigitalSig(...item) {
       const response = await printDigitalSig(this.id, item.stt,item.sttkhoa)
-      // const response = await printDigitalSig(this.id, ...item)
-      if (response && response.data.data) {
-        window.open(response.data.data, "_blank");
-      } else {
-        alert("Không có file đã ký nào!");
+     if (response && response.data) {
+        console.log(response);
+        const file = new Blob([response.data], { type: 'application/pdf' });
+        const fileURL = URL.createObjectURL(file);
+        window.open(fileURL);
+      }else{
+         alert("Không có file đã ký nào!");
         console.log("Không có dữ liệu:", response);
-
       }
     }
   },

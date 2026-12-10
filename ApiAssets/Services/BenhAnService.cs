@@ -63,6 +63,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
         private IRepository<BenhAnTienSuBenh> _benhAnTienSuBenhRepository = null;
         private IRepository<BenhanPhauThuatPhieuPttt> _benhanPhauThuatPhieuPtttRepository = null;
         private IRepository<BenhAnPhuSan> _benhAnPhuSanRepository = null;
+        private IRepository<BenhAnSoSinh> _benhAnSoSinhRepository = null;
         private PrintSetting PrintSetting { get; set; }
         private readonly IHostingEnvironment _hostingEnvironment;
         private IHttpContextAccessor _context { get; set; }
@@ -88,6 +89,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
             _KhoaDieuTriBA = new GenericRepository<BenhAnKhoaDieuTri>(context);
             _dMBenhTatYhct = new GenericRepository<DmbenhTatYhct>(context);
             _benhAnPhuSanRepository = new GenericRepository<BenhAnPhuSan>(context);
+            _benhAnSoSinhRepository = new GenericRepository<BenhAnSoSinh>(context);
             _benhanPhauThuatPhieuPtttRepository = new GenericRepository<BenhanPhauThuatPhieuPttt>(context);
 
 
@@ -118,8 +120,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
                 .Include(x => x.ThongTinBn).ThenInclude(x => x.Dmtinh)
                 .Include(x => x.ThongTinBn).ThenInclude(x => x.DmquanHuyen)
                 .Include(x => x.ThongTinBn).ThenInclude(x => x.DmphuongXa)
-                .Where(x => user.DMKhoaAcc.Contains(x.Dmkhoa))
-
+                //.Where(x => user.DMKhoaAcc.Contains(x.Dmkhoa))
                 .AsQueryable();
             // Nếu người dùng không phải là admin, chỉ lấy những bản ghi không bị hủy
             if (user == null || !Convert.ToBoolean(user.Pub_bQadmin))
@@ -130,103 +131,125 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
             // Lọc và sắp xếp theo các tham số
             query = QueryFilter(query, parameters);
             query = SortHelper.ApplySort(query, parameters.SortBy);
-
+            var maxSttQuery = _KhoaDieuTriBA.Table
+                         .GroupBy(kdt => kdt.Idba)
+                         .Select(g => new
+                         {
+                             Idba = g.Key,
+                             MaxStt = g.Max(x => x.Stt)
+                         });
+            var dmkhoaTable = _dMKhoa.Table.AsNoTracking();
             var benhAnWithMaxSTT = from ba in query
-                                   join bakd in _KhoaDieuTriBA.Table on ba.Idba equals bakd.Idba into bakdGroup
-                                   from bakd in bakdGroup.DefaultIfEmpty()
-                                   where bakd.MaKhoa == ba.Dmkhoa.MaKhoa || ba.MaKhoaVv == ba.Dmkhoa.MaKhoa  // Thêm điều kiện JOIN với MaKhoa
-                                   group bakd by ba.Idba into g
+                                   join maxStt in maxSttQuery on ba.Idba equals maxStt.Idba
+                                   join kdt in _KhoaDieuTriBA.Table on new { ba.Idba, Stt = maxStt.MaxStt } equals new { kdt.Idba, kdt.Stt }
+                                   join dmk in dmkhoaTable on kdt.MaKhoa equals dmk.MaKhoa into dmkJoin
+                                   from dmk in dmkJoin.DefaultIfEmpty()
+                                   where (parameters.MaKhoaHT == null || parameters.MaKhoaHT.Count == 0 || parameters.MaKhoaHT.Contains(kdt.MaKhoa.Trim()))
+                                   && (user == null || user.DMKhoaAcc.Any(k => k.MaKhoa == kdt.MaKhoa))
                                    select new
                                    {
-                                       Idba = g.Key,
-                                       MaxSTT = g.Max(bakd => bakd.Stt) // lấy STT max
+                                       ba.Idba,
+                                       MaxStt = kdt.Stt,
+                                       MaKhoaCuoi = kdt.MaKhoa,
+                                       TenKhoaCuoi = dmk.TenKhoa
                                    };
             var result = benhAnWithMaxSTT.ToList();
-            var benhAnQuery = query
-       .AsNoTracking()
-       .Join(benhAnWithMaxSTT, ba => ba.Idba, bamax => bamax.Idba, (ba, bamax) => new BenhAnDto()
-       {
-           Idba = ba.Idba,
-           SoVaoVien = ba.SoVaoVien,
-           SoLuuTru = ba.SoLuuTru,
-           MaBa = ba.MaBa,
-           MaYt = ba.MaYt,
-           TenDvcq = ba.TenDvcq,
-           MaBv = ba.MaBv,
-           TenBv = ba.TenBv,
-           XacNhanLuuTru = ba.XacNhanLuuTru,
-           NgayLuuTru = ba.NgayLuuTru,
-           XacNhanKetThucHs = ba.XacNhanKetThucHs,
-           NgayXacNhanKetThucHs = ba.NgayXacNhanKetThucHs,
-           NgayVv = ba.NgayVv,
-           NgayRv = ba.NgayRv,
-           NgayLap = ba.NgayLap,
-           NgayHuy = ba.NgayHuy,
-           Huy = ba.Huy,
-           MaBvChuyenDen = ba.MaBvChuyenDen,
-           BenhNhan = new ThongTinBnDto()
-           {
-               MaBn = ba.ThongTinBn.MaBn,
-               Idba = ba.ThongTinBn.Idba,
-               HoTen = ba.ThongTinBn.HoTen,
-               NgaySinh = ba.ThongTinBn.NgaySinh,
-               Tuoi = ba.ThongTinBn.Tuoi,
-               GioiTinh = ba.ThongTinBn.GioiTinh,
-               SoNha = ba.ThongTinBn.SoNha,
-               Thon = ba.ThongTinBn.Thon,
-               Tinh = new DmtinhDto()
-               {
-                   MaTinh = ba.ThongTinBn.Dmtinh.MaTinh,
-                   TenTinh = ba.ThongTinBn.Dmtinh.TenTinh
-               },
-               QuanHuyen = new DmquanHuyenDto()
-               {
-                   MaQh = ba.ThongTinBn.DmquanHuyen.MaQh,
-                   TenQh = ba.ThongTinBn.DmquanHuyen.TenQh
-               },
-               PhuongXa = new DmphuongXaDto()
-               {
-                   MaPxa = ba.ThongTinBn.DmphuongXa.MaPxa,
-               },
-               QuocGia = new DmquocGiaDto()
-               {
-                   MaQg = ba.ThongTinBn.DmquocGia.MaQg,
-                   TenQg = ba.ThongTinBn.DmquocGia.TenQg,
-                   MaQL = ba.ThongTinBn.DmquocGia.MaQL,
-               },
-           },
-           LoaiBenhAn = new DmbaLoaiBaDto()
-           {
-               MaLoaiBa = ba.DmbaLoaiBa.MaLoaiBa,
-               TenLoaiBa = ba.DmbaLoaiBa.TenLoaiBa
-           },
-           Khoa = new DmkhoaDto()
-           {
-               MaKhoa = ba.Dmkhoa.MaKhoa,
-               TenKhoa = ba.Dmkhoa.TenKhoa
-           },
-           Buong = new DmkhoaBuongDto()
-           {
-               MaBuong = ba.DmkhoaBuong.MaBuong,
-               TenBuong = ba.DmkhoaBuong.TenBuong
-           },
-           Giuong = new DmkhoaGiuongDto()
-           {
-               MaGiuong = ba.DmkhoaGiuong.MaGiuong,
-               TenGiuong = ba.DmkhoaGiuong.TenGiuong
-           },
-           NguoiHuy = new DmnhanVienDto()
-           {
-               MaNv = ba.DmNguoiHuy.MaNv,
-               HoTen = ba.DmNguoiHuy.HoTen
-           },
-           NguoiLap = new DmnhanVienDto()
-           {
-               MaNv = ba.DmNguoiLap.MaNv,
-               HoTen = ba.DmNguoiLap.HoTen
-           },
 
-       });
+            var benhAnQuery = query
+               .AsNoTracking()
+               .Join(benhAnWithMaxSTT, ba => ba.Idba, bamax => bamax.Idba, (ba, bamax) => new { ba, bamax })
+               .Select(x => new BenhAnDto()
+               {
+                   Idba = x.ba.Idba,
+                   SoVaoVien = x.ba.SoVaoVien,
+                   SoLuuTru = x.ba.SoLuuTru,
+                   MaBa = x.ba.MaBa,
+                   MaYt = x.ba.MaYt,
+                   TenDvcq = x.ba.TenDvcq,
+                   MaBv = x.ba.MaBv,
+                   TenBv = x.ba.TenBv,
+                   XacNhanLuuTru = x.ba.XacNhanLuuTru,
+                   NgayLuuTru = x.ba.NgayLuuTru,
+                   XacNhanKetThucHs = x.ba.XacNhanKetThucHs,
+                   NgayXacNhanKetThucHs = x.ba.NgayXacNhanKetThucHs,
+                   NgayVv = x.ba.NgayVv,
+                   NgayRv = x.ba.NgayRv,
+                   NgayLap = x.ba.NgayLap,
+                   NgayHuy = x.ba.NgayHuy,
+                   Huy = x.ba.Huy,
+                   ChanDoanSauPt = x.ba.ChanDoanSauPt,
+                   ChanDoanTruocPt = x.ba.ChanDoanTruocPt,
+                   MaBvChuyenDen = x.ba.MaBvChuyenDen,
+                   PLBN = x.ba.PLBN,
+                   Kqdt = x.ba.Kqdt,
+                   BenhNhan = new ThongTinBnDto()
+                   {
+                       MaBn = x.ba.ThongTinBn.MaBn,
+                       Idba = x.ba.ThongTinBn.Idba,
+                       HoTen = x.ba.ThongTinBn.HoTen,
+                       NgaySinh = x.ba.ThongTinBn.NgaySinh,
+                       Tuoi = x.ba.ThongTinBn.Tuoi,
+                       GioiTinh = x.ba.ThongTinBn.GioiTinh,
+                       SoNha = x.ba.ThongTinBn.SoNha,
+                       Thon = x.ba.ThongTinBn.Thon,
+                       Tinh = new DmtinhDto()
+                       {
+                           MaTinh = x.ba.ThongTinBn.Dmtinh.MaTinh,
+                           TenTinh = x.ba.ThongTinBn.Dmtinh.TenTinh
+                       },
+                       QuanHuyen = new DmquanHuyenDto()
+                       {
+                           MaQh = x.ba.ThongTinBn.DmquanHuyen.MaQh,
+                           TenQh = x.ba.ThongTinBn.DmquanHuyen.TenQh
+                       },
+                       PhuongXa = new DmphuongXaDto()
+                       {
+                           MaPxa = x.ba.ThongTinBn.DmphuongXa.MaPxa,
+                       },
+                       QuocGia = new DmquocGiaDto()
+                       {
+                           MaQg = x.ba.ThongTinBn.DmquocGia.MaQg,
+                           TenQg = x.ba.ThongTinBn.DmquocGia.TenQg,
+                           MaQL = x.ba.ThongTinBn.DmquocGia.MaQL,
+                       },
+                   },
+                   LoaiBenhAn = new DmbaLoaiBaDto()
+                   {
+                       MaLoaiBa = x.ba.DmbaLoaiBa.MaLoaiBa,
+                       TenLoaiBa = x.ba.DmbaLoaiBa.TenLoaiBa
+                   },
+                   Khoa = new DmkhoaDto()
+                   {
+                       MaKhoa = x.ba.Dmkhoa.MaKhoa,
+                       TenKhoa = x.ba.Dmkhoa.TenKhoa
+                   },
+                   KhoaHT = new DmkhoaDto()
+                   {
+                       MaKhoa = x.bamax.MaKhoaCuoi,
+                       TenKhoa = x.bamax.TenKhoaCuoi
+                   },
+                   Buong = new DmkhoaBuongDto()
+                   {
+                       MaBuong = x.ba.DmkhoaBuong.MaBuong,
+                       TenBuong = x.ba.DmkhoaBuong.TenBuong
+                   },
+                   Giuong = new DmkhoaGiuongDto()
+                   {
+                       MaGiuong = x.ba.DmkhoaGiuong.MaGiuong,
+                       TenGiuong = x.ba.DmkhoaGiuong.TenGiuong
+                   },
+                   NguoiHuy = new DmnhanVienDto()
+                   {
+                       MaNv = x.ba.DmNguoiHuy.MaNv,
+                       HoTen = x.ba.DmNguoiHuy.HoTen
+                   },
+                   NguoiLap = new DmnhanVienDto()
+                   {
+                       MaNv = x.ba.DmNguoiLap.MaNv,
+                       HoTen = x.ba.DmNguoiLap.HoTen
+                   },
+
+               });
 
             return benhAnQuery;
         }
@@ -265,6 +288,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
 
         private IQueryable<BenhAn> QueryFilter(IQueryable<BenhAn> query, BenhAnParameters parameters)
         {
+
             if (!string.IsNullOrEmpty(parameters.Search))
             {
                 query = query.Where(x => x.ThongTinBn.HoTen.Contains(parameters.Search) || x.MaBa.Contains(parameters.Search));
@@ -281,6 +305,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
             {
                 query = query.Where(x => x.SoVaoVien.Contains(parameters.SoVaoVien));
             }
+           
             if (parameters.Tuoi.HasValue)
             {
                 query = query.Where(x => x.ThongTinBn.Tuoi == parameters.Tuoi);
@@ -297,31 +322,32 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
             {
                 query = query.Where(x => x.TenBv.Contains(parameters.TenBv));
             }
-            // if (parameters.ngayVaoVien.Any())
-            // {
-            // 	query = query.Where(x => DateTime.Compare((DateTime)parameters.ngayVaoVien[0], x.NgayVv) <= 0)
-            // 		.Where(x => DateTime.Compare((DateTime)parameters.ngayVaoVien[1], x.NgayVv) >= 0);
-            // }
-            // if (parameters.ngayRaVien.Any())
-            // {
-            // 	query = query.Where(x => DateTime.Compare((DateTime)parameters.ngayRaVien[0], x.NgayVv) <= 0)
-            // 		.Where(x => DateTime.Compare((DateTime)parameters.ngayRaVien[1], x.NgayVv) >= 0);
-            // }
+            if (!string.IsNullOrEmpty(parameters.SoLuuTru))
+            {
+                query = query.Where(x => x.SoLuuTru.Contains(parameters.SoLuuTru));
+            }
             if (parameters.TuNgayVaoVien.HasValue)
             {
-                query = query.Where(x => DateTime.Compare((DateTime)parameters.TuNgayVaoVien, x.NgayVv) <= 0);
+                DateTime fromDate = parameters.TuNgayVaoVien.Value.Date;
+                query = query.Where(x => x.NgayVv >= fromDate);
             }
+
             if (parameters.DenNgayVaoVien.HasValue)
             {
-                query = query.Where(x => DateTime.Compare((DateTime)parameters.DenNgayVaoVien, x.NgayVv) >= 0);
+                DateTime toDate = parameters.DenNgayVaoVien.Value.Date.AddDays(1);
+                query = query.Where(x => x.NgayVv < toDate);
             }
+
             if (parameters.TuNgayRaVien.HasValue)
             {
-                query = query.Where(x => DateTime.Compare((DateTime)parameters.TuNgayRaVien, x.NgayVv) <= 0);
+                DateTime fromDate = parameters.TuNgayRaVien.Value.Date;
+                query = query.Where(x => x.NgayRv >= fromDate);
             }
+
             if (parameters.DenNgayRaVien.HasValue)
             {
-                query = query.Where(x => DateTime.Compare((DateTime)parameters.DenNgayRaVien, x.NgayVv) >= 0);
+                DateTime toDate = parameters.DenNgayRaVien.Value.Date.AddDays(1);
+                query = query.Where(x => x.NgayRv < toDate);
             }
 
             if (parameters.MaKhoa.Any())
@@ -332,6 +358,14 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
             {
                 query = query.Where(x => parameters.LoaiBenhAn.Any(lba => lba.Trim() == x.DmbaLoaiBa.MaLoaiBa.ToString()));
             }
+            if (parameters.PLBN.Any())
+            {
+                query = query.Where(x => parameters.PLBN.Any(plbn => plbn.Trim() == x.PLBN));
+            }
+            if (parameters.Kqdt.Any())
+            {
+                query = query.Where(x => parameters.Kqdt.Any(kqdt => kqdt.Trim() == x.Kqdt));
+            }
             if (parameters.XacNhanLuuTru.HasValue)
             {
                 query = query.Where(x => x.XacNhanLuuTru == parameters.XacNhanLuuTru);
@@ -339,6 +373,14 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
             if (parameters.XacNhanKetThucHs.HasValue)
             {
                 query = query.Where(x => x.XacNhanKetThucHs == parameters.XacNhanKetThucHs);
+            }
+            if (string.IsNullOrEmpty(parameters.SortBy))
+            {
+                query = query.OrderByDescending(x => x.SoLuuTru);
+            }
+            else
+            {
+                query = SortHelper.ApplySort(query, parameters.SortBy);
             }
             return query;
         }
@@ -745,6 +787,8 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
                     TongSoLanPt = benhAn.TongSoLanPt,
                     Vvlan = benhAn.Vvlan,
                     TongSoNgayDtsauPt = benhAn.TongSoNgayDtsauPt,
+                    ChanDoanTruocPt = benhAn.ChanDoanTruocPt,
+                    ChanDoanSauPt = benhAn.ChanDoanSauPt,
                     benhVienChuyenDen = new DmbenhVienDto()
                     {
                         MaBv = benhAn.DmbenhVien.MaBv == null ? "" : benhAn.DmbenhVien.MaBv,
@@ -783,6 +827,16 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
                         MaNgheNghiepBo = benhAn.ThongTinBn.MaNgheNghiepBo,
                         MaNgheNghiepMe = benhAn.ThongTinBn.MaNgheNghiepMe,
                         NgheNghiep = new DmngheNghiepDto()
+                        {
+                            MaNn = benhAn.ThongTinBn.DmngheNghiep.MaNn == null ? "" : benhAn.ThongTinBn.DmngheNghiep.MaNn,
+                            TenNn = benhAn.ThongTinBn.DmngheNghiep.TenNn == null ? "" : benhAn.ThongTinBn.DmngheNghiep.TenNn
+                        },
+                        NgheNghiepMe = new DmngheNghiepDto()
+                        {
+                            MaNn = benhAn.ThongTinBn.DmngheNghiep.MaNn == null ? "" : benhAn.ThongTinBn.DmngheNghiep.MaNn,
+                            TenNn = benhAn.ThongTinBn.DmngheNghiep.TenNn == null ? "" : benhAn.ThongTinBn.DmngheNghiep.TenNn
+                        },
+                        NgheNghiepBo = new DmngheNghiepDto()
                         {
                             MaNn = benhAn.ThongTinBn.DmngheNghiep.MaNn == null ? "" : benhAn.ThongTinBn.DmngheNghiep.MaNn,
                             TenNn = benhAn.ThongTinBn.DmngheNghiep.TenNn == null ? "" : benhAn.ThongTinBn.DmngheNghiep.TenNn
@@ -1369,14 +1423,15 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
         public void ThongTinBnCreate(BenhAnDetailDto benhAn)
         {
             benhAn.Idba = (_benhAnRepository.Table.Max(x => (decimal?)x.Idba) ?? 0) + 1;
-            benhAn.MaBv = "01062";
+            benhAn.MaBv = "01028";
             // benhAn.MaBvChuyenDen = "01062";
-            benhAn.TenBv = "Bệnh viện YHCT Bộ Công An";
-            benhAn.TenDvcq = "Bộ Công An";
+            benhAn.TenBv = "Y Học Cổ Truyền Hà Nội";
+            benhAn.TenDvcq = "Bệnh Viện Đa Khoa";
             if (benhAn.Khoa != null)
             {
                 benhAn.MaKhoaVv = benhAn.Khoa.MaKhoa;
             }
+
             _benhAnRepository.Insert<BenhAnDetailDto>(benhAn, (model) =>
             {
                 model.BsdieuTri = benhAn?.BsDieutri?.MaNv;
@@ -1420,6 +1475,21 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
                 benhAnKhoaDieuTri.BsdieuTri = benhAn?.BsDieutri?.MaNv != null ? benhAn?.BsDieutri?.MaNv : "";
                 _benhAnRepository._context.BenhAnKhoaDieuTri.Add(benhAnKhoaDieuTri);
                 _benhAnRepository.Log<BenhAnKhoaDieuTri>(ActionLogType.Create, benhAnKhoaDieuTri);
+                if (benhAn.LoaiBenhAn.MaLoaiBa == 25)
+                {
+                    var benhAnSoSinh = new BenhAnSoSinh();
+                    benhAnSoSinh.STT = 1;
+                    benhAnSoSinh.STTKhoa = 1;
+                    benhAnSoSinh.Idba = model.Idba;
+                    benhAnSoSinh.MaBa = model.MaBa;
+                    benhAnSoSinh.MaBn = benhAn?.BenhNhan?.MaBn ?? "";
+                    benhAnSoSinh.MaBALQ = benhAn.MaBaLQ;
+                    benhAnSoSinh.NgaySinhCuaBo = benhAn.NgaySinhCuaCha;
+                    _benhAnRepository._context.BenhAnSoSinh.Add(benhAnSoSinh);
+                    _benhAnRepository.Log<BenhAnSoSinh>(ActionLogType.Create, benhAnSoSinh);
+                }
+
+
             });
         }
 
@@ -1524,13 +1594,13 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
                     benhAnPttt.Idba = idba;
                     benhAnPttt.MaBa = model.MaBa;
                     benhAnPttt.MaBn = model.MaBn;
-                    //if(info.benhAn.LoaiBa != 10)
-                    //{
-                    //    info.BenhAnKhamYhhd.Idba = model.Idba;
-                    //    info.BenhAnKhamYhhd.MaBa = model.MaBa;
-                    //    info.BenhAnKhamYhhd.MaBn = model.MaBn;
-                    //}
-                       
+                    if (info.benhAn.LoaiBa == 11)
+                    {
+                        info.BenhAnKhamYhhd.Idba = model.Idba;
+                        info.BenhAnKhamYhhd.MaBa = model.MaBa;
+                        info.BenhAnKhamYhhd.MaBn = model.MaBn;
+                    }
+
                     //info.ThongTinBn.DoiTuong = model.ThongTinBn.DoiTuong;
                     //MaBaStorage.MaBaValue = info.benhAn.MaBa;
                     if (info.BenhAnKhoaDieuTri.Stt == null)
@@ -1545,7 +1615,10 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
                         info.BenhAnKhoaDieuTri.NgayVaoKhoa = kdt.NgayVaoKhoa;
                     }
                     HanlderCreateUpdate<BenhAnTienSuBenh, BenhAnTienSuBenhVM>(info.BenhAnTienSuBenh, null, false, info.BenhAnTienSuBenh.Idba);
-                    //HanlderCreateUpdate<BenhAnKhamYhhd, BenhAnKhamYhhdVM>(info.BenhAnKhamYhhd, null, false, info.BenhAnKhamYhhd.Idba);
+                    if (info.BenhAnKhamYhhd != null)
+                    {
+                        HanlderCreateUpdate<BenhAnKhamYhhd, BenhAnKhamYhhdVM>(info.BenhAnKhamYhhd, null, false, info.BenhAnKhamYhhd.Idba);
+                    }
                     HanlderCreateUpdate<BenhAnPhuSan, BenhAnPhuSanVM>(info.BenhAnPhuSan, null, false, info.BenhAnPhuSan.Idba);
                     HanlderCreateUpdate<BenhAnTongKetBenhAn, BenhAnTongKetBenhAnVM>(info.BenhAnTongKetBenhAn, null, false, info.BenhAnTongKetBenhAn.Idba);
                     HanlderCreateUpdate<BenhAnKhoaDieuTri, ToBenhAnBenhAnKhoaDieuTriVM>(info.BenhAnKhoaDieuTri, null, true, info.BenhAnKhoaDieuTri.Idba, info.BenhAnKhoaDieuTri.Stt);
@@ -1604,13 +1677,67 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
                     _benhAnRepository.Update(benhAns);
                     _benhAnRepository.Save();
                 }
-                var benhAnPhuSan = _benhAnPhuSanRepository._context.BenhAnPhuSan.FirstOrDefault(x => x.Idba == idba);
-                if (info.BenhAnPhuSan != null)
+                //var benhAnPhuSan = _benhAnPhuSanRepository._context.BenhAnPhuSan.FirstOrDefault(x => x.Idba == idba);
+                //if (info.BenhAnPhuSan != null)
+                //{
+                //    benhAnPhuSan.CanNang = info.BenhAnPhuSan.CanNang;
+                //    _benhAnPhuSanRepository.Update(benhAnPhuSan);
+                //    _benhAnPhuSanRepository.Save();
+                //}
+            }
+            else if (info.benhAn.LoaiBa == 25)
+            {
+                _benhAnRepository.setLogActionName("Tờ bệnh án");
+
+                _benhAnRepository.Update(info.benhAn, (model) =>
                 {
-                    benhAnPhuSan.CanNang = info.BenhAnPhuSan.CanNangps;
-                    _benhAnPhuSanRepository.Update(benhAnPhuSan);
-                    _benhAnPhuSanRepository.Save();
+                    PermissionThrowHelper.DongBenhAnCheck(model.XacNhanKetThucHs);
+                    // BenhAnTongKetBenhAn
+                    info.BenhAnTongKetBenhAn.Idba = model.Idba;
+                    info.BenhAnTongKetBenhAn.MaBa = model.MaBa;
+                    info.BenhAnTongKetBenhAn.MaBn = model.MaBn;
+
+                    // BenhAnKhoaDieuTri
+                    info.BenhAnKhoaDieuTri.Idba = model.Idba;
+                    info.BenhAnKhoaDieuTri.MaBn = model.MaBn;
+                    info.BenhAnKhoaDieuTri.MaBa = model.MaBa;
+                    //info.BenhAnKhoaDieuTri.MaKhoa = model.MaKhoaVv;
+                    //info.BenhAnKhoaDieuTri.NgayVaoKhoa = model.NgayVv;
+                    //BenhAnTienSuBenh
+
+                    //BenhAnSoSinh
+                    info.BenhAnSoSinh.Idba = model.Idba;
+                    info.BenhAnSoSinh.MaBn = model.MaBn;
+                    info.BenhAnSoSinh.MaBa = model.MaBa;
+
+                    //info.ThongTinBn.DoiTuong = model.ThongTinBn.DoiTuong;
+                    //MaBaStorage.MaBaValue = info.benhAn.MaBa;
+                    if (info.BenhAnKhoaDieuTri.Stt == null)
+                    {
+                        info.BenhAnKhoaDieuTri.Stt = 1;
+                    }
+                    var kdt = _benhAnRepository._context.BenhAnKhoaDieuTri.FirstOrDefault(x => x.Idba == idba && x.Stt == info.BenhAnKhoaDieuTri.Stt);
+                    if (kdt != null)
+                    {
+                        info.BenhAnKhoaDieuTri.MaKhoa = kdt.MaKhoa;
+                        info.BenhAnKhoaDieuTri.NgayVaoKhoa = kdt.NgayVaoKhoa;
+                    }
+                    _benhAnSoSinhRepository.Update(info.BenhAnSoSinh, info.BenhAnSoSinh.Idba, info.BenhAnSoSinh.STT, info.BenhAnSoSinh.STTKhoa);
+                    _benhAnSoSinhRepository.Save();
+                    // HanlderCreateUpdate<BenhAnSoSinh, BenhAnSoSinhVM>(info.BenhAnSoSinh, null, false, info.BenhAnSoSinh.Idba);
+                    HanlderCreateUpdate<BenhAnTongKetBenhAn, BenhAnTongKetBenhAnVM>(info.BenhAnTongKetBenhAn, null, false, info.BenhAnTongKetBenhAn.Idba);
+                    HanlderCreateUpdate<BenhAnKhoaDieuTri, ToBenhAnBenhAnKhoaDieuTriVM>(info.BenhAnKhoaDieuTri, null, true, info.BenhAnKhoaDieuTri.Idba, info.BenhAnKhoaDieuTri.Stt);
+                    model.BsdieuTri = info.BenhAnTongKetBenhAn?.BsdieuTri;
+                }, idba);
+                var thongTinBn = _thongTinBenhNhanRepository._context.ThongTinBn.FirstOrDefault(x => x.Idba == idba);
+                if (info.thongTinBenhNhan != null)
+                {
+                    thongTinBn.DoiTuong = info.thongTinBenhNhan.maDt;
+                    thongTinBn.GioiTinh = info.thongTinBenhNhan.gioiTinh;
+                    _thongTinBenhNhanRepository.Update(thongTinBn);
+                    _thongTinBenhNhanRepository.Save();
                 }
+
             }
             else
             {
@@ -1632,6 +1759,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
                     info.BenhAnTongKetBenhAn.Idba = model.Idba;
                     info.BenhAnTongKetBenhAn.MaBa = model.MaBa;
                     info.BenhAnTongKetBenhAn.MaBn = model.MaBn;
+
                     // BenhAnKhoaDieuTri
                     info.BenhAnKhoaDieuTri.Idba = model.Idba;
                     info.BenhAnKhoaDieuTri.MaBn = model.MaBn;
@@ -1653,14 +1781,42 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
                     {
                         info.BenhAnKhoaDieuTri.Stt = 1;
                     }
+                    //if (info.BenhAnTamThan != null)
+                    //{
+                    //    // BenhAnTongTamThan
+                    //    info.BenhAnTamThan.Idba = model.Idba;
+                    //    info.BenhAnTamThan.MaBa = model.MaBa;
+                    //    info.BenhAnTamThan.MaBn = model.MaBn;
+                    //    HanlderCreateUpdate<BenhAnTamThan, BenhAnTamThanVM>(info.BenhAnTamThan, null, false, info.BenhAnTamThan.Idba);
 
+
+                    //}
+                    //if (info.BenhAnHuyetHocTruyenMau != null)
+                    //{
+                    //    // BenhAnTongTamThan
+                    //    info.BenhAnHuyetHocTruyenMau.Idba = model.Idba;
+                    //    info.BenhAnHuyetHocTruyenMau.MaBa = model.MaBa;
+                    //    info.BenhAnHuyetHocTruyenMau.MaBn = model.MaBn;
+                    //    HanlderCreateUpdate<BenhAnHuyetHocTruyenMau, BenhAnHuyetHocTruyenMauVM>(info.BenhAnHuyetHocTruyenMau, null, false, info.BenhAnHuyetHocTruyenMau.Idba);
+
+
+                    //}
+                    if (info.BenhAnMat != null)
+                    {
+                        // BenhAnTongTamThan
+                        info.BenhAnMat.Idba = model.Idba;
+                        info.BenhAnMat.MaBa = model.MaBa;
+                        info.BenhAnMat.MaBn = model.MaBn;
+                        HanlderCreateUpdate<BenhAnMat, BenhAnMatVM>(info.BenhAnMat, null, false, info.BenhAnMat.Idba);
+
+
+                    }
                     var kdt = _benhAnRepository._context.BenhAnKhoaDieuTri.FirstOrDefault(x => x.Idba == idba && x.Stt == info.BenhAnKhoaDieuTri.Stt);
                     if (kdt != null)
                     {
                         info.BenhAnKhoaDieuTri.MaKhoa = kdt.MaKhoa;
                         info.BenhAnKhoaDieuTri.NgayVaoKhoa = kdt.NgayVaoKhoa;
                     }
-
                     HanlderCreateUpdate<BenhAnKhamYhct, BenhAnKhamYhctVM>(info.BenhAnKhamYhct, null, false, info.BenhAnKhamYhct.Idba);
                     HanlderCreateUpdate<BenhAnKhamYhhd, BenhAnKhamYhhdVM>(info.BenhAnKhamYhhd, null, false, info.BenhAnKhamYhhd.Idba);
                     HanlderCreateUpdate<BenhAnTienSuBenh, BenhAnTienSuBenhVM>(info.BenhAnTienSuBenh, null, false, info.BenhAnTienSuBenh.Idba);
@@ -1707,7 +1863,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
                               .Where(x => x.Idba == idba)
                               .OrderByDescending(x => x.Sttpt)
                               .FirstOrDefault();
-                        if(sttpt == null)
+                        if (sttpt == null)
                         {
                             benhAnPttt.Sttpt = 1;
                         }

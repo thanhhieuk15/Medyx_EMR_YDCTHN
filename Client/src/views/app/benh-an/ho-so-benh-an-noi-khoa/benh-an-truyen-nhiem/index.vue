@@ -42,7 +42,7 @@
             >
               <v-icon small left> mdi-printer </v-icon>In phiếu
             </v-btn> -->
-<!-- 
+            <!-- 
             <v-btn color="primary" @click="viewPdf" class="mr-4" small de depressed :disabled="!disableActions.export">
               <v-icon small left> mdi-printer </v-icon>Xem file đã ký
             </v-btn> -->
@@ -84,22 +84,8 @@
               <v-icon small left> mdi-printer </v-icon>Ký phần 3
             </v-btn>
             <!-- <v-btn color="primary" small de depressed class="mr-4" @click="onDownloadFile" size="medium"> <v-icon small left> mdi-printer </v-icon>Tải file đã ký</v-btn> -->
-            <!-- <v-btn color="primary" small de depressed class="mr-4" @click="onPreviewFile" size="medium"> <v-icon small left> mdi-printer </v-icon>Xem file đã ký</v-btn> -->
-
-
-
-            <!-- <v-btn
-              color="primary"
-              @click="handlePrint"
-              class="mr-2"
-              small
-              de
-              depressed
-              :disabled="!disableActions.export"
-            >
-              <v-icon small left> mdi-printer </v-icon>In phiếu
-            </v-btn> -->
-
+            <v-btn color="primary" small de depressed class="mr-4" @click="onPreviewFile" :loading="isLoadingPrint"
+              size="medium"> <v-icon small left> mdi-printer </v-icon>Xem file đã ký</v-btn>
 
           </div>
 
@@ -129,8 +115,8 @@
       <div class="d-flex justify-center bottom-side-benh-an">
         <div class="title-tab d-flex mt-2 px-4" v-for="item in tabs" :key="item.index" @click="scrollToElement(item)"
           :style="{
-    'border-bottom': item.index == tabView ? '4px solid #2980b9' : '',
-  }">
+            'border-bottom': item.index == tabView ? '4px solid #2980b9' : '',
+          }">
           <div class="d-flex align-center" style="height: 100%"
             :style="{ color: item.index == tabView ? '#2980B9' : '' }">
             <v-badge color="red" :content="tongFile" v-if="item.bage" small
@@ -170,6 +156,7 @@ export default {
       isLoadingPrint1: false,
       isLoadingPrint2: false,
       isLoadingPrint3: false,
+      isLoadingPrint: false,
       form: {
         benhAn: null,
         benhAnKhamYhct: null,
@@ -226,6 +213,7 @@ export default {
   methods: {
     async onPreviewFile() {
       try {
+        this.isLoadingPrint = true;
         const response = await PreviewFile(this.idba);
         if (response == undefined) {
           alert('Không có file đã ký nào');
@@ -235,16 +223,11 @@ export default {
             "_blank"
           );
         }
-        console.log(response);
-        // if (response) {
-        //   const host = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : '')
-        //   window.open(
-        //     `${host}/Storage/DownloadFolder/`+response.data,
-        //     "_blank"
-        //   );
-        // }
+
       } catch (error) {
         console.log(error)
+      } finally {
+        this.isLoadingPrint = false;
       }
     },
     async forceFileDownload(blob, title) {
@@ -447,7 +430,7 @@ export default {
     async handleSign1() {
       const host = `${window.location.protocol}//${window.location.hostname}${window.location.port ? ":" + window.location.port : ""
         }`;
-    
+
       try {
         this.isLoading1 = true
         const fileSignUrl = `${host}/api/benh-an/${this.idba}/print-ba-file1/${this.idba}_1.pdf`;
@@ -462,7 +445,7 @@ export default {
     async handleSign2() {
       const host = `${window.location.protocol}//${window.location.hostname}${window.location.port ? ":" + window.location.port : ""
         }`;
-    
+
       try {
         this.isLoading2 = true
         const fileSignUrl = `${host}/api/benh-an/${this.idba}/print-ba-file2/${this.idba}_2.pdf`;
@@ -477,7 +460,7 @@ export default {
     async handleSign3() {
       const host = `${window.location.protocol}//${window.location.hostname}${window.location.port ? ":" + window.location.port : ""
         }`;
-   
+
       try {
         this.isLoading3 = true
         const fileSignUrl = `${host}/api/benh-an/${this.idba}/print-ba-file3/${this.idba}_3.pdf`;

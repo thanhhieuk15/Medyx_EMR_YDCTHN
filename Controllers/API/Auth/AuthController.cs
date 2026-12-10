@@ -34,6 +34,7 @@ namespace Medyx_EMR_BCA.Controllers.API.Auth
                         user.Pub_sQuay = item.ghichu;
                         user.Pub_bQadmin = item.Qadmin;
                         user.Pub_bSgia = item.Qsgia;
+                        user.Pub_bApplicationRole = item.ApplicationRolesId;
                         user.ListRoleSession = db.sp_GetAllActionByRoleIDAsync(user.Pub_sAccount).Result;
                         SessionHelper.SetObjectAsJson(HttpContext.Session, "UserProfileSessionData", user);
                         return Ok();

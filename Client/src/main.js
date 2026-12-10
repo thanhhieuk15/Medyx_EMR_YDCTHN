@@ -53,12 +53,13 @@ new Vue({
     ChiTietPhucHoiBenhAn: () =>
       import("@/views/app/benh-an/phuc-hoi/Detail.vue"),
     HoSoBenhAn: () => import("@/views/app/benh-an/ho-so-benh-an/Index.vue"),
-    HoSoBenhAnNoiKhoa: () => import("@/views/app/benh-an/ho-so-benh-an-noi-khoa/Index.vue"),
+    HoSoBenhAnNoiKhoa: () =>
+      import("@/views/app/benh-an/ho-so-benh-an-noi-khoa/Index.vue"),
     PhieuKhamBenhVaoVien: () =>
       import("@/views/app/benh-an/phieu-kham-benh-vao-vien/Index.vue"),
     KhoaDieuTri: () => import("@/views/app/benh-an/khoa-dieu-tri/Index.vue"),
     ThongTinToBenhAn: () =>
-           import("@/views/app/benh-an/thong-tin-to-benh-an/Index.vue"),
+      import("@/views/app/benh-an/thong-tin-to-benh-an/Index.vue"),
     ToDieuTri: () => import("@/views/app/benh-an/to-dieu-tri/Index.vue"),
     PhieuThuPhanUngThuoc: () =>
       import("@/views/app/benh-an/phieu-thu-phan-ung-thuoc/Index.vue"),
@@ -97,6 +98,13 @@ new Vue({
       import("@/views/app/benh-an/theo-doi-truyen-dich/Index.vue"),
     TheoDoiTruyenMau: () =>
       import("@/views/app/benh-an/theo-doi-truyen-mau/Index.vue"),
+    TomTatMo: () => import("@/views/app/benh-an/tom-tat-mo/Index.vue"),
+    PhieuBanGiaoNguoiBenhCK: () =>
+      import(
+        "@/views/app/benh-an/Phieu-ban-giao-nguoi-benh-chuyen-khoa/Index.vue"
+      ),
+    PhieuDinhDuong: () =>
+      import("@/views/app/benh-an/phieu-dinh-duong/Index.vue"),
     ThucHienVatLyTriLieu: () =>
       import("@/views/app/benh-an/thuc-hien-vat-ly-tri-lieu/Index.vue"),
     ChiTietTheoDoiTruyenMau: () =>
@@ -107,7 +115,25 @@ new Vue({
       import("@/views/app/benh-an/tai-bien-phau-thuat-thu-thuat/detail.vue"),
     ChiTietThucHienVatLyTriLieu: () =>
       import("@/views/app/benh-an/thuc-hien-vat-ly-tri-lieu/detail.vue"),
-
+    ChiTietPhieuNhanDinhBDVV: () =>
+      import("@/views/app/benh-an/phieu-kham-benh-vao-vien/detail.vue"),
+    ChiTietPhieuDGTeNga: () =>
+      import("@/views/app/benh-an/phieu-kham-benh-vao-vien/detailTeNga.vue"),
+    ChiTietPhieuTiemChung: () =>
+      import(
+        "@/views/app/benh-an/phieu-kham-benh-vao-vien/detailTiemChung.vue"
+      ),
+    ChiTietTomTatMo: () => import("@/views/app/benh-an/tom-tat-mo/detail.vue"),
+    ChiTietPhieuBanGiaoBN: () =>
+      import(
+        "@/views/app/benh-an/Phieu-ban-giao-nguoi-benh-chuyen-khoa/detail.vue"
+      ),
+    ChiTietDanhGiaLoet: () =>
+      import("@/views/app/benh-an/phieu-kham-benh-vao-vien/detailLoet.vue"),
+    ChiTietGDSK: () =>
+      import("@/views/app/benh-an/phieu-kham-benh-vao-vien/detaiGDSK.vue"),
+    ChiTietPhieuDinhDuong: () =>
+      import("@/views/app/benh-an/phieu-dinh-duong/detail.vue"),
     ThongTinTuVong: () =>
       import("@/views/app/benh-an/thong-tin-tu-vong/Index.vue"),
     ChiTietThongTinRaVien: () =>
@@ -126,10 +152,23 @@ new Vue({
       import("@/views/app/benh-an/phau-thuat-thu-thuat/PhieuPhauThuat.vue"),
     PhieuDuyetMo: () =>
       import("@/views/app/benh-an/phau-thuat-thu-thuat/PhieuDuyetMo.vue"),
+    PhieuBangKiemTruocPT: () =>
+      import(
+        "@/views/app/benh-an/phau-thuat-thu-thuat/PhieuBangKiemTruocPT.vue"
+      ),
+    PhieuKiemSoatVatTu: () =>
+      import("@/views/app/benh-an/phau-thuat-thu-thuat/PhieuKiemSoatVatTu.vue"),
+    BangKiemAnToanPhauThuat: () =>
+      import(
+        "@/views/app/benh-an/phau-thuat-thu-thuat/BangKiemAnToanPhauThuat.vue"
+      ),
+    PhieuGayMeHoiSuc: () =>
+      import(
+        "@/views/app/benh-an/phau-thuat-thu-thuat/PhieuKhamGayMeHoiSuc.vue"
+      ),
     CamKetPhauThuat: () =>
       import("@/views/app/benh-an/phau-thuat-thu-thuat/CamKetPhauThuat.vue"),
     PhieuKhamGayMe: () =>
       import("@/views/app/benh-an/phau-thuat-thu-thuat/PhieuKhamGayMe.vue"),
-   
   },
 }).$mount("#app");

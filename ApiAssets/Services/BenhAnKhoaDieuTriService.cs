@@ -168,6 +168,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
 					HoTen = ba.DmNguoiSD.HoTen
 				},
 			});
+			var sql = query_result.ToList();
 			return Res<BenhAnKhoaDieuTriDto>.Get(query_result, parameters.PageNumber, parameters.PageSize);
 
 		}

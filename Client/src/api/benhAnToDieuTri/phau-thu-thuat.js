@@ -40,6 +40,5 @@ export function dsPhauThuThats( params) {
 }
 export async function printDigitalSig(idba, stt) {
   const  paramsd= `${window.origin}/benh-an-cls/${idba}/print-ba-file/${stt}/${idba}.pdf`;
-  return axios.get(`/DMTrangThaiKy/ShowPdfhis?base64URL=${paramsd}`);
-
+  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`,{ responseType: 'blob'});
 }

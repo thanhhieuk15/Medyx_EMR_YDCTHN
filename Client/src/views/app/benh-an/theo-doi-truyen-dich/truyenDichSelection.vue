@@ -1,113 +1,62 @@
 <template>
   <Fragment>
     <el-form-item prop="sttKhoa" :style="{ 'margin-bottom': 0 }">
-      <portal
-        :to="
-          isEditForm
-            ? `${crudId}-editing-${this.currentEditingRowId}-sttKhoa`
-            : `${crudId}-creating-sttKhoa`
-        "
-      >
-        <base-select-async
-          v-model="form.sttKhoa"
-          :label="
-            (item) =>
-              `${item.khoa.tenKhoa ? item.khoa.tenKhoa : null}-${formatDatetime(
-                item.ngayVaoKhoa
-              )}`
-          "
-          keyValue="stt"
-          :apiFunc="getKhoa"
-          placeholder="Khoa điều trị"
-        >
+      <portal :to="isEditForm
+        ? `${crudId}-editing-${this.currentEditingRowId}-sttKhoa`
+        : `${crudId}-creating-sttKhoa`
+        ">
+        <base-select-async v-model="form.sttKhoa" :label="(item) =>
+          `${item.khoa.tenKhoa ? item.khoa.tenKhoa : null}-${formatDatetime(
+            item.ngayVaoKhoa
+          )}`
+          " keyValue="stt" :apiFunc="getKhoa" placeholder="Khoa điều trị">
         </base-select-async>
       </portal>
     </el-form-item>
     <el-form-item prop="maDichTruyen" :style="{ 'margin-bottom': 0 }">
-      <portal
-        :to="
-          isEditForm
-            ? `${crudId}-editing-${this.currentEditingRowId}-maDichTruyen`
-            : `${crudId}-creating-maDichTruyen`
-        "
-      >
-        <base-select-async
-          v-model="form.maDichTruyen"
-          :label="
-            (item) =>
-              `${formatDatetime(item.ngayYLenh)}-${item.maThuoc} - ${
-                item.tenThuoc
-              } - ${item.tenThuoc}+${item.thuoc.hamLuong} - ${
-                item.thuoc.donViTinh.tenDvt
-              } - ${item.bsChiDinh.hoTen}`
-          "
-          keyValue="maThuoc"
-          :apiFunc="getThuoc"
-          :defaultParams="{
+      <portal :to="isEditForm
+        ? `${crudId}-editing-${this.currentEditingRowId}-maDichTruyen`
+        : `${crudId}-creating-maDichTruyen`
+        ">
+        <base-select-async v-model="form.maDichTruyen" :label="(item) =>
+          `${formatDatetime(item.ngayYLenh)}-${item.maThuoc} - ${item.tenThuoc
+          } - ${item.tenThuoc}+${item.thuoc.hamLuong} - ${item.thuoc.donViTinh.tenDvt
+          } - ${item.bsChiDinh.hoTen}`
+          " keyValue="maThuoc" :apiFunc="getThuoc" :defaultParams="{
             idba: idba,
             sttKhoa: form.sttKhoa,
-          }"
-          placeholder="Mã thuốc"
-          :disabled="!form.sttKhoa"
-        >
+          }" placeholder="Mã thuốc" :disabled="!form.sttKhoa">
         </base-select-async>
       </portal>
     </el-form-item>
     <el-form-item prop="tenDichTruyen" :style="{ 'margin-bottom': 0 }">
-      <portal
-        :to="
-          isEditForm
-            ? `${crudId}-editing-${this.currentEditingRowId}-tenDichTruyen`
-            : `${crudId}-creating-tenDichTruyen`
-        "
-      >
-        <el-input
-          outlined
-          hide-details
-          placeholder="Tên thuốc"
-          v-model="form.tenDichTruyen"
-          type="text"
-          size="mini"
-        ></el-input>
+      <portal :to="isEditForm
+        ? `${crudId}-editing-${this.currentEditingRowId}-tenDichTruyen`
+        : `${crudId}-creating-tenDichTruyen`
+        ">
+        <el-input outlined hide-details placeholder="Tên thuốc" v-model="form.tenDichTruyen" type="text"
+          size="mini"></el-input>
       </portal>
     </el-form-item>
     <el-form-item prop="soLo" :style="{ 'margin-bottom': 0 }">
-      <portal
-        :to="
-          isEditForm
-            ? `${crudId}-editing-${this.currentEditingRowId}-soLo`
-            : `${crudId}-creating-soLo`
-        "
-      >
-        <el-input
-          outlined
-          hide-details
-          placeholder="Sô sản xuất"
-          v-model="form.soLo"
-          type="text"
-          size="mini"
-        ></el-input>
+      <portal :to="isEditForm
+        ? `${crudId}-editing-${this.currentEditingRowId}-soLo`
+        : `${crudId}-creating-soLo`
+        ">
+        <el-input outlined hide-details placeholder="Sô sản xuất" v-model="form.soLo" type="text"
+          size="mini"></el-input>
       </portal>
     </el-form-item>
     <el-form-item prop="bschiDinh" :style="{ 'margin-bottom': 0 }">
-      <portal
-        :to="
-          isEditForm
-            ? `${crudId}-editing-${this.currentEditingRowId}-bschiDinh`
-            : `${crudId}-creating-bschiDinh`
-        "
-      >
-        <el-input
-          outlined
-          hide-details
-          placeholder="Bác sỹ chỉ định"
-          v-model="form.bschiDinh"
-          type="text"
-          size="mini"
-          disabled
-        ></el-input>
+      <portal :to="isEditForm
+        ? `${crudId}-editing-${this.currentEditingRowId}-bschiDinh`
+        : `${crudId}-creating-bschiDinh`
+        ">
+        <el-input outlined hide-details placeholder="Bác sỹ chỉ định" v-model="form.bschiDinh" type="text" size="mini"
+          disabled></el-input>
       </portal>
     </el-form-item>
+    
   </Fragment>
 </template>
 
@@ -153,7 +102,7 @@ export default {
         }
       },
     },
-    currentEditingRowId() {},
+    currentEditingRowId() { },
   },
   methods: {
     async getKhoa(params) {

@@ -7,5 +7,6 @@ namespace Medyx_EMR_BCA.ApiAssets.QueryParameters
         public bool ShouldReturnPath { get; set; } = false;
         [FromQuery(Name = "Stt[]")]
         public List<int> Stt { get; set; } = new List<int>();
+        public int STTKhoa { get; set; }
     }
 }

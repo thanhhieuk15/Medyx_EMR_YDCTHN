@@ -1,4 +1,5 @@
-﻿using Medyx_EMR_BCA.ApiAssets.QueryParameters;
+﻿using Medyx_EMR.ApiAssets.Models;
+using Medyx_EMR_BCA.ApiAssets.QueryParameters;
 using System;
 
 namespace Medyx_EMR.ApiAssets.QueryParameters
@@ -13,3 +14,4 @@ namespace Medyx_EMR.ApiAssets.QueryParameters
 
     }
 }
+

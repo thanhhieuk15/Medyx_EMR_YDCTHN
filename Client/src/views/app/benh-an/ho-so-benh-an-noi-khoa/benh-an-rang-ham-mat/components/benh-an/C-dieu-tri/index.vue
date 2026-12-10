@@ -1,8 +1,8 @@
 <template>
   <div class="pt-4">
-    <div style="font-size: 16px; font-weight: bold" class="mb-3 mt-4">
+    <!-- <div style="font-size: 16px; font-weight: bold" class="mb-3 mt-4">
       C. ĐIỀU TRỊ
-    </div>
+    </div> -->
     <el-form>
       <v-row>
         <!-- <v-col cols="12" class="padding-cols mt-2 mb-1">
@@ -32,7 +32,7 @@
             <el-input type="textarea" rows="3" v-model="form.ppkhac"></el-input>
           </el-form-item>
         </v-col> -->
-        <v-col cols="12" class="padding-cols mt-4 pt-2 mb-1">
+        <!-- <v-col cols="12" class="padding-cols mt-4 pt-2 mb-1">
           <label> Hướng điều trị</label>
           <i class="ml-2"
             >(Phương pháp điều trị, chế độ dinh dưỡng, chế độ chăm sóc,...)</i
@@ -51,7 +51,7 @@
           <el-form-item>
             <el-input v-model="form.tienLuong" type="textarea" rows="4"></el-input>
           </el-form-item>
-        </v-col>
+        </v-col> -->
         <v-col cols="4" class="padding-cols">
           <el-form-item label="Ngày giờ khám bệnh">
             <el-date-picker

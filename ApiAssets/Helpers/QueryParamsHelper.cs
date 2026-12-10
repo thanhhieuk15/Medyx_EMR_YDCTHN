@@ -53,6 +53,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Helpers
 				}
 			}
 			query = SortHelper.ApplySort(query, parameters.SortBy);
+			var que = query.ToList();
 			return Res<T>.Get(query, parameters.PageNumber, parameters.PageSize);
 		}
 		public static Response<Tb> ResultDanhMucDTOParams<T, Tb>(IRepository<T> repository, IQueryable<Tb> query, QueryStringParameters parameters, Expression<Func<T, Tb>> querySelect, params string[] key) where T : class

@@ -273,8 +273,6 @@
       }
     },
     mounted() { 
-  
-      console.log(this.tongSoNgayDt);
     },
     methods: {
       async getSelectKhoa(params) {

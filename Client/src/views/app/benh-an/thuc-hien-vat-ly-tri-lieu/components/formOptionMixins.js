@@ -6,6 +6,7 @@ const formMixins = {
         this.form.bsDieuTri = null;
         return;
       }
+      console.log(newVal)
       this.handleBS(newVal);
       this.handleNgayDieuTri(newVal);
       this.form.ngayVaoDieuTri = null;

@@ -162,7 +162,31 @@ namespace Medyx_EMR_BCA.ApiAssets.Models
         public virtual DbSet<BenhAnPhuSan> BenhAnPhuSan { get; set; }
 
         public virtual DbSet<BenhAnTienSuSan> BenhAnTienSuSan { get; set; }
-
+        //public virtual DbSet<BenhAnTamThan> BenhAnTamThan { get; set; }
+        //public virtual DbSet<BenhAnHuyetHocTruyenMau> BenhAnHuyetHocTruyenMau { get; set; }
+        public virtual DbSet<BenhAnMat> BenhAnMat { get; set; }
+        public virtual DbSet<DMMaHoaChamSoc> DMMaHoaChamSoc { get; set; }
+        public virtual DbSet<BenhAnChamSocCQ> BenhAnChamSocCQ { get; set; }
+        public virtual DbSet<BenhAnNhanDinhBDVV> BenhAnNhanDinhBDVV { get; set; }
+        public virtual DbSet<BenhAnDanhGiaNga> BenhAnDanhGiaNga { get; set; }
+        public virtual DbSet<BenhAnTomTatMo> BenhAnTomTatMo { get; set; }
+        public virtual DbSet<DMCachGayMe> DMCachGayMe { get; set; }
+        public virtual DbSet<DMPhauThuatDungCu> DMPhauThuatDungCu { get; set; }
+        public virtual DbSet<BenhAnBangKiemTruocPT> BenhAnBangKiemTruocPT { get; set; }
+        public virtual DbSet<BenhAnPhauThuatDungCuMo> BenhAnPhauThuatDungCuMo { get; set; }
+        public virtual DbSet<BenhAnPhauThuatPhieuKKDC> BenhAnPhauThuatPhieuKKDC { get; set; }
+        public virtual DbSet<BenhAnBangKiemATPT> BenhAnBangKiemATPT { get; set; }
+        public virtual DbSet<DMKetQuaTTDD> DMKetQuaTTDD { get; set; }
+        public virtual DbSet<BenhAnDanhGiaTTDD> BenhAnDanhGiaTTDD { get; set; }
+        public virtual DbSet<BenhAnPhieuBGBN> BenhAnPhieuBGBN { get; set; }
+        public virtual DbSet<BenhAnDanhGiaLoet> BenhAnDanhGiaLoet { get; set; }
+        public virtual DbSet<BenhAnGDSK> BenhAnGDSK { get; set; }
+        public virtual DbSet<BenhAnSoSinh> BenhAnSoSinh { get; set; }
+        public virtual DbSet<BenhAnGayMeGayTe> BenhAnGayMeGayTe { get; set; }
+        public virtual DbSet<BenhAnPhieuGayMeTeC> BenhAnPhieuGayMeTeC { get; set; }
+        public virtual DbSet<DMLoaiPhauThuatTTMat> DMLoaiPhauThuatTTMat { get; set; }
+        public virtual DbSet<BenhAnMatPTTT> BenhAnMatPTTT { get; set; }
+        public virtual DbSet<BenhAnMatThuoc> BenhAnMatThuoc { get; set; }
 
         // Unable to generate entity type for table 'dbo.DMDichVu_BYT'. Please see the warning messages.
         // Unable to generate entity type for table 'dbo.DMAction'. Please see the warning messages.
@@ -221,6 +245,272 @@ namespace Medyx_EMR_BCA.ApiAssets.Models
             {
                 entity.HasKey(e => e.Idba)
                   .HasName("PK_BenhAnPhuSan_1");
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+            });
+            modelBuilder.Entity<BenhAnGayMeGayTe>(entity =>
+            {
+                entity.ToTable("BenhAn_PhieuGay_MeTe");
+                entity.HasKey(e => e.MaPhieu)
+                  .HasName("PK_BenhAnGayMeGayTe_1");
+                entity.Property(e => e.MaPhieu)
+                    .HasColumnName("MaPhieu")
+                    .HasMaxLength(50);
+            });
+            modelBuilder.Entity<BenhAnPhieuGayMeTeC>(entity =>
+            {
+                entity.ToTable("BenhAn_PhieuGay_MeTe_C");
+                entity.HasKey(e => new { e.MaPhieu, e.STT })
+                 .HasName("PK_BenhAnGayMeGayTe_1");
+                entity.Property(e => e.MaPhieu)
+                    .HasColumnName("MaPhieu")
+                    .HasMaxLength(50);
+                entity.Property(e => e.STT)
+            .HasColumnName("STT")
+            .HasColumnType("int");
+            });
+            modelBuilder.Entity<BenhAnMatPTTT>(entity =>
+            {
+                entity.ToTable("BenhAn_Mat_PTTT");
+                entity.HasKey(e => new { e.Idba, e.STT, e.PhanLoai })
+                 .HasName("PK_BenhAn_Mat_PTTT_1");
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasMaxLength(50);
+                entity.Property(e => e.STT)
+           .HasColumnName("STT")
+           .HasColumnType("int");
+                entity.Property(e => e.PhanLoai)
+                    .HasColumnName("PhanLoai")
+                    .HasMaxLength(50);
+
+            });
+            modelBuilder.Entity<BenhAnMatThuoc>(entity =>
+            {
+                entity.ToTable("BenhAn_Mat_Thuoc");
+                entity.HasKey(e => new { e.Idba, e.STT })
+                 .HasName("PK_BenhAn_Mat_Thuoc_1");
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasMaxLength(50);
+                entity.Property(e => e.STT)
+           .HasColumnName("STT")
+           .HasColumnType("int");
+            });
+            modelBuilder.Entity<BenhAnPhieuBGBN>(entity =>
+            {
+                entity.ToTable("BenhAn_PhieuBGBN");
+                entity.HasKey(e => e.MaPhieuBG)
+                  .HasName("PK_BenhAnPhieuBGBN_1");
+                entity.Property(e => e.MaPhieuBG)
+                    .HasColumnName("MaPhieuBG")
+                    .HasMaxLength(50);
+            });
+            modelBuilder.Entity<BenhAnDanhGiaLoet>(entity =>
+            {
+                entity.ToTable("BenhAn_DanhGiaLoet");
+                entity.HasKey(e => new { e.Idba, e.STT, e.STTKhoa })
+              .HasName("PK_BenhAnDanhGiaLoet_1");
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+                entity.Property(e => e.STT)
+             .HasColumnName("STT")
+             .HasColumnType("int");
+                entity.Property(e => e.STTKhoa)
+            .HasColumnName("STTKhoa")
+            .HasColumnType("int");// hoặc kiểu phù hợp
+            });
+            modelBuilder.Entity<BenhAnGDSK>(entity =>
+            {
+                entity.ToTable("BenhAn_GDSK");
+                entity.HasKey(e => new { e.Idba, e.STT, e.STTKhoa })
+              .HasName("PK_BenhAnGDSK");
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+                entity.Property(e => e.STT)
+             .HasColumnName("STT")
+             .HasColumnType("int");
+                entity.Property(e => e.STTKhoa)
+            .HasColumnName("STTKhoa")
+            .HasColumnType("int");// hoặc kiểu phù hợp
+            });
+            modelBuilder.Entity<BenhAnBangKiemATPT>(entity =>
+            {
+                entity.ToTable("BenhAn_BangKiemATPT");
+                entity.HasKey(e => new { e.Idba, e.STT, e.STTKhoa })
+                   .HasName("PK_BenhAnBangKiemATPT_1");
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+                entity.Property(e => e.STT)
+             .HasColumnName("STT")
+             .HasColumnType("int");
+                entity.Property(e => e.STTKhoa)
+            .HasColumnName("STTKhoa")
+            .HasColumnType("int");// hoặc kiểu phù hợp
+            });
+
+            modelBuilder.Entity<BenhAnBangKiemTruocTiem>(entity =>
+            {
+                entity.ToTable("BenhAn_BangKiemTruocTiem");
+                entity.HasKey(e => new { e.Idba, e.STT, e.STTKhoa })
+                   .HasName("PK_BenhAnBangKiemTruocTiem_1");
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+                entity.Property(e => e.STT)
+             .HasColumnName("STT")
+             .HasColumnType("int");
+                entity.Property(e => e.STTKhoa)
+            .HasColumnName("STTKhoa")
+            .HasColumnType("int");// hoặc kiểu phù hợp
+            });
+            modelBuilder.Entity<BenhAnDanhGiaTTDD>(entity =>
+            {
+                entity.ToTable("BenhAn_DanhGiaTTDD");
+                entity.HasKey(e => new { e.Idba, e.STT, e.STTKhoa })
+                   .HasName("PK_BenhAnDanhGiaTTDD_1");
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+                entity.Property(e => e.STT)
+             .HasColumnName("STT")
+             .HasColumnType("int");
+                entity.Property(e => e.STTKhoa)
+            .HasColumnName("STTKhoa")
+            .HasColumnType("int");// hoặc kiểu phù hợp
+            });
+            modelBuilder.Entity<BenhAnSoSinh>(entity =>
+            {
+                entity.ToTable("BenhAn_SoSinh");
+                entity.HasKey(e => new { e.Idba, e.STT, e.STTKhoa })
+                   .HasName("PK_BenhAnSoSinh_1");
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+                entity.Property(e => e.STT)
+             .HasColumnName("STT")
+             .HasColumnType("int");
+                entity.Property(e => e.STTKhoa)
+            .HasColumnName("STTKhoa")
+            .HasColumnType("int");// hoặc kiểu phù hợp
+            });
+            //modelBuilder.Entity<BenhAnTamThan>(entity =>
+            //{
+            //    entity.ToTable("BenhAn_TamThan");
+            //    entity.HasKey(e => e.Idba)
+            //      .HasName("PK_BenhAnTamThan_1");
+            //    entity.Property(e => e.Idba)
+            //        .HasColumnName("IDBA")
+            //        .HasColumnType("numeric(38, 0)");
+            //});
+            //modelBuilder.Entity<BenhAnHuyetHocTruyenMau>(entity =>
+            //{
+            //    entity.ToTable("BenhAn_HuyetHocTruyenMau");
+            //    entity.HasKey(e => e.Idba)
+            //      .HasName("PK_BenhAnHuyetHocTruyenMau_1");
+            //    entity.Property(e => e.Idba)
+            //        .HasColumnName("IDBA")
+            //        .HasColumnType("numeric(38, 0)");
+            //});
+            modelBuilder.Entity<BenhAnMat>(entity =>
+            {
+                entity.ToTable("BenhAn_Mat");
+                entity.HasKey(e => e.Idba)
+                  .HasName("PK_BenhAnMat_1");
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+            });
+            modelBuilder.Entity<BenhAnTomTatMo>(entity =>
+            {
+                entity.ToTable("BenhAn_TomTatMo");
+                entity.HasKey(e => new { e.Idba, e.STT })
+                   .HasName("PK_BenhAnTomTatMo");// sử dụng composite key
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+                entity.Property(e => e.STT)
+              .HasColumnName("STT")
+              .HasColumnType("int"); // hoặc kiểu phù hợp
+            });
+            modelBuilder.Entity<BenhAnBangKiemTruocPT>(entity =>
+            {
+                entity.ToTable("BenhAn_BangKiemTruocPT");
+                entity.HasKey(e => new { e.Idba, e.STT })
+                   .HasName("PK_BenhAnBangKiemTruocPT");
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+                entity.Property(e => e.STT)
+              .HasColumnName("STT")
+              .HasColumnType("int");
+            });
+            modelBuilder.Entity<BenhAnPhauThuatPhieuKKDC>(entity =>
+            {
+                entity.ToTable("BenhAn_PhauThuat_PhieuKKDC");
+                entity.HasKey(e => new { e.Idba, e.STT, e.STTKhoa })
+                   .HasName("PK_BenhAnPhauThuatPhieuKKDC");
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+                entity.Property(e => e.STT)
+              .HasColumnName("STT")
+              .HasColumnType("int");
+                entity.Property(e => e.STTKhoa)
+             .HasColumnName("STTKhoa")
+             .HasColumnType("int");
+            });
+            modelBuilder.Entity<BenhAnPhauThuatDungCuMo>(entity =>
+            {
+                entity.ToTable("BenhAn_PhauThuat_DungCuMo");
+                entity.HasKey(e => new { e.Idba, e.STT, e.STTKhoa, e.MaDC })
+                   .HasName("PK_BenhAnPhauThuatDungCuMo");
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+                entity.Property(e => e.STT)
+              .HasColumnName("STT")
+              .HasColumnType("int");
+                entity.Property(e => e.STTKhoa)
+             .HasColumnName("STTKhoa")
+             .HasColumnType("int");
+                entity.Property(e => e.MaDC)
+            .HasColumnName("MaDC")
+            .HasMaxLength(5);
+            });
+            modelBuilder.Entity<BenhAnNhanDinhBDVV>(entity =>
+            {
+                entity.ToTable("BenhAn_NhanDinhBDVV");
+                entity.HasKey(e => new { e.Idba, e.STT })
+                    .HasName("PK_BenhAnNhanDinhBDVV");// sử dụng composite key
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+                entity.Property(e => e.STT)
+                .HasColumnName("STT")
+                .HasColumnType("int"); // hoặc kiểu phù hợp
+            });
+            modelBuilder.Entity<BenhAnDanhGiaNga>(entity =>
+            {
+                entity.ToTable("BenhAn_DanhGiaNga");
+                entity.HasKey(e => new { e.Idba, e.STT })
+                    .HasName("PK_BenhAnDanhGiaNga");// sử dụng composite key
+                entity.Property(e => e.Idba)
+                    .HasColumnName("IDBA")
+                    .HasColumnType("numeric(38, 0)");
+                entity.Property(e => e.STT)
+                .HasColumnName("STT")
+                .HasColumnType("int"); // hoặc kiểu phù hợp
+            });
+            modelBuilder.Entity<BenhAnChamSocCQ>(entity =>
+            {
+                entity.ToTable("BenhAn_ChamSoc_CQ");
+                entity.HasKey(e => new { e.Idba, e.STT, e.STTPhieuChamSoc })
+                  .HasName("PK_ChamSocCoQuanKhac_1");
                 entity.Property(e => e.Idba)
                     .HasColumnName("IDBA")
                     .HasColumnType("numeric(38, 0)");
@@ -2428,6 +2718,9 @@ namespace Medyx_EMR_BCA.ApiAssets.Models
                    .HasMaxLength(50);
 
                entity.Property(e => e.NhietDo).HasColumnType("numeric(5, 2)");
+               entity.Property(e => e.ChieuCao).HasColumnType("numeric(8, 2)");
+               entity.Property(e => e.CanNang).HasColumnType("numeric(5, 2)");
+               entity.Property(e => e.BMI).HasColumnType("numeric(10, 3)");
 
                entity.Property(e => e.QuaTrinhBenhLy).HasMaxLength(1000);
 
@@ -4401,6 +4694,40 @@ namespace Medyx_EMR_BCA.ApiAssets.Models
                 entity.Property(e => e.TinhTrangBnrv)
                         .HasColumnName("TinhTrangBNRV")
                         .HasMaxLength(250);
+                entity.Property(e => e.XNMau)
+                        .HasColumnName("XNMau")
+                        .HasMaxLength(250);
+                entity.Property(e => e.XNTeBao)
+                        .HasColumnName("XNTeBao")
+                        .HasMaxLength(250);
+                entity.Property(e => e.XNBLGT)
+                       .HasColumnName("XNBLGT")
+                       .HasMaxLength(250);
+                entity.Property(e => e.XQuang)
+                       .HasColumnName("XQuang")
+                       .HasMaxLength(250);
+                entity.Property(e => e.SieuAm)
+                      .HasColumnName("SieuAm")
+                      .HasMaxLength(250);
+                entity.Property(e => e.XNKhac)
+                     .HasColumnName("XNKhac")
+                     .HasMaxLength(250);
+                entity.Property(e => e.DieuTriTrietDe).HasColumnName("DieuTriTrietDe");
+                entity.Property(e => e.DieuTriTrieuChung).HasColumnName("DieuTriTrieuChung");
+                entity.Property(e => e.TienPhau).HasColumnName("TienPhau");
+                entity.Property(e => e.TienPhauTaiHach).HasColumnName("TienPhauTaiHach");
+                entity.Property(e => e.DonThuan).HasColumnName("DonThuan");
+                entity.Property(e => e.DonThuanTaiHach).HasColumnName("DonThuanTaiHach");
+                entity.Property(e => e.PhauThuat).HasColumnName("PhauThuat");
+                entity.Property(e => e.HauPhau).HasColumnName("HauPhau");
+                entity.Property(e => e.HauPhauTaiHach).HasColumnName("HauPhauTaiHach");
+                entity.Property(e => e.HoaChat).HasColumnName("HoaChat");
+                entity.Property(e => e.SoDot).HasColumnName("SoDot");
+                entity.Property(e => e.DapUng).HasColumnName("DapUng");
+                entity.Property(e => e.DieuTriKhac).HasColumnName("DieuTriKhac");
+
+
+
 
                 entity.Property(e => e.TomTatKetQuaCls)
                         .HasColumnName("TomTatKetQuaCLS")
@@ -6828,6 +7155,87 @@ namespace Medyx_EMR_BCA.ApiAssets.Models
 
                 entity.Property(e => e.NgayLap).HasColumnType("datetime");
                 entity.Property(e => e.NguoiLap).HasMaxLength(50);
+            });
+            modelBuilder.Entity<DMMaHoaChamSoc>(entity =>
+            {
+                entity.HasKey(e => e.Ma);
+
+                entity.ToTable("DM_MaHoaChamSoc");
+
+                entity.Property(e => e.Ma)
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.Ten).HasMaxLength(500);
+
+                entity.Property(e => e.MaParent).HasMaxLength(50);
+
+                entity.Property(e => e.TenParent).HasMaxLength(500);
+                entity.Property(e => e.TenCombo).HasMaxLength(500);
+
+            });
+            modelBuilder.Entity<DMLoaiPhauThuatTTMat>(entity =>
+            {
+                entity.HasKey(e => e.Ma);
+
+                entity.ToTable("DMLoaiPhauThuatTT_Mat");
+
+                entity.Property(e => e.Ma)
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.Ten).HasMaxLength(500);
+
+                entity.Property(e => e.Ma).HasMaxLength(50);
+
+                entity.Property(e => e.TenCombo).HasMaxLength(500);
+
+            });
+            modelBuilder.Entity<DMKetQuaTTDD>(entity =>
+            {
+                entity.HasKey(e => e.MaKQ);
+                entity.HasKey(e => e.Loai);
+                entity.ToTable("DMKetQuaTTDD");
+
+                entity.Property(e => e.MaKQ).HasColumnName("MaKQ")
+                    .HasColumnType("int");
+
+                entity.Property(e => e.TenKQ).HasMaxLength(500);
+
+                entity.Property(e => e.Loai).HasColumnName("Loai")
+                    .HasColumnType("int");
+
+                entity.Property(e => e.GhiChu).HasMaxLength(500);
+
+            });
+            modelBuilder.Entity<DMCachGayMe>(entity =>
+            {
+                entity.HasKey(e => e.MaCGM);
+
+                entity.ToTable("DMCachGayMe");
+
+                entity.Property(e => e.MaCGM)
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.TenCGM).HasMaxLength(500);
+                entity.Property(e => e.PP_VO_CAM).HasMaxLength(50);
+                entity.Property(e => e.MaMay).HasMaxLength(50);
+                entity.Property(e => e.NguoiSD).HasMaxLength(50);
+
+            });
+            modelBuilder.Entity<DMPhauThuatDungCu>(entity =>
+            {
+                entity.HasKey(e => e.MaDC);
+
+                entity.ToTable("DMPhauThuat_DungCu");
+
+                entity.Property(e => e.MaDC)
+                    .HasMaxLength(5);
+
+                entity.Property(e => e.TenDC).HasMaxLength(500);
+                entity.Property(e => e.MaDVT).HasMaxLength(5);
+                entity.Property(e => e.GhiChu).HasMaxLength(500);
+                entity.Property(e => e.MaMay).HasMaxLength(50);
+                entity.Property(e => e.NguoiSD).HasMaxLength(50);
+
             });
 
             modelBuilder.Entity<DmbaHtraVien>(entity =>

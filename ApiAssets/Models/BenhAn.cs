@@ -25,6 +25,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Models
         public DateTime? NgayRv { get; set; }
         public string TrucTiepVao { get; set; }
         public string NoiGt { get; set; }
+        public string PLBN { get; set; }
         public int? Vvlan { get; set; }
         public string ChuyenVien { get; set; }
         public string MaBvChuyenDen { get; set; }
@@ -185,6 +186,8 @@ namespace Medyx_EMR_BCA.ApiAssets.Models
         public string NguoiSd { get; set; }
         public DateTime? NgayHuy { get; set; }
         public string NguoiHuy { get; set; }
+        public string ChanDoanTruocPt { get; set; }
+        public string ChanDoanSauPt { get; set; }
         [JsonIgnore]
         public virtual ThongTinBn ThongTinBn { get; set; }
         [JsonIgnore]

@@ -1,22 +1,13 @@
 <template>
   <v-container fluid class="mb-4">
-    <el-form
-      size="medium"
-      ref="form"
-      :model="form"
-      label-position="top"
-      :rules="rules"
-    >
+    <el-form size="medium" ref="form" :model="form" label-position="top" :rules="rules">
       <v-row>
-        <v-col cols="12" class="py-0">
-          <el-button
-            :disabled="!daLuuTru"
-            type="success"
-            @click="restore"
-            size="medium"
-            >Khôi phục</el-button
-          >
+        <v-col cols="12" class="py-0 d-flex">
+          <el-button :disabled="!daLuuTru" type="success" @click="restore" size="medium">Khôi phục</el-button>
+          <el-button type="success" small de depressed class="mr-4" @click="onPreviewFile" :loading="isLoadingPrint"
+            size="medium"> <v-icon small left> mdi-printer </v-icon>Xem file đã ký</el-button>
         </v-col>
+
       </v-row>
     </el-form>
   </v-container>
@@ -25,6 +16,7 @@
 <script>
 import { getNhanVien } from "@/api/phieu-kham-benh-vao-vien";
 import { getThongTinLuuTru, luuTru, khoiPhuc } from "@/api/luu-tru";
+import { PreviewFile } from "@/api/tap-tin-dinh-kem.js"
 export default {
   props: ["id", "danhSachLoaiTaiLieu"],
   data() {
@@ -33,6 +25,7 @@ export default {
       loading: null,
       daLuuTru: false,
       date: null,
+      isLoadingPrint:false,
       rules: {
         soLuuTru: [
           {
@@ -67,6 +60,24 @@ export default {
   },
   computed: {},
   methods: {
+    async onPreviewFile() {
+      try {
+        this.isLoadingPrint = true;
+        const response = await PreviewFile(this.id);
+        if (response == undefined) {
+          alert('Không có file đã ký nào');
+        } else {
+          window.open(
+            `${window.origin}/api/benh-an/xuat-file-Da-Ky/${this.id}`,
+            "_blank"
+          );
+        }
+      } catch (error) {
+        console.log(error)
+      } finally {
+        this.isLoadingPrint = false;
+      }
+    },
     async getThongTinLuuTru() {
       const { data } = await getThongTinLuuTru(this.id);
       if (!data) {

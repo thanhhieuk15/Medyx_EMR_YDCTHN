@@ -86,8 +86,8 @@
               <v-icon small left> mdi-printer </v-icon>Ký phần 3
             </v-btn>
             <!-- <v-btn color="primary" small de depressed class="mr-4" @click="onDownloadFile" size="medium"> <v-icon small left> mdi-printer </v-icon>Tải file đã ký</v-btn> -->
-            <!-- <v-btn color="primary" small de depressed class="mr-4" @click="onPreviewFile" size="medium"> <v-icon small
-                left> mdi-printer </v-icon>Xem file đã ký</v-btn> -->
+            <v-btn color="primary" small de depressed class="mr-4" @click="onPreviewFile" :loading="isLoadingPrint"
+              size="medium"> <v-icon small left> mdi-printer </v-icon>Xem file đã ký</v-btn>
 
             <!-- <v-btn
               color="primary"
@@ -173,7 +173,8 @@ export default {
       isLoadingPrint1: false,
       isLoadingPrint2: false,
       isLoadingPrint3: false,
-      isLoadingPrint1Fake:false,
+      isLoadingPrint1Fake: false,
+      isLoadingPrint: false,
       form: {
         benhAn: null,
         benhAnKhamYhct: null,
@@ -230,18 +231,23 @@ export default {
   methods: {
     async onPreviewFile() {
       try {
+        this.isLoadingPrint = true;
         const response = await PreviewFile(this.idba);
-        if (response == undefined) {
-          alert('Không có file đã ký nào');
-        } else {
+        console.log(response);
+
+        if (response) {
           window.open(
             `${window.origin}/api/benh-an/xuat-file-Da-Ky/${this.idba}`,
             "_blank"
           );
+        } else {
+          alert('Không có file đã ký nào');
         }
 
       } catch (error) {
         console.log(error)
+      } finally {
+        this.isLoadingPrint = false;
       }
     },
     async forceFileDownload(blob, title) {
@@ -446,10 +452,10 @@ export default {
       // Gọi API với ShouldReturnPath để lấy đường dẫn file
       try {
         this.isLoading1 = true
-          const fileSignUrl =`${host}/api/benh-an/${this.idba}/print-ba-file1/${this.idba}_1.pdf`;
-          window.open(`${host}/client/sample/Demo.htm?fileSignUrl=${fileSignUrl}&url=${url}`);
-          window.open(fileSignUrl);
-          this.isLoading1 = false
+        const fileSignUrl = `${host}/api/benh-an/${this.idba}/print-ba-file1/${this.idba}_1.pdf`;
+        window.open(`${host}/client/sample/Demo.htm?fileSignUrl=${fileSignUrl}&url=${url}`);
+        window.open(fileSignUrl);
+        this.isLoading1 = false
       } catch (error) {
         console.log(error);
         this.isLoading1 = false
@@ -462,10 +468,10 @@ export default {
       // Gọi API với ShouldReturnPath để lấy đường dẫn file
       try {
         this.isLoading2 = true
-          const fileSignUrl =`${host}/api/benh-an/${this.idba}/print-ba-file2/${this.idba}_2.pdf`;
-          window.open(`${host}/client/sample/Demo.htm?fileSignUrl=${fileSignUrl}&url=${url}`);
-          window.open(fileSignUrl);
-          this.isLoading2 = false
+        const fileSignUrl = `${host}/api/benh-an/${this.idba}/print-ba-file2/${this.idba}_2.pdf`;
+        window.open(`${host}/client/sample/Demo.htm?fileSignUrl=${fileSignUrl}&url=${url}`);
+        window.open(fileSignUrl);
+        this.isLoading2 = false
       } catch (error) {
         console.log(error);
         this.isLoading2 = false
@@ -478,10 +484,10 @@ export default {
       // Gọi API với ShouldReturnPath để lấy đường dẫn file
       try {
         this.isLoading3 = true
-          const fileSignUrl =`${host}/api/benh-an/${this.idba}/print-ba-file3/${this.idba}_3.pdf`;
-          window.open(`${host}/client/sample/Demo.htm?fileSignUrl=${fileSignUrl}&url=${url}`);
-          window.open(fileSignUrl);
-          this.isLoading3= false
+        const fileSignUrl = `${host}/api/benh-an/${this.idba}/print-ba-file3/${this.idba}_3.pdf`;
+        window.open(`${host}/client/sample/Demo.htm?fileSignUrl=${fileSignUrl}&url=${url}`);
+        window.open(fileSignUrl);
+        this.isLoading3 = false
       } catch (error) {
         console.log(error);
         this.isLoading3 = false

@@ -28,17 +28,41 @@
                 base64URL: paramSign
             },
             success: function (response) {
+                console.log(response)
                 strinMess = response.message;
                 alert(response.message);
-                if (response.duongDanFile) {
+                if (response.isCheckKy) {
                     pdfUrl = response;
-                    document.getElementById('cancelSignatureBtn').style.display = 'block';
-                    document.getElementById('viewFileKy').style.display = 'block';
+                    document.getElementById('signBkav').style.display = 'block';
+                    if (response.duongDanFile) {
+                        document.getElementById('viewFileKy').style.display = 'block';
+                    } else {
+                        document.getElementById('viewFileKy').style.display = 'none';
+                    }
+                    if (response.isCheckHuyKy) {
+                        document.getElementById('cancelSignatureBtn').style.display = 'none';
+                    } else {
+                        document.getElementById('cancelSignatureBtn').style.display = 'block';
+                    }
+                }
+                else if (response.isCheckKy == false) {
+                    pdfUrl = response;
                     document.getElementById('signBkav').style.display = 'none';
+                    if (response.duongDanFile) {
+
+                        document.getElementById('viewFileKy').style.display = 'block';
+                    } else {
+                        document.getElementById('viewFileKy').style.display = 'none';
+                    }
+                    if (response.isCheckHuyKy) {
+                        document.getElementById('cancelSignatureBtn').style.display = 'none';
+                    } else {
+                        document.getElementById('cancelSignatureBtn').style.display = 'block';
+                    }
                 }
                 else {
-                    document.getElementById('cancelSignatureBtn').style.display = 'none';
-                    document.getElementById('viewFileKy').style.display = 'none';
+                    document.getElementById('cancelSignatureBtn').style.display = 'block';
+                    document.getElementById('viewFileKy').style.display = 'block';
                     document.getElementById('signBkav').style.display = 'block';
 
                 }
@@ -57,15 +81,25 @@
                     base64URL: paramSign,
                 },
                 success: function (responseKy) {
-                    document.getElementById('cancelSignatureBtn').style.display = 'block';
-                    document.getElementById('viewFileKy').style.display = 'block';
-                    document.getElementById('signBkav').style.display = 'none';
-                    alert("Đã ký file thành công!");
-                    console.log('Dữ liệu từ API:', responseKy);
+                    if (responseKy.success === true) {
+                        document.getElementById('cancelSignatureBtn').style.display = 'block';
+                        document.getElementById('viewFileKy').style.display = 'block';
+                        document.getElementById('signBkav').style.display = 'none';
+                        alert("Đã ký file thành công!");
+                        console.log('Dữ liệu từ API:', responseKy);
+                    } else {
+                        // Hiển thị lỗi trả về từ server
+                        alert("Ký file thất bại: " + (responseKy.message || "Không rõ lỗi."));
+                        console.error('Lỗi nghiệp vụ:', responseKy);
+                    }
                 },
                 error: function (xhr, status, error) {
-                    alert("Đã ký file thất bại!");
-                    console.error('Lỗi khi gọi API:', error);
+                    let message = "Lỗi hệ thống khi gọi API.";
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        message = xhr.responseJSON.message;
+                    }
+                    alert(message);
+                    console.error('Lỗi HTTP:', xhr);
                 }
             });
         }

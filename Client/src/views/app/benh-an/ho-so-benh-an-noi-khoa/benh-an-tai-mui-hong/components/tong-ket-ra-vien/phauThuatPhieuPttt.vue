@@ -212,6 +212,7 @@ export default {
                 destroy: async (...data) => {
                     try {
                         await detroyPhieuPhauThuat(id, ...data[0]);
+                        this.$refs.table.refresh();
                     } catch (error) {
                         console.error("Lỗi khi xóa:", error);
                     }

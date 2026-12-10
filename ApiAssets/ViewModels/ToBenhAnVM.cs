@@ -21,6 +21,7 @@ namespace Medyx_EMR_BCA.ApiAssets.ViewModels
         public new int? NhipTho { get; set; }
         [Range(34, 42, ErrorMessage = "Nhiệt độ phải nằm trong khoảng từ {1} đến {2}.")]
         public new decimal? NhietDo { get; set; }
+        public string TienLuong { get; set; }
     }
     public class BenhAnKhamYhctVM : BenhAnKhamYhct
     {
@@ -39,7 +40,7 @@ namespace Medyx_EMR_BCA.ApiAssets.ViewModels
         public new decimal? Idba { get; set; }
         //[RangeDateTime(null, "DateTime.Now", ErrorMessage = "Ngày vào viện là bắt buộc và phải nhỏ hơn hoặc bằng ngày giờ hiện tại.")]
         public new DateTime NgayVv { get; set; }
-        [RangeDateTime("NgayVv", "DateTime.Now", ErrorMessage = "Ngày ra viện phải lớn hơn hoặc bằng ngày vào viện {1} và nhỏ hơn hoặc bằng ngày giờ hiện tại.")]
+        //[RangeDateTime("NgayVv", "DateTime.Now", ErrorMessage = "Ngày ra viện phải lớn hơn hoặc bằng ngày vào viện {1} và nhỏ hơn hoặc bằng ngày giờ hiện tại.")]
         public new DateTime? NgayRv { get; set; }
     }
     public class BenhAnTienSuBenhVM : BenhAnTienSuBenh
@@ -60,7 +61,15 @@ namespace Medyx_EMR_BCA.ApiAssets.ViewModels
     {
         public new decimal? Idba { get; set; }
         public new string maDt { get; set; }
+        public new string Para { get; set; }
         public new byte gioiTinh {  get; set; }
+    }
+    public class BenhAnTamThanVM :BenhAnTamThan {
+        public new decimal? Idba { get; set; }
+    }
+    public class BenhAnHuyetHocTruyenMauVM : BenhAnHuyetHocTruyenMau
+    {
+        public new decimal? Idba { get; set; }
     }
     public class BenhAnPtPhieuPtttVM : BenhanPhauThuatPhieuPttt
     {
@@ -68,7 +77,15 @@ namespace Medyx_EMR_BCA.ApiAssets.ViewModels
         public string ChanDoanTruocPt { get; set; }
         public string ChanDoanSauPt { get; set; }
     }
-
+    public class BenhAnMatVM : BenhAnMat
+    {
+        public new decimal? Idba { get; set; }
+     
+    }
+    public class BenhAnSoSinhVM : BenhAnSoSinh
+    {
+        public new decimal? Idba { get; set; }
+    }
     public class ToBenhAnVM
     {
         [Required]
@@ -79,10 +96,14 @@ namespace Medyx_EMR_BCA.ApiAssets.ViewModels
         public BenhAnKhamYhctVM BenhAnKhamYhct { get; set; }
         [Required]
         public ToBenhAnBenhAnKhoaDieuTriVM BenhAnKhoaDieuTri { get; set; }
-        [Required]
         public BenhAnTienSuBenhVM BenhAnTienSuBenh { get; set; }
         public BenhAnPhuSanVM BenhAnPhuSan { get; set; }
         public ThongTinBnVM thongTinBenhNhan { get; set; }
         public BenhAnPtPhieuPtttVM benhAnPhauthuatPhieuPttt { get; set; }
+        public BenhAnTamThanVM BenhAnTamThan { get; set; }
+        public BenhAnHuyetHocTruyenMauVM BenhAnHuyetHocTruyenMau { get; set; }
+        public BenhAnMatVM BenhAnMat { get; set; }
+        public BenhAnSoSinhVM BenhAnSoSinh { get; set; }
     }
 }
+

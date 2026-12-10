@@ -99,6 +99,13 @@ namespace Medyx_EMR_BCA.ApiAssets.Models
         public string NguoiSd { get; set; }
         public DateTime? NgayHuy { get; set; }
         public string NguoiHuy { get; set; }
+        public byte? MucTieu1 { get; set; }
+        public byte? MucTieu2 { get; set; }
+        public string CD1 { get; set; }
+        public string CD2 { get; set; }
+        public string CD3 { get; set; }
+        public string CD4 { get; set; }
+        public string CD5 { get; set; }
         [JsonIgnore]
         public virtual DmnhanVien DmDieuDuong { get; set; }
         [JsonIgnore]

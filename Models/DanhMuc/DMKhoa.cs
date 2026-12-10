@@ -151,4 +151,17 @@ namespace Medyx_EMR_BCA.Models.DanhMuc
         public DateTime? NgaySD { get; set; }
         public String NguoiSD { get; set; }
     }
+    public class DMBA_LoaiBA
+    {
+        public string MaLoaiBA { get; set; }
+        public string TenLoaiBA { get; set; }
+        public string MaMay { get; set; }
+        public bool Huy { get; set; }
+        public DateTime? NgayLap { get; set; }
+        public string NguoiLap { get; set; }
+        public DateTime? NgaySD { get; set; }
+        public string NguoiSD { get; set; }
+        public DateTime? NgayHuy { get; set; }
+        public string NguoiHuy { get; set; }
+    }
 }

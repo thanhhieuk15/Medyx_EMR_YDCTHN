@@ -201,15 +201,15 @@ export default {
   }),
   methods: {
     handleClickFile(data) {
-      console.log(data.link)
       var link = data.link;
-
       try {
-        if (link.indexOf('http') != 0) {
-          //const response = api.ShowFileDinhKem(link);
-          // console.log(response);
+        if (link.indexOf('http') >= 0) {
           const host = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : '')
           link = host+'/BaoCao/showFileDinhKem?filepath=' + link;
+          window.open(`${link}`, "_blank");
+        }else{
+          const host = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : '')
+          link = host+'/BaoCao/showFileDinhKem?filepath=' + data.taiLiieuDinhKem;
           console.log(link);
           window.open(`${link}`, "_blank");
         }
@@ -241,7 +241,10 @@ export default {
             });
           }
         },
-        destroy: (...item) => api.detroyFile(...item),
+        destroy: (...item) => api.detroyFile({
+          ...item,
+          loaiTaiLieu: this.item.maLoaiTaiLieu,
+        }),
       };
     },
   },

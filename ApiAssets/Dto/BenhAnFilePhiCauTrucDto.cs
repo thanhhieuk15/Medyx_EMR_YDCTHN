@@ -10,7 +10,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Dto
         public byte LoaiTaiLieu { get; set; }
         public int? Sttdv { get; set; }
         public string TaiLiieuDinhKem { get; set; }
-        public string Ten { get { return Link.Split('\\').Last(); } }
+        public string Ten => TaiLiieuDinhKem?.Split('\\').Last() ?? string.Empty;
         public string Link { get; set; }
         public byte? Loai { get; set; }
         public bool? Huy { get; set; }

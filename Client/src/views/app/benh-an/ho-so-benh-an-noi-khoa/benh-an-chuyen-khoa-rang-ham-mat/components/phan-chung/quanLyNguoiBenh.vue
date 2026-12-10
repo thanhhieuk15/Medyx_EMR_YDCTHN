@@ -113,7 +113,7 @@
         </v-col>
         <v-col cols="4" class="padding-cols">
           <el-form-item label="Tổng số ngày điều trị sau phẫu thuật">
-            <el-input v-model="form.vvlan" type="number" :min="0" size="small" ></el-input>
+            <el-input v-model="form.tongSoNgayDtsauPt" type="number" :min="0" size="small" ></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="4" class="padding-cols">

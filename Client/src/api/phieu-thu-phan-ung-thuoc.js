@@ -1,5 +1,5 @@
 import request from "@/utils/request";
-
+import axios from "axios";
 export function index(idba, params) {
   return request({
     url: "/benh-an-thuoc-thu-phan-ung",
@@ -42,6 +42,5 @@ export function inPhieuPhanUngThuoc(idba) {
 }
 export async function printDigitalSig(idba, stt, sttkhoa) {
   const  paramsd= `${window.origin}/api/benh-an-thuoc-thu-phan-ung/${idba}/${stt}/${sttkhoa}///print-ba-file/${stt}/phieu-thu-phan-ung.pdf`;
-  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`);
- 
+  return axios.get(`/DMTrangThaiKy/ShowFileDaKY?base64URL=${paramsd}`,{ responseType: 'blob'}); 
 }

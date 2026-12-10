@@ -8,12 +8,6 @@
         <v-col cols="12">
           <div style="border: 1px solid #d6dbdf" class="pa-4 pb-8">
             <v-row class="mt-0">
-              <v-col cols="12" class="padding-cols mb-2">
-                <div style="font-weight: 600" class="pb-1">
-                  CHẨN ĐOÁN THEO YHHĐ
-                </div>
-                <hr />
-              </v-col>
               <v-col cols="12" class="padding-cols">
                 <b>Nơi chuyển đến</b>
               </v-col>
@@ -54,8 +48,115 @@
                   <el-input v-model="form.tenBenhChinhVv" size="small" placeholder="Tên bệnh"></el-input>
                 </el-form-item>
               </v-col>
-             
-           
+              <v-col cols="12">
+                <b>Vào khoa điều trị - Bệnh kèm theo 1</b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemVv1" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
+                    size="small" @get-item="getTenBenhKem1Vv" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemVv1" size="small"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Vào khoa điều trị - Bệnh kèm theo 2</b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemVv2" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
+                    size="small" @get-item="getTenBenhKem2Vv" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemVv2" size="small"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Vào khoa điều trị - Bệnh kèm theo 3</b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemVv3" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%"
+                    size="small" @get-item="getTenBenhKem3Vv" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemVv3" size="small"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Vào khoa điều trị - Bệnh kèm theo 4</b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemVv4" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%"
+                    size="small" @get-item="getTenBenhKem4Vv" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemVv4" size="small"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Vào khoa điều trị - Bệnh kèm theo 5</b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemVv5" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%"
+                    size="small" @get-item="getTenBenhKem5Vv" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemVv5" size="small"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Vào khoa điều trị - Bệnh kèm theo 6</b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemVv6" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%"
+                    size="small" @get-item="getTenBenhKem6Vv" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemVv6" size="small"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Vào khoa điều trị - Bệnh kèm theo 7</b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemVv7" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%"
+                    size="small" @get-item="getTenBenhKem7Vv" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemVv7" size="small"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Vào khoa điều trị - Bệnh kèm theo 8</b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemVv8" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%"
+                    size="small" @get-item="getTenBenhKem8Vv" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemVv8" size="small"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Vào khoa điều trị - Bệnh kèm theo 9</b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemVv9" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%"
+                    size="small" @get-item="getTenBenhKem9Vv" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemVv9" size="small"></el-input>
+                </el-form-item>
+              </v-col>
+
               <v-col cols="6">
                 <el-form-item label="Thủ thuật">
                   <el-radio-group v-model="form.thuThuatYhhd" style="width: 100%">
@@ -96,7 +197,105 @@
                   <el-input v-model="form.tenBenhKemRv1" size="small" placeholder="Tên bệnh"></el-input>
                 </el-form-item>
               </v-col>
-         
+              <v-col cols="12">
+                <b>Ra viện - Bệnh kèm theo 2</b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemRv2" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
+                    size="small" @get-item="getTenBenhKemRv2" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemRv2" size="small" placeholder="Tên bệnh"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Ra viện - Bệnh kèm theo 3 </b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemRv3" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
+                    size="small" @get-item="getTenBenhKemRv3" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemRv3" size="small" placeholder="Tên bệnh"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Ra viện - Bệnh kèm theo 4 </b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemRv4" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
+                    size="small" @get-item="getTenBenhKemRv4" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemRv4" size="small" placeholder="Tên bệnh"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Ra viện - Bệnh kèm theo 5 </b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemRv5" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
+                    size="small" @get-item="getTenBenhKemRv5" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemRv5" size="small" placeholder="Tên bệnh"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Ra viện - Bệnh kèm theo 6 </b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemRv6" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
+                    size="small" @get-item="getTenBenhKemRv6" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemRv6" size="small" placeholder="Tên bệnh"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Ra viện - Bệnh kèm theo 7 </b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemRv7" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
+                    size="small" @get-item="getTenBenhKemRv7" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemRv7" size="small" placeholder="Tên bệnh"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Ra viện - Bệnh kèm theo 8 </b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemRv8" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
+                    size="small" @get-item="getTenBenhKemRv8" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemRv8" size="small" placeholder="Tên bệnh"></el-input>
+                </el-form-item>
+              </v-col>
+              <v-col cols="12">
+                <b>Ra viện - Bệnh kèm theo 9 </b>
+                <el-form-item label="Mã bệnh">
+                  <base-select-async v-model="form.maBenhKemRv9" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                    keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
+                    size="small" @get-item="getTenBenhKemRv9" @change="onChangeBenhKem">
+                  </base-select-async>
+                </el-form-item>
+                <el-form-item label="Tên bệnh">
+                  <el-input v-model="form.tenBenhKemRv9" size="small" placeholder="Tên bệnh"></el-input>
+                </el-form-item>
+              </v-col>
+
+
+
               <v-col cols="6" class="padding-cols">
                 <el-form-item label="Tai biến">
                   <el-radio-group v-model="form.taiBienYhhd" style="width: 100%">
@@ -701,104 +900,77 @@ export default {
     },
     getTenBenhKem1Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv1) {
-          this.form.tenBenhKemVv1= item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv1= item.tenBenh;
-        }
+        this.form.tenBenhKemVv1 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemVv1 = null;
       }
     },
     getTenBenhKem2Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv2) {
-          this.form.tenBenhKemVv2 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv2 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv2 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemVv2 = null;
       }
     },
     getTenBenhKem3Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv3) {
-          this.form.tenBenhKemVv3 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv3 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv3 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemVv3 = null;
       }
     },
     getTenBenhKem4Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv4) {
-          this.form.tenBenhKemVv4 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv4 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv4 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemVv4 = null;
       }
     },
     getTenBenhKem5Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv5) {
-          this.form.tenBenhKemVv5 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv5 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv5 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemVv5 = null;
       }
     },
     getTenBenhKem6Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv6) {
-          this.form.tenBenhKemVv6 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv6 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv6 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemVv6 = null;
       }
     },
     getTenBenhKem7Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv7) {
-          this.form.tenBenhKemVv7 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv7 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv7 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemVv7 = null;
       }
     },
     getTenBenhKem8Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv8) {
-          this.form.tenBenhKemVv8 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv8 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv8 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemVv8 = null;
       }
     },
     getTenBenhKem9Vv(item) {
       if (item) {
-        if (!this.form.tenBenhKemVv9) {
-          this.form.tenBenhKemVv9 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemVv9 = item.tenBenh;
-        }
+        this.form.tenBenhKemVv9 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemVv9 = null;
       }
     },
-    
+
     getTenBenhKkbyhct(item) {
       if (item) {
         this.form.tenBenhKkbyhct = item.tenBenhBhyt;
@@ -834,11 +1006,8 @@ export default {
     },
     getTenBenhKemRv1(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv1) {
-          this.form.tenBenhKemRv1 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv1 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv1 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemRv1 = null;
       }
@@ -846,110 +1015,80 @@ export default {
 
     getTenBenhKemRv1yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv1yhct) {
-          this.form.tenBenhKemRv1yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv1yhct = item.tenBenh;
-        }
+        this.form.tenBenhKemRv1yhct = item.tenBenh;
+
       } else {
         this.form.tenBenhKemRv1yhct = null;
       }
     },
     getTenBenhKemRv2(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv2) {
-          this.form.tenBenhKemRv2 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv2 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv2 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemRv2 = null;
       }
     },
     getTenBenhKemRv2yhct(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv2yhct) {
-          this.form.tenBenhKemRv2yhct = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv2yhct = item.tenBenh;
-        }
+        this.form.tenBenhKemRv2yhct = item.tenBenh;
+
       } else {
         this.form.tenBenhKemRv2yhct = null;
       }
     },
     getTenBenhKemRv3(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv3) {
-          this.form.tenBenhKemRv3 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv3 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv3 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemRv3 = null;
       }
     },
     getTenBenhKemRv4(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv4) {
-          this.form.tenBenhKemRv4 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv4 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv4 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemRv4 = null;
       }
     },
     getTenBenhKemRv5(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv5) {
-          this.form.tenBenhKemRv5 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv5 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv5 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemRv5 = null;
       }
     },
     getTenBenhKemRv6(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv6) {
-          this.form.tenBenhKemRv6 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv6 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv6 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemRv6 = null;
       }
     },
     getTenBenhKemRv7(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv7) {
-          this.form.tenBenhKemRv7 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv7 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv7 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemRv7 = null;
       }
     },
     getTenBenhKemRv8(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv8) {
-          this.form.tenBenhKemRv8 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv8 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv8 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemRv8 = null;
       }
     },
     getTenBenhKemRv9(item) {
       if (item) {
-        if (!this.form.tenBenhKemRv9) {
-          this.form.tenBenhKemRv9 = item.tenBenh;
-        } else if (this.isClickBenhKem) {
-          this.form.tenBenhKemRv9 = item.tenBenh;
-        }
+        this.form.tenBenhKemRv9 = item.tenBenh;
+
       } else {
         this.form.tenBenhKemRv9 = null;
       }
@@ -1031,7 +1170,7 @@ export default {
         this.form.tenBenhKemRv9yhct = null;
       }
     },
-   
+
     getTenBenhChinhVvyhct(item) {
       if (item) {
         this.form.tenBenhChinhVvyhct = item.tenBenhBhyt;
@@ -1139,7 +1278,7 @@ export default {
         this.form.tenBenhKemVv9yhct = null;
       }
     },
-   
+
 
   },
 };

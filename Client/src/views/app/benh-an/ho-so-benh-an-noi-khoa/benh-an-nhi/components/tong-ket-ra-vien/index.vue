@@ -729,10 +729,10 @@ export default {
         ma: "130004",
         ten: "Nặng hơn"
       },
-      {
-        ma: "130005",
-        ten: "Tử vong"
-      }
+      // {
+      //   ma: "130005",
+      //   ten: "Tử vong"
+      // }
     ],
     form: {
       ppdttheoYhct: null,
@@ -862,7 +862,6 @@ export default {
   mounted() {
     this.getData();
     this.getKetQuaDieuTri();
-    console.log(this.form2)
   },
   watch: {
     form: {

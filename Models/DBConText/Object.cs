@@ -27,6 +27,7 @@ using SharpCompress.Common;
 using HTC.WEB.NIOEH.Areas.Client.DanhMuc;
 using System.Configuration;
 using System.Data.SqlClient;
+using System.Xml.Linq;
 
 namespace Medyx_EMR_BCA.Models.DBConText
 {
@@ -38,6 +39,7 @@ namespace Medyx_EMR_BCA.Models.DBConText
 		public String Account { get; set; }
 		public String Password { get; set; }
 		public String MaKhoaLS { get; set; }
+		public String ApplicationRolesId { get; set; }
 		public String MaKhoaCLS { get; set; }
 		public String MaKho { get; set; }
 		public Boolean AllMaKho { get; set; }
@@ -128,7 +130,8 @@ namespace Medyx_EMR_BCA.Models.DBConText
 		public string Pub_sQuay { get; set; }
 		public bool Pub_bQadmin { get; set; }
 		public bool Pub_bSgia { get; set; }
-		public string MongoDBConnectionString { get; set; }
+        public string Pub_bApplicationRole { get; set; }
+        public string MongoDBConnectionString { get; set; }
 		public string MongoDBDataBaseName { get; set; }
 		public IEnumerable<RoleUserVm> ListRoleSession { get; set; }
 		public List<Dmkhoa> DMKhoaAcc { get; set; }
@@ -633,11 +636,12 @@ namespace Medyx_EMR_BCA.Models.DBConText
 							{
 								NullValueHandling = NullValueHandling.Ignore,DateFormatString = "yyyy-MM-ddThh:mm:ssZ"
 							});
+                                    string wrappedJson = "{ \"Root\": " + jsonText + " }";
 
-									// To convert JSON text contained in string json into an XML node
-									XmlDocument doc = JsonConvert.DeserializeXmlNode(jsonText);
+                                    // To convert JSON text contained in string json into an XML node
+                                    XmlDocument doc = JsonConvert.DeserializeXmlNode(wrappedJson, "Root");
 
-									streamWriter.Write(doc);
+                                    streamWriter.Write(doc.InnerXml);
 								}
                             }
 						}
@@ -654,6 +658,48 @@ namespace Medyx_EMR_BCA.Models.DBConText
 				return null;
 			}
 		}
+        public FileContentResult PrintXML2(string filename, List<Bundle> dt, IConfiguration _config)
+        {
+            try
+            {
+                // Kiểm tra nếu danh sách dt có phần tử
+                if (dt.Count > 0)
+                {
+                    // Sử dụng MemoryStream để lưu file XML
+                    using (var memoryStream = new MemoryStream())
+                    {
+                        // Tạo một XmlWriter để ghi XML vào memory stream
+                        using (var writer = XmlWriter.Create(memoryStream, new XmlWriterSettings { Indent = true }))
+                        {
+                            // Tạo đối tượng XmlSerializer
+                            var serializer = new XmlSerializer(typeof(Bundle));
+
+                            // Duyệt qua từng phần tử trong danh sách dt và serialize thành XML
+                            for (int i = 0; i < dt.Count; i++)
+                            {
+                                // Serialize từng đối tượng Bundle vào XML và ghi vào MemoryStream
+                                serializer.Serialize(writer, dt[i]);
+                            }
+                        }
+
+                        // Trả về file XML (file nội dung của MemoryStream)
+                        return File(memoryStream.ToArray(), "application/xml", filename);
+                    }
+                }
+                else
+                {
+                    // Nếu danh sách dt rỗng, trả về lỗi hoặc null
+                    return null;
+                }
+            }
+            catch (Exception ex)
+            {
+                // Ghi log lỗi nếu có
+                WriteLog("PrintXML Error: " + ex.ToString());
+                return null;
+            }
+        }
+
         public FileContentResult PrintJSON(string filename, List<Bundle> dt, IConfiguration _config)
         //public ActionResult PrintJSON(string filename, object dt, IConfiguration _config)
         //public FileContentResult PrintJSON(string filename, Bundle dt, IConfiguration _config)

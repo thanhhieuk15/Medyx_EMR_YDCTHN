@@ -159,12 +159,14 @@ export default {
     async printDigitalSig(...item) { 
       const loaiTaiLieu = 10
       const response = await printDigitalSig(this.id, item[1].stt,item[1].sttkhoa,loaiTaiLieu)
-      // const response = await printDigitalSig(this.id, ...item, loaiTaiLieu)
-      if (response && response.data.data) {
-        window.open(response.data.data, "_blank");
-      } else {
-        alert("Không có file đã ký nào!");
-
+      if (response && response.data) {
+        console.log(response);
+        const file = new Blob([response.data], { type: 'application/pdf' });
+        const fileURL = URL.createObjectURL(file);
+        window.open(fileURL);
+      }else{
+         alert("Không có file đã ký nào!");
+        console.log("Không có dữ liệu:", response);
       }
     },
 

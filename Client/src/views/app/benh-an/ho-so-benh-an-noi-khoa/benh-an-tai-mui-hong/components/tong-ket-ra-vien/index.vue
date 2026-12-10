@@ -23,7 +23,7 @@
         </v-col>
         <v-col cols="6">
           <el-form-item label="Phẫu Thuật">
-            <el-radio-group v-model="form.phauthuatngoaikhoa" style="width: 100%">
+            <el-radio-group v-model="form2.phauThuatYhhd" style="width: 100%">
               <el-radio :label="1">Có</el-radio>
               <el-radio :label="2">Không</el-radio>
             </el-radio-group>
@@ -31,7 +31,7 @@
         </v-col>
         <v-col cols="6">
           <el-form-item label="Thủ Thuật">
-            <el-radio-group v-model="form.thuthuatngoaikhoa" style="width: 100%">
+            <el-radio-group v-model="form2.thuThuatYhhd" style="width: 100%">
               <el-radio :label="1">Có</el-radio>
               <el-radio :label="2">Không</el-radio>
             </el-radio-group>
@@ -201,6 +201,8 @@ export default {
       maBenhKemVv1yhct: null,
       maBenhKemVv2yhct: null,
       maBenhKemVv3yhct: null,
+      thuThuatYhhd:null,
+      phauThuatYhhd:null,
       benhChinh: {
         maBenh: null,
         tenBenh: null,

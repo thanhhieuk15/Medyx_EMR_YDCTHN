@@ -188,10 +188,12 @@ export default {
   methods: {
     printDigitalSig(...item) {
       const loaiTaiLieu = 11;
-      // const response = printDigitalSig(this.id, ...item, loaiTaiLieu)
-      const response =  printDigitalSig(this.id, item[1].stt,item[1].sttkhoa,loaiTaiLieu);
-      if (response && response.data.data) {
-        window.open(response.data.data, "_blank");
+      const response = printDigitalSig(this.id, item[1].stt, item[1].sttkhoa, loaiTaiLieu);
+      if (response && response.data) {
+        console.log(response);
+        const file = new Blob([response.data], { type: 'application/pdf' });
+        const fileURL = URL.createObjectURL(file);
+        window.open(fileURL);
       } else {
         alert("Không có file đã ký nào!");
         console.log("Không có dữ liệu:", response);
@@ -212,7 +214,7 @@ export default {
           const fileSignUrl = `${window.origin}/api/benh-an-cls/${this.id}/print-ba-file/${item.stt}/BACLS_stt_${item.stt}.pdf`
           window.open(host + "/client/sample/Demo.htm?fileSignUrl=" + fileSignUrl)
         },
-        printDigitalSig: (...item) => this.printDigitalSig(...item,loaiTaiLieu),
+        printDigitalSig: (...item) => this.printDigitalSig(...item, loaiTaiLieu),
       };
     },
   },

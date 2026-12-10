@@ -50,7 +50,7 @@ namespace Medyx_EMR_BCA.Controllers.API.BenhAns
 		[HttpGet("{id}/chi-tiet/{stt}/{LoaiTaiLieu}")]
 		public BenhAnFilePhiCauTruc Detail(string id, string stt, string LoaiTaiLieu)
 		{
-			var model = repository.GetById(Convert.ToInt32(stt), Convert.ToDecimal(id), Convert.ToByte(LoaiTaiLieu));
+			var model = repository.GetById(Convert.ToDecimal(id),Convert.ToInt32(stt), Convert.ToByte(LoaiTaiLieu));
 			return model;
 		}
 
@@ -97,14 +97,14 @@ namespace Medyx_EMR_BCA.Controllers.API.BenhAns
 		[SessionMiddlewareFilter("HSBA/TepDinhKem/export")]
 		public IActionResult Download(decimal id, int stt)
 		{
-			var model = repository.GetById(id, stt);
+			var model = _benhAnFilePhiCauTrucService.GetByIdBySTT(id, stt);
 			if (model == null)
 			{
 				throw new HttpStatusException(HttpStatusCode.NotFound, "Không tìm thấy tài liệu");
 			}
-			var LINK= model.Link;
+			var LINK= model.TaiLiieuDinhKem;
 
-            DownloadFileResult downloadFileResult = _uploadFileRespository.Download(model.Link);
+            DownloadFileResult downloadFileResult = _uploadFileRespository.Download(model.TaiLiieuDinhKem);
 			return File(downloadFileResult.FileBytes, downloadFileResult.contentType, downloadFileResult.FileName);
 		}
 	}

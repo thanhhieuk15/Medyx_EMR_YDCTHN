@@ -10,6 +10,6 @@ namespace Medyx_EMR_BCA.ApiAssets.QueryParameters
         public string Ma { get; set; }
         public string MaParent { get; set; }
         public string TenParent { get; set; }
-
+        public string TenCombo { get; set; }
     }
 }

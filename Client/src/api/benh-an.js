@@ -27,21 +27,21 @@ export function updateThongTinChung(id, data) {
   return request({
     url: `/benh-an/${id}/cap-nhap-thong-tin-benh-an/`,
     method: "post",
-    data
+    data,
   });
 }
 export function updateDongThongTinChung(id, data) {
   return request({
     url: `/benh-an/${id}/dong-thong-tin-benh-an/`,
     method: "post",
-    data
+    data,
   });
 }
 export function update(id, data) {
   return request({
     url: `/benh-an/${id}/cap-nhap-to-benh-an`,
     method: "post",
-    data
+    data,
   });
 }
 export function destroy(id) {
@@ -71,13 +71,24 @@ export function GetByAccount() {
     //cache: true,
   });
 }
+export function GetByTTBN() {
+  return request({
+    url: "/benh-an-phu-san/get-by-ttbn",
+    method: "get",
+  });
+}
 export function getDetailBenhAn(id) {
   return request({
     url: "/benh-an/" + id,
     method: "get",
   });
 }
-
+export function getNgaySinhMe(maba) {
+  return request({
+    url: "/benh-an/thongtinbn/" + maba,
+    method: "get",
+  });
+}
 export function chiTietToBenhAn(id) {
   return request({
     url: "/benh-an/" + id + "/detail",
@@ -89,12 +100,18 @@ export function getTienSuBenh(id, params) {
   return request({
     url: "/benh-an-tien-su-benh/" + id,
     method: "get",
-    params
+    params,
   });
 }
 export function getKhamYhhd(id) {
   return request({
     url: "/benh-an-kham-yhhd/" + id,
+    method: "get",
+  });
+}
+export function getBenhAnSoSinh(id) {
+  return request({
+    url: "/benh-an-so-sinh/" + id,
     method: "get",
   });
 }
@@ -117,12 +134,30 @@ export function getKhoaDieuTri(params) {
   return request({
     url: "/benh-an-khoa-dieu-tri/",
     method: "get",
-    params
+    params,
   });
 }
 export function getBenhAnTienSuSan(id) {
   return request({
     url: "/benh-an-tien-su-san/" + id,
+    method: "get",
+  });
+}
+export function getBenhAnTamThan(id) {
+  return request({
+    url: "/benh-an-tam-than/" + id,
+    method: "get",
+  });
+}
+export function getBenhAnHuyetHocTruyenMau(id) {
+  return request({
+    url: "/benh-an-huyet-hoc-truyen-mau/" + id,
+    method: "get",
+  });
+}
+export function getBenhAnMat(id) {
+  return request({
+    url: "/benh-an-mat/" + id,
     method: "get",
   });
 }
@@ -136,7 +171,33 @@ export function addPhieuPhauThuatPttt(data) {
   return request({
     url: `/benh-an-phau-thuat-phieu-pttt/PostPhauThuatPhieuPttt`,
     method: "post",
-    data
+    data,
+  });
+}
+export function getDeatilCoQuanKhac(id, stt) {
+  return request({
+    url: `/cham-soc-co-quan/${id}/getDetail/${stt}`,
+    method: "get",
+  });
+}
+export function addCoQuanKhac(data) {
+  return request({
+    url: `/cham-soc-co-quan/PostChamSocCoQuanKhac`,
+    method: "post",
+    data,
+  });
+}
+export function detroyCoQuanKhac(idba, stt) {
+  return request({
+    url: `/cham-soc-co-quan/${idba}/chi-tiet/${stt}`,
+    method: "delete",
+  });
+}
+export function updateCoQuanKhac(idba, stt, sttPhieuChamSoc, data) {
+  return request({
+    url: `/cham-soc-co-quan/${idba}/chi-tiet-update/${stt}/${sttPhieuChamSoc}`,
+    method: "put",
+    data,
   });
 }
 export function storeTienSuSan(data) {
@@ -181,7 +242,7 @@ export function getLoai(id) {
 export function printBa(idba) {
   window.open(
     `${window.origin}/api/benh-an/${idba}/print-ba-file/${idba}.pdf`,
-    "_blank"
+    "_blank",
   );
   return;
 }
@@ -189,7 +250,7 @@ export function printBa(idba) {
 export function printBa1(idba) {
   window.open(
     `${window.origin}/api/benh-an/${idba}/print-ba-file1/${idba}_1.pdf`,
-    "_blank"
+    "_blank",
   );
   return;
 }
@@ -203,16 +264,76 @@ export function printViewBa1(id) {
 export function printBa2(idba) {
   window.open(
     `${window.origin}/api/benh-an/${idba}/print-ba-file2/${idba}.pdf`,
-    "_blank"
+    "_blank",
   );
   return;
 }
 
-
 export function printBa3(idba) {
   window.open(
     `${window.origin}/api/benh-an/${idba}/print-ba-file3/${idba}.pdf`,
-    "_blank"
+    "_blank",
   );
   return;
+}
+export function getLoaiPTMat(params) {
+  return request({
+    url: "/dm-loai-phau-thuat-mat",
+    method: "get",
+    params,
+  });
+}
+export function getBenhAnMatPT(id, loaiPT) {
+  return request({
+    url: "/benh-an-mat-pttt/" + id+"/deatil/"+loaiPT,
+    method: "get",
+  });
+}
+export function addBenhAnMatPT(data) {
+  return request({
+    url: `/benh-an-mat-pttt/PostBenhAnMatPTTT`,
+    method: "post",
+    data,
+  });
+}
+export function updateBenhAnMatPT(idba, stt, data) {
+  return request({
+    url: `/benh-an-mat-pttt/${idba}/chi-tiet-update/${stt}`,
+    method: "put",
+    data,
+  });
+}
+export function detroyBenhAnMatPT(idba, stt, loaiPT) {
+    return request({
+        url: `/benh-an-mat-pttt/${idba}/chi-tiet/${stt}/${loaiPT}`,
+        method: "delete",
+    });
+}
+//bệnh án mắt thuốc
+
+export function getBenhAnMatThuoc(id) {
+  return request({
+    url: "/benh-an-mat-thuoc/" + id,
+    method: "get",
+  });
+}
+export function addBenhAnMatThuoc(data) {
+  return request({
+    url: `/benh-an-mat-thuoc/them-moi-benh-an-mat-thuoc`,
+    method: "post",
+    data,
+  });
+}
+export function updateBenhAnMatThuoc(idba, stt, data) {
+  return request({
+    url: `/benh-an-mat-thuoc/${idba}/chi-tiet-update/${stt}`,
+    method: "put",
+    data,
+  });
+}
+export function detroyBenhAnMatThuoc(idba, stt) {
+    return request({
+        url: `/benh-an-mat-thuoc/${idba}/chi-tiet/${stt}`,
+        method: "delete",
+    });
 }

@@ -130,6 +130,8 @@ export default {
         }
       }
       data = await getKhamYhhd(id);
+      console.log(data.data);
+      
       for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
           this.form[key] = data.data[key]

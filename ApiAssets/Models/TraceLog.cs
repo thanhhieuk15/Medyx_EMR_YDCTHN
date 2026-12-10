@@ -11,7 +11,13 @@ namespace Medyx_EMR_BCA.ApiAssets.Models
         public string KieuTacDong { get; set; }
         public DateTime? NgaySd { get; set; }
         public string NguoiSd { get; set; }
+        public string MaNguoiSD { get; set; }
         public string NoiDungSd { get; set; }
         public string MaMay { get; set; }
+        public string IdBa { get; set; }
+        public string SoLan { get; set; }
+        public string DuongDanFile { get; set; }
+        public string LoaiGiayTo {get; set; }
+
     }
 }

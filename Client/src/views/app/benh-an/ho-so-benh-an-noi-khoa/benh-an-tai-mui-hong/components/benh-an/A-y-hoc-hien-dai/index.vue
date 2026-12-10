@@ -14,24 +14,56 @@
         </v-col>
         <v-col cols="12" class="padding-cols">
           <el-form-item label="II. Hỏi bệnh">
-            <div>1. Quá trình bệnh lý:(khởi phát, diễn biến, chẩn đoán, điều trị của tuyến dưới v.v ).</div>
+            <div>
+              1. Quá trình bệnh lý:(khởi phát, diễn biến, chẩn đoán, điều trị của tuyến
+              dưới v.v ).
+            </div>
             <el-input v-model="form.benhSu" type="textarea" rows="2"></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="12" class="padding-cols">
           <el-form-item label="2.Tiền sử bệnh"></el-form-item>
         </v-col>
-        <v-col cols="6" class="padding-cols">
+        <v-col cols="12" class="padding-cols">
           <el-form-item label="Bản Thân">
             <el-input v-model="form.tienSuBanThan" type="textarea" rows="2"></el-input>
           </el-form-item>
         </v-col>
-        <v-col cols="6" class="padding-cols">
+        <v-col cols="12" class="padding-cols">
           <el-form-item>
-            <br />
             <el-checkbox @change="setModelFormCheckbox(tienSuBenhAnNew)" v-for="(item, index) in tienSuBenhAnNew"
               :key="index" v-model="item.checkbox">{{ item.ten }}
             </el-checkbox>
+          </el-form-item>
+        </v-col>
+        <v-col cols="4" class="padding-cols">
+          <el-form-item label="Số tháng dị ứng">
+            <el-input v-model="form.diUngDiNguyen" type="text" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="4" class="padding-cols">
+          <el-form-item label="Số tháng ma túy">
+            <el-input v-model="form.maTuyThoigian" type="text" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="4" class="padding-cols">
+          <el-form-item label="Số tháng rượu bia">
+            <el-input v-model="form.uongRuouThoigian" type="text" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="4" class="padding-cols">
+          <el-form-item label="Số tháng thuốc lá">
+            <el-input v-model="form.hutThuocThoigian" type="text" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="4" class="padding-cols">
+          <el-form-item label="Số tháng thuốc lào">
+            <el-input v-model="form.hutThuocLaoThoigian" type="text" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="4" class="padding-cols">
+          <el-form-item label="Số tháng khác">
+            <el-input v-model="form.dacDiemKhac" type="text" size="small"></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="12" class="padding-cols">
@@ -46,9 +78,9 @@
           <el-form-item>
             <div>
               <div style="font-weight: 500">1.Toàn thân:</div>
-              <div style="font-style:italic; line-height: 8px;" class="pb-4">
-                (Ý thức, da niêm mạc, hệ thống hạch, tuyến giáp, vị trí, kích
-                thước, số lượng, di động...)
+              <div style="font-style: italic; line-height: 8px" class="pb-4">
+                (Ý thức, da niêm mạc, hệ thống hạch, tuyến giáp, vị trí, kích thước, số
+                lượng, di động...)
               </div>
             </div>
             <el-input v-model="form.toanThan" type="textarea" rows="4"></el-input>
@@ -96,10 +128,12 @@
         <v-col cols="12">
           <div>Hình vẽ mô tả tổn thương khi vào viện</div>
           <v-row>
-            <v-col cols="3" class="padding-cols mt-4" style="display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;">
+            <v-col cols="3" class="padding-cols mt-4" style="
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+              ">
               <div style="font-size: 18px; font-weight: bold" class="mt-4">
                 <v-icon>mdi-attachment</v-icon>
                 Màng nhĩ phải
@@ -125,10 +159,12 @@
                 </v-tooltip>
               </div>
             </v-col>
-            <v-col cols="3" class="padding-cols mt-4" style="display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;">
+            <v-col cols="3" class="padding-cols mt-4" style="
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+              ">
               <div style="font-size: 18px; font-weight: bold" class="mt-4">
                 <v-icon>mdi-attachment</v-icon>
                 Màng nhĩ trái
@@ -154,10 +190,12 @@
                 </v-tooltip>
               </div>
             </v-col>
-            <v-col cols="3" class="padding-cols mt-4" style="display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;">
+            <v-col cols="3" class="padding-cols mt-4" style="
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+              ">
               <div style="font-size: 18px; font-weight: bold" class="mt-4">
                 <v-icon>mdi-attachment</v-icon>
                 Mũi Trước
@@ -183,10 +221,12 @@
                 </v-tooltip>
               </div>
             </v-col>
-            <v-col cols="3" class="padding-cols mt-4" style="display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;">
+            <v-col cols="3" class="padding-cols mt-4" style="
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+              ">
               <div style="font-size: 18px; font-weight: bold" class="mt-4">
                 <v-icon>mdi-attachment</v-icon>
                 Mũi sau
@@ -212,10 +252,12 @@
                 </v-tooltip>
               </div>
             </v-col>
-            <v-col cols="3" class="padding-cols mt-4" style="display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;">
+            <v-col cols="3" class="padding-cols mt-4" style="
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+              ">
               <div style="font-size: 18px; font-weight: bold" class="mt-4">
                 <v-icon>mdi-attachment</v-icon>
                 Thanh quản
@@ -241,10 +283,12 @@
                 </v-tooltip>
               </div>
             </v-col>
-            <v-col cols="3" class="padding-cols mt-4" style="display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;">
+            <v-col cols="3" class="padding-cols mt-4" style="
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+              ">
               <div style="font-size: 18px; font-weight: bold" class="mt-4">
                 <v-icon>mdi-attachment</v-icon>
                 Họng
@@ -270,10 +314,12 @@
                 </v-tooltip>
               </div>
             </v-col>
-            <v-col cols="3" class="padding-cols mt-4" style="display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;">
+            <v-col cols="3" class="padding-cols mt-4" style="
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+              ">
               <div style="font-size: 18px; font-weight: bold" class="mt-4">
                 <v-icon>mdi-attachment</v-icon>
                 Cổ nghiêng phải
@@ -299,10 +345,12 @@
                 </v-tooltip>
               </div>
             </v-col>
-            <v-col cols="3" class="padding-cols mt-4" style="display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;">
+            <v-col cols="3" class="padding-cols mt-4" style="
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+              ">
               <div style="font-size: 18px; font-weight: bold" class="mt-4">
                 <v-icon>mdi-attachment</v-icon>
                 Cổ nghiêng trái
@@ -347,8 +395,7 @@
                 </el-tooltip>
                 <el-tooltip effect="dark" content="Hủy" placement="bottom">
                   <el-popconfirm title="Bạn có chắc muốn hủy không?" @confirm="removeFile(item)">
-                    <i slot="reference" size="medium" class="el-icon-close">
-                    </i>
+                    <i slot="reference" size="medium" class="el-icon-close"> </i>
                   </el-popconfirm>
                 </el-tooltip>
               </div>
@@ -358,10 +405,10 @@
                 <div style="width: 20px">{{ index + 1 }}</div>
                 <v-icon class="mr-3 ml-3">mdi-file</v-icon>
                 <div style="
-            max-width: 250px;
-            overflow: hidden;
-            text-decoration: line-through;
-          ">
+                    max-width: 250px;
+                    overflow: hidden;
+                    text-decoration: line-through;
+                  ">
                   {{ item.name }}
                 </div>
               </div>
@@ -429,18 +476,114 @@
         <v-col cols="12" class="padding-cols">
           <el-form-item label="VII. CHẨN ĐOÁN"></el-form-item>
         </v-col>
-        <v-col cols="4" class="padding-cols">
+        <v-col cols="6" class="padding-cols">
           <el-form-item label="Bệnh chính:">
             <base-select-async v-model="form.maBenhChinhVv" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
               keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" size="small">
             </base-select-async>
           </el-form-item>
         </v-col>
-        <v-col cols="4" class="padding-cols">
+        <v-col cols="6" class="padding-cols">
           <el-form-item label="Bệnh kèm theo 1(nếu có):">
             <base-select-async v-model="form.maBenhKemVv1" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
               keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" size="small">
             </base-select-async>
+          </el-form-item>
+        </v-col>
+        <v-col cols="6">
+          <b>Bệnh kèm theo 2</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv2" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable size="small"
+              @get-item="getTenBenhKem2Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv2" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="6">
+          <b>Bệnh kèm theo 3</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv3" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem3Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv3" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="6">
+          <b>Bệnh kèm theo 4</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv4" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem4Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv4" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="6">
+          <b>Bệnh kèm theo 5</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv5" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem5Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv5" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="6">
+          <b>Bệnh kèm theo 6</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv6" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem6Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv6" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="6">
+          <b>Bệnh kèm theo 7</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv7" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem7Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv7" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="6">
+          <b>Bệnh kèm theo 8</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv8" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem8Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv8" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="6">
+          <b>Bệnh kèm theo 9</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv9" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem9Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv9" size="small"></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="4" class="padding-cols">
@@ -457,8 +600,8 @@
         </v-col>
 
         <v-col cols="12" class="padding-cols">
-          <el-form-item label="Hướng Dẫn điều trị">
-            <el-input v-model="form.huongDanDieuTri" type="textarea"></el-input>
+          <el-form-item label="Hướng điều trị">
+            <el-input v-model="form.huongDtyhhd" type="textarea"></el-input>
           </el-form-item>
         </v-col>
       </v-row>
@@ -468,9 +611,16 @@
 
 <script>
 import * as apiBenhTat from "@/api/benh-tat.js";
-import store from '@/store'
-import { getSelectBox } from '@/api/danh-muc.js';
-import { chiTietToBenhAn, getTienSuBenh, getKhamYhhd, getTongKetBenhAn, getKhoaDieuTri, getKhamYhct } from "@/api/benh-an.js";
+import store from "@/store";
+import { getSelectBox } from "@/api/danh-muc.js";
+import {
+  chiTietToBenhAn,
+  getTienSuBenh,
+  getKhamYhhd,
+  getTongKetBenhAn,
+  getKhoaDieuTri,
+  getKhamYhct,
+} from "@/api/benh-an.js";
 import { getChiTietPhieuKhamVaoVien } from "@/api/phieu-kham-benh-vao-vien";
 import {
   uploadFile,
@@ -498,12 +648,22 @@ export default {
       loading: false,
       files: null,
       form: {
+        tienLuong: null,
+        huongDtyhhd: null,
         benhSu: null,
+        benhTangHa: null,
+        maTuyThoigian: null,
+        uongRuouThoigian: null,
+        hutThuocThoigian: null,
+        hutThuocLaoThoigian:null,
+        diUngDiNguyen:null,
+        dacDiemKhac:null,
         vaoNgayThu: null,
         spO2: null,
         bmi: null,
         canLamSang: null,
         canNang: null,
+        canNangNhi: null,
         cdchamSoc: null,
         cddinhDuong: null,
         chieuCao: null,
@@ -555,6 +715,25 @@ export default {
           maBenh: null,
           tenBenh: null,
         },
+        tenBenhKemVv1: null,
+        maBenhKemVv1: null,
+        tenBenhKemVv2: null,
+        maBenhKemVv2: null,
+        tenBenhKemVv3: null,
+        maBenhKemVv3: null,
+        maBenhKemVv4: null,
+        tenBenhKemVv4: null,
+        maBenhKemVv5: null,
+        tenBenhKemVv5: null,
+        maBenhKemVv6: null,
+        tenBenhKemVv6: null,
+        maBenhKemVv7: null,
+        tenBenhKemVv7: null,
+        maBenhKemVv8: null,
+        tenBenhKemVv8: null,
+        maBenhKemVv9: null,
+        tenBenhKemVv9: null,
+        isClickBenhKem: false
       },
       benh_khac: [
         {
@@ -583,8 +762,8 @@ export default {
             trigger: "blur",
           },
         ],
-      }
-    }
+      },
+    };
   },
   mounted() {
     this.getData();
@@ -593,19 +772,22 @@ export default {
   watch: {
     form: {
       handler(val) {
-        this.$emit('get-phanA', val)
-        store.dispatch("hosobenhan/setChanDoanYHHD", val)
+        this.$emit("get-phanA", val);
+        store.dispatch("hosobenhan/setChanDoanYHHD", val);
       },
-      deep: true
+      deep: true,
     },
-    "form.canNang": function (val) {
-      if (val && this.form.chieuCao) {
-        this.form.bmi = (val / ((this.form.chieuCao / 100) * (this.form.chieuCao / 100))).toFixed(2)
-      }
-    },
+    // "form.canNang": function (val) {
+    //   if (val && this.form.chieuCao) {
+    //     this.form.bmi = (
+    //       val /
+    //       ((this.form.chieuCao / 100) * (this.form.chieuCao / 100))
+    //     ).toFixed(2);
+    //   }
+    // },
     "form.chieuCao": function (val) {
       if (this.form.canNang && val) {
-        this.form.bmi = (this.form.canNang / ((val / 100) * (val / 100))).toFixed(2)
+        this.form.bmi = (this.form.canNang / ((val / 100) * (val / 100))).toFixed(2);
       }
     },
     CHANDOAN: {
@@ -613,16 +795,16 @@ export default {
         // console.log(22222, val)
         for (let key in this.form) {
           if (val && val.hasOwnProperty(key)) {
-            this.form[key] = val[key]
+            this.form[key] = val[key];
           }
         }
       },
-      deep: true
-    }
+      deep: true,
+    },
   },
   computed: {
     CHANDOAN() {
-      return this.$store.state.hosobenhan.dataChanDoan
+      return this.$store.state.hosobenhan.dataChanDoan;
     },
   },
   methods: {
@@ -634,49 +816,56 @@ export default {
       let data = await getKhamYhhd(id);
       for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
-          this.form[key] = data.data[key]
+          this.form[key] = data.data[key];
         }
       }
-      data = await getTienSuBenh(id, { getModelNull: true })
+      data = await getTienSuBenh(id, { getModelNull: true });
       for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
-          this.form[key] = data.data[key]
+          if (key == "canNang") {
+            this.form.canNangNhi = data.data[key];
+          } else {
+            this.form[key] = data.data[key];
+          }
         }
       }
-      data = await getSelectBox({ MaParent: '017' });
-      this.tienSuBenhAnNew = this.setCheckbox(this.form.maTienSu, data.data)
+      data = await getSelectBox({ MaParent: "017" });
+      this.tienSuBenhAnNew = this.setCheckbox(this.form.maTienSu, data.data);
       if (this.form.canNang && this.form.chieuCao) {
-        this.form.bmi = (this.form.canNang / ((this.form.chieuCao / 100) * (this.form.chieuCao / 100))).toFixed(2)
+        this.form.bmi = (
+          this.form.canNang /
+          ((this.form.chieuCao / 100) * (this.form.chieuCao / 100))
+        ).toFixed(2);
       }
-      data = await getChiTietPhieuKhamVaoVien(id)
+      data = await getChiTietPhieuKhamVaoVien(id);
       if (this.form.lyDoVv == null) {
-        this.form.lyDoVv = data.data.lyDoVv
+        this.form.lyDoVv = data.data.lyDoVv;
       }
       if (this.form.canLamSang == null) {
-        this.form.canLamSang = data.data.tomTatKqcls
+        this.form.canLamSang = data.data.tomTatKqcls;
       }
     },
     setCheckbox(model, checkBoxArray) {
       if (model) {
-        let arrModel = model.split(",")
-        arrModel = arrModel.map(item => item = item.trim())
-        return checkBoxArray.map(item => {
+        let arrModel = model.split(",");
+        arrModel = arrModel.map((item) => (item = item.trim()));
+        return checkBoxArray.map((item) => {
           item.checkbox = false;
           if (arrModel.includes(item.ma)) {
             item.checkbox = true;
           }
-          return item
-        })
+          return item;
+        });
       }
-      return checkBoxArray
+      return checkBoxArray;
     },
     setModelFormCheckbox(arrCheckbox) {
       let ma = "";
-      arrCheckbox.forEach(item => {
+      arrCheckbox.forEach((item) => {
         if (item.checkbox) {
-          ma = ma + item.ma + ","
+          ma = ma + item.ma + ",";
         }
-      })
+      });
       this.form.maTienSu = ma;
     },
     clickUpload() {
@@ -690,7 +879,8 @@ export default {
       });
       this.files = data.data;
       this.files.forEach((item) => {
-        item.name = item.link.split("\\").at(-1);
+        item.name = item.taiLiieuDinhKem?.split("\\").at(-1) || '';
+
       });
       this.$emit("get-total-files", this.files ? this.files.length : 0);
     },
@@ -731,7 +921,7 @@ export default {
     },
     async getDownloadFile(idba, stt, name) {
       try {
-        let data = await downloadFile(idba, stt)
+        let data = await downloadFile(idba, stt);
         var blob = new Blob([data]);
         saveAs.saveAs(blob, `${name}`);
       } catch (error) {

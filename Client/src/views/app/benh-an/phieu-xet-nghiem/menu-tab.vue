@@ -243,11 +243,14 @@ export default {
         if (res) {
           if (this.resetCheck()) {
             const response = await apiPhieuXetNghiem.printDigitalSig(item.idba, item.stt, item.sttkhoa, item.ngayYlenh);
-            if (response && response.data.data) {
-              window.open(response.data.data, "_blank");
+            if (response && response.data) {
+              console.log(response);
+              const file = new Blob([response.data], { type: 'application/pdf' });
+              const fileURL = URL.createObjectURL(file);
+              window.open(fileURL);
             } else {
               alert("Không có file đã ký nào!");
-              console.error("Không có dữ liệu:", response);
+              console.log("Không có dữ liệu:", response);
             }
           }
           return;

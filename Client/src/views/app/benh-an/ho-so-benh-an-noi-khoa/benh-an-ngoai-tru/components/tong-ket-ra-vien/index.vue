@@ -55,7 +55,7 @@
                   <el-input v-model="form2.tenBenhKemVv1" size="small"></el-input>
                 </el-form-item>
               </v-col>
-              <!-- <v-col cols="12">
+              <v-col cols="12">
                 <b>Bệnh kèm theo 2</b>
                 <el-form-item label="Mã bệnh">
                   <base-select-async v-model="form2.benhKem2.maBenh"
@@ -152,7 +152,7 @@
                 <el-form-item label="Tên bệnh">
                   <el-input v-model="form2.tenBenhKemVv9" size="small"></el-input>
                 </el-form-item>
-              </v-col> -->
+              </v-col>
 
 
               <v-col cols="12" class="padding-cols">
@@ -196,7 +196,7 @@
                   <el-input v-model="form2.tenBenhKemVv1yhct" size="small" placeholder="Tên bệnh"></el-input>
                 </el-form-item>
               </v-col>
-              <!-- <v-col cols="12">
+              <v-col cols="12">
                 <b>Bệnh kèm 2</b>
                 <el-form-item label="Mã bệnh">
                   <base-select-async v-model="form2.maBenhKemVv2yhct"
@@ -299,7 +299,7 @@
                 <el-form-item label="Tên bệnh">
                   <el-input v-model="form2.tenBenhKemVv9yhct" size="small" placeholder="Tên bệnh"></el-input>
                 </el-form-item>
-              </v-col> -->
+              </v-col>
              
               <v-col cols="12" class="padding-cols">
                 <el-form-item label="Phương pháp điều trị">

@@ -8,12 +8,12 @@
         <v-col cols="12" class="padding-cols">
           <el-form-item label="1. Quá trình bệnh lý và diễn biến lâm sàng">
             <el-input placeholder="Quá trình bệnh lý và diễn biến lâm sàng" size="small"
-              v-model="form.lyDoVv"></el-input>
+              v-model="form.quaTrinhBenhLy"></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="12" class="padding-cols">
           <el-form-item label="2. Tóm tắt kết quả xét nghiệm cận lâm sàng có giá trị chẩn đoán">
-            <el-input type="textarea" :rows="2" size="small" v-model="form.quaTrinhBenhLy"></el-input>
+            <el-input type="textarea" :rows="2" size="small" v-model="form.tomTatKetQuaCls"></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="12" class="padding-cols">
@@ -25,27 +25,27 @@
               <v-col cols="12">
                 <b>Bệnh chính</b>
                 <el-form-item label="Mã bệnh">
-                  <base-select-async v-model="form2.maBenhChinhRv" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                  <base-select-async v-model="form.maBenhChinhRv" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
                     keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
                     size="small" @get-item="getTenBenhChinhRv" :firstEmitGetItem="false">
                   </base-select-async>
                 </el-form-item>
                 <el-form-item label="Tên bệnh">
-                  <el-input v-model="form2.tenBenhChinhRv" size="small" placeholder="Tên bệnh"></el-input>
+                  <el-input v-model="form.tenBenhChinhRv" size="small" placeholder="Tên bệnh"></el-input>
                 </el-form-item>
               </v-col>
               <v-col cols="12">
                 <b>Bệnh kèm 1</b>
                 <el-form-item label="Mã bệnh">
-                  <base-select-async v-model="form2.maBenhKemRv1" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+                  <base-select-async v-model="form.maBenhKemRv1" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
                     keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable
                     size="small" @get-item="getTenBenhKemRv1" @change="onChangeBenhKem">
                   </base-select-async>
                 </el-form-item>
                 <el-form-item label="Tên bệnh">
-                  <el-input v-model="form2.tenBenhKemRv1" size="small" placeholder="Tên bệnh"></el-input>
+                  <el-input v-model="form.tenBenhKemRv1" size="small" placeholder="Tên bệnh"></el-input>
                 </el-form-item>
-              </v-col> 
+              </v-col>
             </v-row>
           </div>
         </v-col>
@@ -53,7 +53,7 @@
           <el-form-item label="4. Phương pháp điều trị">
             <el-input size="small" v-model="form.ppdttheoYhhd"></el-input>
           </el-form-item>
-        </v-col> 
+        </v-col>
         <v-col xl="3" lg="3" md="4" cols="3" class="padding-cols">
           <el-form-item label="5.Tình trạng người bệnh khi ra viện">
             <el-input size="small" v-model="form.tinhTrangBnrv"></el-input>
@@ -142,8 +142,8 @@
 import * as apiNhanVien from "@/api/nhan-vien.js";
 import * as apiBenhTat from "@/api/benh-tat.js";
 import * as apiBenhTatCT from "@/api/benh-tat-yhct.js";
-import { getSelectBox } from '@/api/danh-muc.js';
-import store from '@/store'
+import { getSelectBox } from "@/api/danh-muc.js";
+import store from "@/store";
 import {
   chiTietToBenhAn,
   getTienSuBenh,
@@ -153,29 +153,33 @@ import {
   getKhamYhct,
 } from "@/api/benh-an.js";
 export default {
-  components: {
-  },
+  components: {},
   data: () => ({
     ketQuaDieuTri: [
       {
-        ma: "130001",
-        ten: "Khỏi",
+        ma: '1',
+        ten: 'Khỏi',
       },
       {
-        ma: "130002",
-        ten: "Đỡ",
+        ma: '2',
+        ten: 'Đỡ',
       },
       {
-        ma: "130003",
-        ten: "Không thay đổi",
+        ma: '3',
+        ten: 'Không thay đổi',
       },
       {
-        ma: "130004",
-        ten: "Nặng hơn"
+        ma: '4',
+        ten: 'Nặng hơn',
       },
       {
-        ma: "130005",
-        ten: "Tử vong"
+        ma: '5',
+        ten: 'Tử Vong'
+      }
+      ,
+      {
+        ma: '6',
+        ten: 'Chuyển viện'
       }
     ],
     form: {
@@ -201,13 +205,17 @@ export default {
       bsdieuTri: null,
       kqdt: null,
       huongDt: null,
+      maBenhChinhRv: null,
+      tenBenhKemRv1: null,
+      tenBenhChinhRv: null,
+      maBenhKemRv1: null,
     },
     form2: {
       thuThuatYhhd: null,
-      phauThuatYhhd:null,
+      phauThuatYhhd: null,
       maBenhChinhRv: null,
-      tenBenhKemRv1:null,
-      tenBenhChinhRv:null,
+      tenBenhKemRv1: null,
+      tenBenhChinhRv: null,
       maBenhChinhRvyhct: null,
       maBenhKemRv1: null,
       maBenhKemRv1yhct: null,
@@ -235,7 +243,7 @@ export default {
         maBenh: null,
         tenBenh: null,
       },
-    }
+    },
   }),
   mounted() {
     this.getData();
@@ -244,53 +252,59 @@ export default {
   watch: {
     form: {
       handler(val) {
-        this.form.soToToanBoHs = this.form.soToXquang + this.form.soToCt + this.form.soToKhac + this.form.soToMri + this.form.soToSa + this.form.soToXn
-        this.$emit('get-tongKetRaVien', val)
+        this.form.soToToanBoHs =
+          this.form.soToXquang +
+          this.form.soToCt +
+          this.form.soToKhac +
+          this.form.soToMri +
+          this.form.soToSa +
+          this.form.soToXn;
+        this.$emit("get-tongKetRaVien", val);
       },
-      deep: true
+      deep: true,
     },
     form2: {
       handler(val) {
-        store.dispatch("hosobenhan/setTongKetRaVien", val)
+        store.dispatch("hosobenhan/setTongKetRaVien", val);
       },
-      deep: true
+      deep: true,
     },
     CHANDOAN: {
       handler(val) {
         for (let key in this.form2) {
           if (val && val.hasOwnProperty(key)) {
-            this.form2[key] = val[key]
+            this.form2[key] = val[key];
           }
         }
       },
-      deep: true
+      deep: true,
     },
   },
   computed: {
     CHANDOAN() {
-      return this.$store.state.hosobenhan.dataChanDoan
-    }
+      return this.$store.state.hosobenhan.dataChanDoan;
+    },
   },
   methods: {
     async getData() {
       const id = window.location.href.split("/").at(-1);
-      let data = await getTongKetBenhAn(id)
+      let data = await getTongKetBenhAn(id);
       for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
-          this.form[key] = data.data[key]
+          this.form[key] = data.data[key];
         }
       }
       data = await chiTietToBenhAn(id);
-      for (let key in this.form2) {
+      for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
-          this.form2[key] = data.data[key]
+          this.form[key] = data.data[key];
         }
       }
       data = await getKhoaDieuTri({ idba: id, forSelect: true });
       data = data && data.data ? data.data[0] : null;
       for (let key in this.form2) {
         if (data && data.hasOwnProperty(key)) {
-          this.form2[key] = data[key]
+          this.form2[key] = data[key];
         }
       }
     },
@@ -304,10 +318,24 @@ export default {
       return await apiBenhTatCT.index(params);
     },
     async getKetQuaDieuTri() {
-      let data = await getSelectBox({ MaParent: '130' });
-      this.ketQuaDieuTri = data.data
+      let data = await getSelectBox({ MaParent: "130" });
+      this.ketQuaDieuTri = data.data;
     },
-  }
+    getTenBenhChinhRv(item) {
+      if (item) {
+        this.form2.tenBenhChinhRv = item.tenBenh;
+      } else {
+        this.form2.tenBenhChinhRv = null;
+      }
+    },
+    getTenBenhKemRv1(item) {
+      if (item) {
+        this.form2.tenBenhKemRv1 = item.tenBenh;
+      } else {
+        this.form2.tenBenhKemRv1 = null;
+      }
+    },
+  },
 };
 </script>
 

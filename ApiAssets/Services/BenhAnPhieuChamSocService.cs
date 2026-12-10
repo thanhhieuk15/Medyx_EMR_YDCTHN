@@ -186,6 +186,13 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
 				NgayLap = x.NgayLap,
 				NgaySd = x.NgaySd,
 				NgayHuy = x.NgayHuy,
+				MucTieu1 = x.MucTieu1,
+				MucTieu2 = x.MucTieu2,
+				CD1 = x.CD1,
+				CD2 = x.CD2,
+				CD3 = x.CD3,
+				CD4 = x.CD4,
+				CD5 = x.CD5,
 				DieuDuong = new DmnhanVienDto()
 				{
 					MaNv = x.DmDieuDuong.MaNv,
@@ -210,7 +217,11 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
 			});
 			return queryBenhAnPhieuChamSocDetail.FirstOrDefault(x => x.Idba == idba && x.Stt == stt);
 		}
-		private IQueryable<BenhAnPhieuChamSoc> QueryFilter(IQueryable<BenhAnPhieuChamSoc> query, BenhAnPhieuChamSocParameters parameters)
+		public BenhAnPhieuChamSoc GetById (decimal idba, int stt)
+		{
+			return _benhAnPhieuChamSocRepository.Table.Where(x=>x.Idba == idba && x.Stt == stt).FirstOrDefault();
+		}
+        private IQueryable<BenhAnPhieuChamSoc> QueryFilter(IQueryable<BenhAnPhieuChamSoc> query, BenhAnPhieuChamSocParameters parameters)
 		{
 			if (parameters.Idba.HasValue)
 			{
@@ -760,7 +771,14 @@ namespace Medyx_EMR_BCA.ApiAssets.Services
 				NgayLap = x.NgayLap,
 				NgaySd = x.NgaySd,
 				NgayHuy = x.NgayHuy,
-				DieuDuong = new DmnhanVienDto()
+                MucTieu1 = x.MucTieu1,
+                MucTieu2 = x.MucTieu2,
+                CD1 = x.CD1,
+                CD2 = x.CD2,
+                CD3 = x.CD3,
+                CD4 = x.CD4,
+                CD5 = x.CD5,
+                DieuDuong = new DmnhanVienDto()
 				{
 					MaNv = x.DmDieuDuong.MaNv,
 					HoTen = x.DmDieuDuong.HoTen

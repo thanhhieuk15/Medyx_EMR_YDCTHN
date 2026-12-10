@@ -86,6 +86,13 @@ namespace Medyx_EMR_BCA.ApiAssets.Dto
         public string ThucHienYlenhKhac { get; set; }
         public string XuTri { get; set; }
         public bool? Huy { get; set; }
+        public byte? MucTieu1 { get; set; }
+        public byte? MucTieu2 { get; set; }
+        public string CD1 { get; set; }
+        public string CD2 { get; set; }
+        public string CD3 { get; set; }
+        public string CD4 { get; set; }
+        public string CD5 { get; set; }
         public DateTime? NgayLap { get; set; }
         public DateTime? NgaySd { get; set; }
         public DateTime? NgayHuy { get; set; }

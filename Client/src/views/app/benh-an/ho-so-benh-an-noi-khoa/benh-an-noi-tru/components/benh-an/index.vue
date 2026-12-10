@@ -42,13 +42,14 @@ export default {
     getPhanA(data){
       this.phan_a=data
       this.benhAnTienSuBenh={...this.phan_a}
-      this.benhAnYhhd = {...this.phan_c, ...this.phan_a}
+      this.benhAnYhhd = {...this.phan_a, ...this.phan_b}
       this.$emit('get-benhAn',this.benhAnTienSuBenh, this.benhAnYhhd, this.benhAnYhct)
     },
     getPhanB(data,benhAnYhct){
       this.benhAnYhct=benhAnYhct;
       this.phan_b = data;
-      this.benhAnYhct = {...this.phan_c, ...this.phan_b}
+      this.benhAnYhhd = {...this.phan_b}
+      this.benhAnYhct = {...this.phan_b}
       this.$emit('get-benhAn',this.benhAnTienSuBenh, this.benhAnYhhd, this.benhAnYhct)
     },
     getPhanC(data){

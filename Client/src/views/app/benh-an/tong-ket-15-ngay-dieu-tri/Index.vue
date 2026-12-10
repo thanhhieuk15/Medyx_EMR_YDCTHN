@@ -1,17 +1,7 @@
 <template>
-  <Crud
-    :fields="fields"
-    :apiCrudFunctions="apiCrudFunctions"
-    :apiCategoryFunctions="apiCategoryFunctions"
-    :disableActions="disableActions"
-    :actions="actions"
-    :dialogComponent="dialogComponent"
-    :permission="permission"
-    primaryKey="stt"
-    label-width="100px"
-    tableHeight="calc(100vh - 450px)"
-    title="Sơ kết 15 ngày điều trị"
-  />
+  <Crud :fields="fields" :apiCrudFunctions="apiCrudFunctions" :apiCategoryFunctions="apiCategoryFunctions"
+    :disableActions="disableActions" :actions="actions" :dialogComponent="dialogComponent" :permission="permission"
+    primaryKey="stt" label-width="100px" tableHeight="calc(100vh - 450px)" title="Sơ kết 15 ngày điều trị" />
 </template>
 
 <script>
@@ -186,10 +176,10 @@ export default {
         },
       ],
       apiCategoryFunctions: {},
-      actions: ["delete", "edit:dialog", "create:dialog", "print","sign","printDigitalSig"],
+      actions: ["delete", "edit:dialog", "create:dialog", "print", "sign", "printDigitalSig"],
       disableActions: {
         delete: (item) => item.huy,
-        sign: () =>  true,
+        sign: () => true,
         printDigitalSig: (item) => item.huy,
       },
       currentUser: JSON.parse(localStorage.getItem("currentUser")),
@@ -198,14 +188,15 @@ export default {
   },
   methods: {
     printDigitalSig(...item) {
-      var printDis = printDigitalSig(this.id, ...item);
-      if (printDis) {
-        window.open(
-          printDis,
-          "_blank"
-        );
-      }else{
-        alert("Không có file nào đã ký số")
+      var response = printDigitalSig(this.id, ...item);
+      if (response && response.data) {
+        console.log(response);
+        const file = new Blob([response.data], { type: 'application/pdf' });
+        const fileURL = URL.createObjectURL(file);
+        window.open(fileURL);
+      } else {
+        alert("Không có file đã ký nào!");
+        console.log("Không có dữ liệu:", response);
       }
     }
   },
@@ -215,10 +206,10 @@ export default {
       return {
         index: (params) => index(this.id, params),
         destroy: (...item) => destroy(this.id, ...item),
-        print: (...item) => print(vm.id ,...item),
+        print: (...item) => print(vm.id, ...item),
         sign: item => {
           console.log("item", item)
-          const host = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port: '')
+          const host = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : '')
           const fileSignUrl = `${window.origin}//api/benh-an-tong-ket-15-ngay/${vm.id}/print-ba-file/${item.stt}/tongket15ngaydieutri.pdf`
           window.open(host + "/client/sample/Demo.htm?fileSignUrl=" + fileSignUrl)
         },

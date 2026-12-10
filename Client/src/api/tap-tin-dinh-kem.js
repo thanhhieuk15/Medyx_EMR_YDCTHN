@@ -43,9 +43,9 @@ export function dmDvLoaiTl(params) {
     },
   });
 }
-export function detroyFile(idba, stt) {
+export function detroyFile(idba, stt,loaiTaiLieu) {
   return request({
-    url: `/benh-an-file-phi-cau-truc/${idba}/chi-tiet/${stt}`,
+    url: `/benh-an-file-phi-cau-truc/${idba[0]}/chi-tiet/${idba[1]}/${idba["loaiTaiLieu"]}`,
     method: "delete",
   });
 }

@@ -19,15 +19,15 @@
           </el-input>
           <v-spacer></v-spacer>
           <v-btn icon small @click="handleExports()" :disabled="!permission.find(
-          (e) => e.ActionDetailsName == '/HSBA/todieutri/export'
-        )
-          ">
+            (e) => e.ActionDetailsName == '/HSBA/todieutri/export'
+          )
+            ">
             <v-icon title="Xuất dữ liệu">mdi-printer</v-icon>
           </v-btn>
           <v-btn icon small @click="onAdd()" class="ml-2" title="Thêm mới" :disabled="!permission.find(
-          (e) => e.ActionDetailsName == '/HSBA/todieutri/create'
-        )
-          ">
+            (e) => e.ActionDetailsName == '/HSBA/todieutri/create'
+          )
+            ">
             <v-icon>mdi-plus-circle-outline</v-icon>
           </v-btn>
         </v-toolbar>
@@ -36,9 +36,9 @@
 
     <div class="overflow-auto" style="width: 300px; max-height: calc(100vh - 300px)">
       <div v-for="(item, index) in menus" :key="`menu_${index}`" class="py-2 pl-2 fill-width menu-item" :style="item.active
-            ? 'background-color: #ebebeb'
-            : 'background-color: #ffffff'
-          ">
+        ? 'background-color: #ebebeb'
+        : 'background-color: #ffffff'
+        ">
         <div class="d-flex mr-1">
           <div class="flex-grow-0">
             <el-checkbox class="pa-0" v-model="item.check" hide-details :disabled="item.huy"></el-checkbox>
@@ -57,31 +57,31 @@
               <div class="ml-auto">
                 <div class="d-flex">
                   <el-button @click="onUpdate(item)" style="padding: 1px" title="Cập nhật" v-if="!item.huy" :disabled="!permission.find(
-          (e) => e.ActionDetailsName == '/HSBA/todieutri/modify'
-        )
-          ">
+                    (e) => e.ActionDetailsName == '/HSBA/todieutri/modify'
+                  )
+                    ">
                     <v-icon style="font-size: initial" small>mdi-pencil</v-icon>
                   </el-button>
                   <el-button class="ml-1" @click="onPrint(item)" style="padding: 1px" title="In" v-if="!item.huy"
                     :disabled="!permission.find(
-          (e) => e.ActionDetailsName == '/HSBA/todieutri/export'
-        )
-          ">
+                      (e) => e.ActionDetailsName == '/HSBA/todieutri/export'
+                    )
+                      ">
                     <i class="el-icon-printer" style="font-size: initial"></i></el-button>
 
 
 
                   <el-button class="ml-1" @click="onPreview(item)" style="padding: 1px" title="Preview" v-if="!item.huy"
                     :disabled="!permission.find(
-          (e) => e.ActionDetailsName == '/HSBA/todieutri/export'
-        )
-          ">
+                      (e) => e.ActionDetailsName == '/HSBA/todieutri/export'
+                    )
+                      ">
                     <i class="el-icon-view" style="font-size: initial"></i></el-button>
                   <el-button class="ml-1" @click="onPrintDigitalSig(item)" style="padding: 1px" title="In file đã ký"
                     v-if="!item.huy" :disabled="!permission.find(
-          (e) => e.ActionDetailsName == '/HSBA/todieutri/export'
-        )
-          ">
+                      (e) => e.ActionDetailsName == '/HSBA/todieutri/export'
+                    )
+                      ">
                     <i class="el-icon-printer" style="font-size: initial"></i></el-button>
 
 
@@ -104,12 +104,12 @@
                   <el-dialog title="Preview tài liệu" :visible.sync="dialogVisible" width="80%" v-if="document"
                     top="10px">
                     <embed :style="{
-          width: '100%',
-          height:
-            document.type === 'application/pdf'
-              ? 'calc(100vh - 150px)'
-              : 'unset',
-        }" :src="document.link" />
+                      width: '100%',
+                      height:
+                        document.type === 'application/pdf'
+                          ? 'calc(100vh - 150px)'
+                          : 'unset',
+                    }" :src="document.link" />
                   </el-dialog>
 
                 </div>
@@ -143,7 +143,7 @@
 </template>
 <script>
 import { formatDatetime } from "@/utils/formatters";
-import { destroy, exportTDT,printDigitalSig } from "@/api/to-dieu-tri";
+import { destroy, exportTDT, printDigitalSig } from "@/api/to-dieu-tri";
 import debounce from "@/utils/debounce";
 import tDTDialog from "./dialog/tDTDialog.vue";
 import tDTDialogUpdate from "./dialog/tDTDialogUpdate.vue";
@@ -282,13 +282,44 @@ export default {
           if (this.resetCheck()) {
             const formattedDateTime = moment(item.ngayYlenh).subtract(1, 'days').format('DD-MM-YYYY HH:mm');
             const response = await printDigitalSig(item.idba, item.stt, item.sttkhoa, formattedDateTime);
-            if (response && response.data.data) {
-              window.open(response.data.data, "_blank");
+            if (response && response.data) {
+              const blob = new Blob([response.data], { type: response.headers['content-type'] });
+              // ⚠️ Kiểm tra nếu không phải file PDF
+              if (blob.type !== 'application/pdf') {
+                const reader = new FileReader();
+                reader.onload = function () {
+                  try {
+                    const json = JSON.parse(reader.result);
+                    alert("Lỗi từ server: " + (json.message || JSON.stringify(json)));
+                  } catch (e) {
+                    alert("Không có file đã ký nào! Dữ liệu trả về không hợp lệ.");
+                  }
+                  console.log("Dữ liệu lỗi:", reader.result);
+                };
+                reader.readAsText(blob);
+              } else {
+                // ✅ Đúng là file PDF, mở ra
+                const fileURL = URL.createObjectURL(blob);
+                window.open(fileURL);
+              }
             } else {
               alert("Không có file đã ký nào!");
               console.log("Không có dữ liệu:", response);
             }
           }
+          // if (this.resetCheck()) {
+          //   const formattedDateTime = moment(item.ngayYlenh).subtract(1, 'days').format('DD-MM-YYYY HH:mm');
+          //   const response = await printDigitalSig(item.idba, item.stt, item.sttkhoa, formattedDateTime);
+          //   if (response && response.data) {
+          //     console.log(response);
+          //     const file = new Blob([response.data], { type: 'application/pdf' });
+          //     const fileURL = URL.createObjectURL(file);
+          //     window.open(fileURL);
+          //   } else {
+          //     alert("Không có file đã ký nào!");
+          //     console.log("Không có dữ liệu:", response);
+          //   }
+          // }
           return;
         }
       } catch (error) {

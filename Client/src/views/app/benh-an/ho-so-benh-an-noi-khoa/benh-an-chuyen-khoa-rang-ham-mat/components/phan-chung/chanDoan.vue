@@ -95,7 +95,7 @@
                   <el-input v-model="form.tenBenhKemRv1" size="small" placeholder="Tên bệnh"></el-input>
                 </el-form-item>
               </v-col>
-              <v-col cols="6" class="mt-3">
+              <!-- <v-col cols="6" class="mt-3">
                 <b>Chẩn đoán trước phẫu thuật</b>
                 <el-form-item label="Mã bệnh">
                   <base-select-async v-model="form.chanDoanTruocPt"
@@ -112,7 +112,7 @@
                     style="width: 100%" size="small">
                   </base-select-async>
                 </el-form-item>
-              </v-col>
+              </v-col> -->
             </v-row>
           </div>
         </v-col>
@@ -126,11 +126,11 @@
             </el-radio-group>
           </el-form-item>
         </v-col>
-        <v-col cols="4" class="padding-cols">
+        <!-- <v-col cols="4" class="padding-cols">
           <el-form-item label="Tổng số ngày điều trị sau phẫu thuật">
             <el-input v-model="form.tongSoNgayDtsauPt" dense outlined type="number" :min="0" size="small"></el-input>
           </el-form-item>
-        </v-col>
+        </v-col> -->
       </v-row>
     </el-form>
   </div>

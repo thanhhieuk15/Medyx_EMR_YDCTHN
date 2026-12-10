@@ -1,11 +1,11 @@
 <template>
   <div class="pt-4">
-    <div style="font-size: 16px; font-weight: bold" class="mb-3 mt-4">
+    <!-- <div style="font-size: 16px; font-weight: bold" class="mb-3 mt-4">
       C. ĐIỀU TRỊ
-    </div>
+    </div> -->
     <el-form>
       <v-row>
-         <v-col cols="12" class="padding-cols mt-2 mb-1">
+        <!-- <v-col cols="12" class="padding-cols mt-2 mb-1">
           <label>I. Y HỌC CỔ TRUYỀN</label>
         </v-col>
         <v-col cols="12" class="padding-cols">
@@ -24,16 +24,20 @@
         </v-col>
         <v-col cols="12" class="padding-cols">
           <el-form-item label="Phương pháp điều trị không dùng thuốc:">
-            <el-input type="textarea" rows="3" v-model="form.ppdtkhongDungThuoc"></el-input>
+            <el-input
+              type="textarea"
+              rows="3"
+              v-model="form.ppdtkhongDungThuoc"
+            ></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="12" class="padding-cols">
           <el-form-item label="Các phương pháp khác:">
             <el-input type="textarea" rows="3" v-model="form.ppkhac"></el-input>
           </el-form-item>
-        </v-col>
+        </v-col> -->
         <v-col cols="12" class="padding-cols mt-4 pt-2 mb-1">
-          <label>II. Y HỌC HIỆN ĐẠI: Hướng điều trị</label>
+          <label>Hướng điều trị</label>
           <i class="ml-2"
             >(Phương pháp điều trị, chế độ dinh dưỡng, chế độ chăm sóc,...)</i
           >
@@ -44,8 +48,8 @@
           </el-form-item>
         </v-col>
         <v-col cols="12" class="padding-cols mt-4 pt-2 mb-1">
-          <label>III. DỰ HẬU (TIÊN LƯỢNG)</label>
-        </v-col> 
+          <label>TIÊN LƯỢNG</label>
+        </v-col>
 
         <v-col cols="12" class="padding-cols">
           <el-form-item>
@@ -67,9 +71,15 @@
         </v-col>
         <v-col cols="4" class="padding-cols">
           <el-form-item label="Thầy thuốc khám bệnh chữa bệnh">
-            <base-select-async v-model="form.bskham" placeholder="Tìm kiếm theo tên"
-              :label="(item) => `${item.maNv} - ${item.hoTen} - ${item.khoa.tenKhoa}`" keyValue="maNv" :apiFunc="getNhanVien" style="width: 100%"
-              size="small"></base-select-async>
+            <base-select-async
+              v-model="form.bskham"
+              placeholder="Tìm kiếm theo tên"
+              :label="(item) => `${item.maNv} - ${item.hoTen} - ${item.khoa.tenKhoa}`"
+              keyValue="maNv"
+              :apiFunc="getNhanVien"
+              style="width: 100%"
+              size="small"
+            ></base-select-async>
           </el-form-item>
         </v-col>
         <v-col cols="4" class="padding-cols">
@@ -94,17 +104,17 @@ import { getKhamYhct, getKhamYhhd } from "@/api/benh-an.js";
 export default {
   data: () => ({
     trangThai: ["Đã kí", "Chưa kí"],
-    form:{
-      phuongDuoc:null,
-      ppdtkhongDungThuoc:null,
-      ppdtyhct:null,
-      ppkhac:null,
-      bskham:null,
-      trangThai:null,
-      huongDtyhhd:null,
-      tienLuong:null,
-      ngayKham:null,
-    }
+    form: {
+      phuongDuoc: null,
+      ppdtkhongDungThuoc: null,
+      ppdtyhct: null,
+      ppkhac: null,
+      bskham: null,
+      trangThai: null,
+      huongDtyhhd: null,
+      tienLuong: null,
+      ngayKham: null,
+    },
   }),
   mounted() {
     this.getData();
@@ -112,31 +122,31 @@ export default {
   watch: {
     form: {
       handler(val) {
-        this.$emit('get-phanC', val)
+        this.$emit("get-phanC", val);
       },
-      deep: true
+      deep: true,
     },
   },
-  methods:{
+  methods: {
     async getNhanVien(params) {
       return await apiNhanVien.index(params);
     },
     async getData() {
       const id = window.location.href.split("/").at(-1);
-      let data = await getKhamYhct(id)
+      let data = await getKhamYhct(id);
       for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
-          this.form[key] = data.data[key]
+          this.form[key] = data.data[key];
         }
       }
       data = await getKhamYhhd(id);
       for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
-          this.form[key] = data.data[key]
+          this.form[key] = data.data[key];
         }
       }
-    }
-  }
+    },
+  },
 };
 </script>
 

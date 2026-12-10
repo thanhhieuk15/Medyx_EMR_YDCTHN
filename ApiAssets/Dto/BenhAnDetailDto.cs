@@ -27,13 +27,15 @@ namespace Medyx_EMR_BCA.ApiAssets.Dto
         public string GiaiPhauBenh { get; set; }
         [RangeDateTime(null, "DateTime.Now", ErrorMessage = "Ngày vào viện là bắt buộc và phải nhỏ hơn hoặc bằng ngày giờ hiện tại.")]
         public DateTime NgayVv { get; set; }
-        [RangeDateTime("NgayVv", "DateTime.Now", ErrorMessage = "Ngày ra viện phải lớn hơn hoặc bằng ngày vào viện {1} và nhỏ hơn hoặc bằng ngày giờ hiện tại.")]
+        //[RangeDateTime("NgayVv", "DateTime.Now", ErrorMessage = "Ngày ra viện phải lớn hơn hoặc bằng ngày vào viện {1} và nhỏ hơn hoặc bằng ngày giờ hiện tại.")]
         public DateTime? NgayRv { get; set; }
         public bool? Huy { get; set; }
         public DateTime? NgayKy { get; set; }
         public DateTime? NgayTuVong { get; set; }
         public string NguyenNhanTuVong { get; set; }
         public byte? KhamNghiemTuThi { get; set; }
+        public string MaBaLQ { get; set; }
+        public DateTime? NgaySinhCuaCha { get; set; }
         public BenhAnDetailThongTinBnDto BenhNhan { get; set; }
         public DmbaLoaiBaDto LoaiBenhAn { get; set; }
         public DmkhoaDto Khoa { get; set; }
@@ -186,6 +188,8 @@ namespace Medyx_EMR_BCA.ApiAssets.Dto
         public byte? XacNhanKetThucHs { get; set; }
         public DateTime? NgayXacNhanKetThucHs { get; set; }
         public DateTime? NgayTruongKhoaKy { get; set; }
+        public string ChanDoanTruocPt { get; set; }
+        public string ChanDoanSauPt { get; set; }
 
     }
 
@@ -198,6 +202,8 @@ namespace Medyx_EMR_BCA.ApiAssets.Dto
         public byte? Tuoi { get; set; }
         public byte GioiTinh { get; set; }
         public DmngheNghiepDto NgheNghiep { get; set; }
+        public DmngheNghiepDto NgheNghiepMe { get; set; }
+        public DmngheNghiepDto NgheNghiepBo { get; set; }
         public DmdanTocDto DanToc { get; set; }
         public DmquocGiaDto QuocGia { get; set; }
         public DmtinhDto Tinh { get; set; }
@@ -268,6 +274,7 @@ namespace Medyx_EMR_BCA.ApiAssets.Dto
         public string SoVaoVien { get; set; }
         public string SoLuuTru { get; set; }
         public string MaBn { get; set; }
+      
         public string MaYt { get; set; }
         public byte LoaiBa { get; set; }
         public DateTime NgayVv { get; set; }

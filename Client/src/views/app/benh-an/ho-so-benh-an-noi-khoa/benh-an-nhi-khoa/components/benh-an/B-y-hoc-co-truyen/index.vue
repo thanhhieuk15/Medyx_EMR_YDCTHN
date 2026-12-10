@@ -927,7 +927,6 @@ export default {
 
     setCheckbox(model, checkBoxArray) {
       if (model) {
-        console.log(model);
         let arrModel = model.split(",")
         arrModel = arrModel.map((item) => (item = item.trim()));
         return checkBoxArray.map((item) => {

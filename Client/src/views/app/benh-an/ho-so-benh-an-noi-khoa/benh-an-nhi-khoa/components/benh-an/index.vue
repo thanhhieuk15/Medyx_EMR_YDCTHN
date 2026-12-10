@@ -11,10 +11,10 @@
     </div>
     <!-- <div class="mt-4">
       <PhanB @get-phanB="getPhanB"/>
-    </div>
+    </div> -->
     <div class="mt-4">
       <PhanC @get-phanC="getPhanC"/>
-    </div> -->
+    </div>
   </div>
 </template>
 

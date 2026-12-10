@@ -83,9 +83,9 @@
               :disabled="!disableActions.export" :loading="isLoading3">
               <v-icon small left> mdi-printer </v-icon>Ký phần 3
             </v-btn>
-            <!-- <v-btn color="primary" small de depressed class="mr-4" @click="onDownloadFile" size="medium"> <v-icon small left> mdi-printer </v-icon>Tải file đã ký</v-btn> -->
-            <!-- <v-btn color="primary" small de depressed class="mr-4" @click="onPreviewFile" size="medium"> <v-icon small left> mdi-printer </v-icon>Xem file đã ký</v-btn> -->
-
+             <v-btn color="primary" small de depressed class="mr-4" @click="onPreviewFile" :loading="isLoadingPrint"
+              size="medium">
+              <v-icon small left> mdi-printer </v-icon>Xem file đã ký</v-btn>
 
 
             <!-- <v-btn
@@ -224,8 +224,9 @@ export default {
   },
 
   methods: {
-    async onPreviewFile() {
+     async onPreviewFile() {
       try {
+        this.isLoadingPrint = true;
         const response = await PreviewFile(this.idba);
         if (response == undefined) {
           alert('Không có file đã ký nào');
@@ -237,6 +238,8 @@ export default {
         }
       } catch (error) {
         console.log(error)
+      } finally {
+        this.isLoadingPrint = false;
       }
     },
     async forceFileDownload(blob, title) {
@@ -363,12 +366,13 @@ export default {
       this.form.benhAn = benhAn;
       this.form.BenhAnKhoaDieuTri = benhAnkdt;
       this.form.thongTinBenhNhan = thongtinbenhnhan;
-      console.log(this.form.thongTinBenhNhan);
     },
     getBenhAn(benhAnTienSuBenh, benhAnYhhd, benhAnYhct) {
       this.form.benhAnKhamYhct = benhAnYhct;
       this.form.benhAnKhamYhhd = benhAnYhhd;
       this.form.benhAnTienSuBenh = benhAnTienSuBenh;
+      this.form.benhAnTienSuBenh.canNang = benhAnTienSuBenh.canNangNhi;
+      
     },
     getTongKetRaVien(data) {
       this.form.benhantongketbenhan = data;

@@ -656,13 +656,13 @@
         <v-col cols="12" class="padding-cols">
           <el-form-item>
             <div class="title-group-checkbox mt-3">Tổng khán:</div>
-            <div>- Bên trái (Khí, dương):</div>
+            <div>- Bên trái (Huyết, âm)):</div>
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)" v-for="(item, index) in checkBoxData.machChanTrai" :key="index"
                 v-model="item.checkbox">{{ item.ten }}
               </el-checkbox>
             </div>
-            <div>- Bên phải (Huyết, âm):</div>
+            <div>- Bên phải (Khí, dương):</div>
             <div>
               <el-checkbox class="width-checkbox" @change="getcheckBoxMode(checkBoxData)" v-for="(item, index) in checkBoxData.machChanPhai" :key="index"
                 v-model="item.checkbox">{{ item.ten }}

@@ -7,11 +7,7 @@
             <v-icon dark>mdi-table</v-icon>
           </v-avatar>
         </div>
-        <div
-          style="font-size: 19px; font-weight: bold"
-          class="ml-2 mt-2"
-          v-if="!onlyTable"
-        >
+        <div style="font-size: 19px; font-weight: bold" class="ml-2 mt-2" v-if="!onlyTable">
           {{ title }}
         </div>
         <div class="d-flex align-center" v-if="onlyTable">
@@ -20,30 +16,17 @@
         </div>
         <v-spacer></v-spacer>
 
-        <v-btn
-          small
-          v-if="actions.includes('create:dialog')"
-          @click="$emit('creating', true)"
-          class="ml-2"
-          color="primary"
-          ><v-icon>mdi-plus</v-icon> Thêm mới</v-btn         
-        >
-        <v-btn
-          small
-         @click="handleSearch"
-          class="ml-2"
-          color="primary"
-        >
+        <v-btn small v-if="actions.includes('create:dialog')" @click="$emit('creating', true)" class="ml-2"
+          color="primary"><v-icon>mdi-plus</v-icon> Thêm mới</v-btn>
+        <v-btn small @click="handleSearch" class="ml-2" color="primary">
           <v-icon>mdi-magnify</v-icon> Tìm kiếm
         </v-btn>
-        <v-btn
-          small
-          @click="$emit('update:isSearching', !isSearching)"
-          class="ml-2"
-          color="primary"
-          ><v-icon>mdi-{{ isSearching ? "filter-remove" : "filter" }}</v-icon>
-          Filter</v-btn
-        >
+        <v-btn small @click="$emit('update:isSearching', !isSearching)" class="ml-2" color="primary"><v-icon>mdi-{{
+          isSearching ? "filter-remove" : "filter" }}</v-icon>
+          Filter</v-btn>
+        <v-btn small @click="$emit('update:isSortingAsc', !isSortingAsc)" class="ml-2" color="primary"><v-icon>mdi-{{
+          isSortingAsc ? "chevron-down" : "chevron-up" }}</v-icon>
+          Sắp xếp</v-btn>
       </div>
     </v-col>
   </v-row>

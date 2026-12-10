@@ -24,7 +24,9 @@ namespace Medyx_EMR_BCA.ApiAssets.Dto
         public DateTime? NgayLap { get; set; }
         public DateTime? NgayHuy { get; set; }
 		public bool? Huy { get; set; }
-		public ThongTinBnDto BenhNhan { get; set; }
+        public string MaKhoaHT { get; set; }
+        public string Kqdt { get; set; }
+        public ThongTinBnDto BenhNhan { get; set; }
 		public DmbaLoaiBaDto LoaiBenhAn { get; set; }
 		public DmkhoaDto Khoa { get; set; }
 		public DmkhoaBuongDto Buong { get; set; }
@@ -34,5 +36,6 @@ namespace Medyx_EMR_BCA.ApiAssets.Dto
 		public DmnhanVienDto Giamdoc { get; set; }
 		public DmnhanVienDto TruongKhoa { get; set; }
         //public ThongTinBn ThongTinBn { get; set; }
+        public DmkhoaDto KhoaHT { get; set; }
     }
 }

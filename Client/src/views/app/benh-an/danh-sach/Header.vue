@@ -11,28 +11,18 @@
           {{ title }}
         </h2>
         <v-spacer></v-spacer>
-        <v-btn small @click="showDialogForm" class="ml-2" color="primary" :disabled="!disableActions.create"
-          ><v-icon>mdi-plus</v-icon> Thêm mới</v-btn
-        >
-        <v-btn
-          small
-         @click="handleSearch"
-          class="ml-2"
-          color="primary"
-        >
+        <v-btn small @click="showDialogForm" class="ml-2" color="primary"
+          :disabled="!disableActions.create"><v-icon>mdi-plus</v-icon> Thêm mới</v-btn>
+        <v-btn small @click="handleSearch" class="ml-2" color="primary">
           <v-icon>mdi-magnify</v-icon> Tìm kiếm
         </v-btn>
-        <v-btn
-          small
-          @click="$emit('update:isSearching', !isSearching)"
-          class="ml-2"
-          color="primary"
-          ><v-icon>mdi-{{ isSearching ? "filter-remove" : "filter" }}</v-icon>
-          Filter</v-btn
-        >
-        <v-btn small @click="exit" class="ml-2" color="primary"
-          ><v-icon>mdi-exit-to-app</v-icon> Thoát(F10)</v-btn
-        >
+        <v-btn small @click="$emit('update:isSearching', !isSearching)" class="ml-2" color="primary"><v-icon>mdi-{{
+          isSearching ? "filter-remove" : "filter" }}</v-icon>
+          Filter</v-btn>
+        <v-btn small @click="toggleSort" class="ml-2" color="primary"><v-icon>mdi-{{
+          isSortingAsc ? "chevron-up" : "chevron-down" }}</v-icon>
+          Sắp xếp</v-btn>
+        <v-btn small @click="exit" class="ml-2" color="primary"><v-icon>mdi-exit-to-app</v-icon> Thoát(F10)</v-btn>
       </div>
     </v-col>
     <DialogForm :showDialog.sync="showDialog" />
@@ -46,13 +36,16 @@ export default {
   components: { DialogForm },
   data: (vm) => ({
     showDialog: false,
-    disableActions:{
+    isSortingAsc: true,
+    disableActions: {
       create: vm.permission.find(
-          (e) => e.ActionDetailsName == "/HSBA/thongtinbenhan/create"
-        ),
+        (e) => e.ActionDetailsName == "/HSBA/thongtinbenhan/create"
+      ),
     }
   }),
   created() {
+    console.log(this.isSearching);
+    console.log(this.isSortingAsc);
     window.addEventListener("keydown", this.handlerKeyPress, false);
   },
   methods: {
@@ -62,8 +55,21 @@ export default {
     handleSearch() {
       this.$emit('search'); // Phát ra sự kiện tìm kiếm
     },
+    handleSortAsc() {
+      console.log(this.isSortingAsc);
+      this.$emit("searchSort"); // Phát ra sự kiện tìm kiếm
+    },
+    toggleSort() {
+      const nextAsc = !this.isSortingAsc;
+
+      // cập nhật trạng thái cho cha
+      this.$emit("update:isSortingAsc", nextAsc);
+
+      // gửi order cho backend
+      this.$emit("searchSort", nextAsc ? "asc" : "desc");
+    },
     handlerKeyPress(e) {
-      if(e.key == 'F10'){
+      if (e.key == 'F10') {
         location.href = `${window.origin}/HSBADS/Index`;
         e.preventDefault();
       }

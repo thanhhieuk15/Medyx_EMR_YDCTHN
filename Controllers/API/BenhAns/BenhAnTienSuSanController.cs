@@ -68,6 +68,10 @@ namespace Medyx_EMR.Controllers.API.BenhAns
                 var maxSTT = list.Any() ? list.Max(x => x.STT) : 0;
                 int newSTT = maxSTT + 1;
                 Info.STT = newSTT;
+                var benhAn = PermissionThrowHelper.GetBenhAnAndCheckPermission(Info.Idba);
+                Info.Idba = benhAn.Idba;
+                Info.MaBa = benhAn.MaBa;
+                Info.MaBn = benhAn.MaBn;
                 repository.Insert(Info);
             }
             return Ok();

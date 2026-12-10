@@ -128,5 +128,6 @@ namespace Medyx_EMR_BCA.ApiAssets.Models
         public string HinhDangChiTay {get; set; }
         public string MauSacChiTay {get; set; }
         public string XucChan_Thop {get; set; }
+        public byte? BHMoHoi_VanChan { get; set; }
     }
 }

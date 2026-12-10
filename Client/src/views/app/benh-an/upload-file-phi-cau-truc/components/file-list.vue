@@ -1,60 +1,29 @@
 <template>
   <div class="align-center pa-2" v-if="show">
-    <v-progress-linear
-      :active="!show"
-      :indeterminate="!show"
-      absolute
-      bottom
-      color="deep-purple accent-4"
-    ></v-progress-linear>
+    <v-progress-linear :active="!show" :indeterminate="!show" absolute bottom
+      color="deep-purple accent-4"></v-progress-linear>
     <div class="mt-1">
-      <el-upload
-        :file-list="fileList"
-        actions="#"
-        :auto-upload="false"
-        :on-change="handleUpload"
-        list-type="picture-card"
-        :on-preview="handlePictureCardPreview"
-        :on-remove="handleRemove"
-        :disabled="!disableActions.import"
-        accept=".jpg,.png,.svg,.pdf,.doc,.docx,.xlsx"
-      >
+      <el-upload :file-list="fileList" actions="#" :auto-upload="false" :on-change="handleUpload"
+        list-type="picture-card" :on-preview="handlePictureCardPreview" :on-remove="handleRemove"
+        :disabled="!disableActions.import" accept=".jpg,.png,.svg,.pdf,.doc,.docx,.xlsx">
         <i class="el-icon-plus"></i>
         <template #file="{ file }">
           <div class="pa-auto ma-auto text-center flex-grow-1 justify-center">
-            <img
-              v-if="file.name.includes('jpg') || file.name.includes('png')"
-              class="el-upload-list__item-thumbnail imageFile"
-              :src="file.url"
-            />
-            <img
-              v-else
-              class="el-upload-list__item-thumbnail imageFile"
-              src="@/assets/app/file.png"
-            />
+            <img v-if="file.name.includes('jpg') || file.name.includes('png')"
+              class="el-upload-list__item-thumbnail imageFile" :src="file.url" />
+            <img v-else class="el-upload-list__item-thumbnail imageFile" src="@/assets/app/file.png" />
           </div>
           <strong class="text-caption title font-weight-bold">{{
             handleName(file.name)
           }}</strong>
           <span class="el-upload-list__item-actions">
-            <span
-              class="el-upload-list__item-preview"
-              @click="handlePictureCardPreview(file)"
-            >
+            <span class="el-upload-list__item-preview" @click="handlePictureCardPreview(file)">
               <i class="el-icon-zoom-in"></i>
             </span>
-            <span
-              class="el-upload-list__item-delete"
-              @click="handleDownload(file)"
-              :disabled="!disableActions.export"
-            >
+            <span class="el-upload-list__item-delete" @click="handleDownload(file)" :disabled="!disableActions.export">
               <i class="el-icon-download"></i>
             </span>
-            <span
-              class="el-upload-list__item-delete"
-              @click="handleRemove(file)"
-              :disabled="!disableActions.delete"
-            >
+            <span class="el-upload-list__item-delete" @click="handleRemove(file)" :disabled="!disableActions.delete">
               <i class="el-icon-delete"></i>
             </span>
           </span>
@@ -76,12 +45,13 @@
           </div>
         </div>
         <v-card class="pa-2" outlined>
-          <img
-            width="100%"
-            height="auto"
-            :src="imageShow.url"
-            :alt="imageShow.name"
-          />
+          <!-- Nếu là PDF -->
+          <div v-if="imageShow.isPdf" style="height: 80vh;">
+            <iframe :src="imageShow.taiLiieuDinhKem" width="100%" height="100%" type="application/pdf" frameborder="0">
+              Trình duyệt của bạn không hỗ trợ xem PDF.
+            </iframe>
+          </div>
+          <img v-else width="100%" height="auto" :src="imageShow.taiLiieuDinhKem" :alt="imageShow.name" />
         </v-card>
       </el-dialog>
     </div>
@@ -97,16 +67,17 @@ export default {
   data(vm) {
     return {
       imageShow: {
-        url: null,
+        taiLiieuDinhKem: null,
         name: null,
         maBa: null,
+        isPdf: null,
       },
       dialogVisible: false,
       disabled: false,
       fileList: [],
       show: false,
       loading: null,
-      disableActions:{
+      disableActions: {
         import: vm.permission.find(
           (e) => e.ActionDetailsName == "/HSBA/TepDinhKem/import"
         ),
@@ -123,7 +94,7 @@ export default {
     idba: [Number, String],
     item: {
       type: Object,
-      default: () => {},
+      default: () => { },
     },
     permission: {
       type: Array,
@@ -157,10 +128,11 @@ export default {
         loaiTaiLieu: this.item.maLoaiTaiLieu,
       });
       let tempt = data;
+      const host = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : '')
       this.fileList = tempt.map((x) => ({
         ...x,
-        url: `${window.origin}/${x.link}`,
-        name: x.link.slice(x.link.lastIndexOf("\\") + 2, x.link.length),
+        url: host + '/BaoCao/showFileDinhKem?filepath=' + x.taiLiieuDinhKem,
+        name: x.taiLiieuDinhKem?.slice(x.taiLiieuDinhKem?.lastIndexOf("\\") + 2, x.taiLiieuDinhKem?.length),
       }));
       this.loading.close();
       this.loading = null;
@@ -176,6 +148,8 @@ export default {
         }
       );
       if (res) {
+        console.log(file);
+
         const response = await deleteFile(file.idba, file.stt, file.loaiTaiLieu);
         if (response.statusCode == 200) {
           this.handleGetListFile();
@@ -184,16 +158,21 @@ export default {
       }
     },
     handlePictureCardPreview(file) {
-      let { url, name, maBa } = file;
-      this.imageShow = Object.assign(this.imageShow, { url, name, maBa });
+      let { taiLiieuDinhKem, name, maBa } = file;
+      const isPdf = taiLiieuDinhKem?.toLowerCase().endsWith('.pdf');
+      const host = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : '');
+      const fullPath =  host + '/BaoCao/showFileDinhKem?filepath=' + encodeURIComponent(taiLiieuDinhKem);
+      this.imageShow = Object.assign(this.imageShow, { taiLiieuDinhKem: fullPath, name, maBa, isPdf });
       this.dialogVisible = true;
     },
     async handleDownload(file) {
-      window.open(`${file.url}`, "_blank");
+      const host = window.location.protocol + "//" + window.location.hostname + (window.location.port ? ':' + window.location.port : '')
+      var link = host + '/BaoCao/showFileDinhKem?filepath=' + file.taiLiieuDinhKem;
+      window.open(`${link}`, "_blank");
       return;
     },
-    splliceNameFile(link) {
-      return link.splice(link + 2, link.length);
+    splliceNameFile(taiLiieuDinhKem) {
+      return taiLiieuDinhKem.splice(taiLiieuDinhKem + 2, taiLiieuDinhKem.length);
     },
     async handleUpload(file) {
       var formData = new FormData();
@@ -233,9 +212,11 @@ export default {
 ::v-deep .el-upload__input {
   display: none !important;
 }
+
 ::v-deep .el-dialog__body {
   padding-top: 0px !important;
 }
+
 .title {
   position: absolute;
   bottom: 0px;
@@ -244,6 +225,7 @@ export default {
   text-align: end;
   display: inline;
 }
+
 .imageFile {
   position: relative;
 }

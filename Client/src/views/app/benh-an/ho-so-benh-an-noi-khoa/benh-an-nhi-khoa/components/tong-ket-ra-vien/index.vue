@@ -20,7 +20,7 @@
             <el-input size="small" v-model="form.tomTatKetQuaCls"></el-input>
           </el-form-item>
         </v-col>
-        <v-col cols="12" class="padding-cols">
+        <!-- <v-col cols="12" class="padding-cols">
           <el-form-item label="Vào Viện"></el-form-item>
         </v-col>
         <v-col cols="12" class="padding-cols">
@@ -93,7 +93,7 @@
               </v-col>
             </v-row>
           </div>
-        </v-col>
+        </v-col> -->
         <v-col cols="3" class="padding-cols mt-3">
           <el-form-item label="Kết quả điều trị">
             <el-select size="small" style="width: 100%" v-model="form.kqdt">

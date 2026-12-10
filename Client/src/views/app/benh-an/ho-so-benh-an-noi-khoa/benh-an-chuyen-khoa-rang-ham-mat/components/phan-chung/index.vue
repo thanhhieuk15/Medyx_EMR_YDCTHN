@@ -19,14 +19,14 @@
           @get-quanLyNguoibenh="getQuanLyNguoibenh"
         />
       </div>
-      <div style="margin-top: 50px">
+      <!-- <div style="margin-top: 50px">
         <ChanDoan 
           :benhAn="benhAn" 
           :benhAnKhoaDieuTri="benhAnKhoaDieuTri[0]" 
           :benhAnPhauThuatPhieuPttt="benhAnPhauThuatPhieuPttt"
           @get-chanDoan="getChanDoan"
           />
-      </div>
+      </div> -->
       <div style="margin-top: 50px">
         <TinhTrangRaVien 
           :benhAn="benhAn" 

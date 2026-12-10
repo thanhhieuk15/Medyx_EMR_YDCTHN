@@ -130,8 +130,8 @@ export default {
 
       this.fileList = tempt.map((x) => ({
         ...x,
-        url: `${window.origin}/${x.link}`,
-        name: x.link.slice(x.link.lastIndexOf("\\") + 2, x.link.length),
+        url: `${window.origin}/${x.taiLiieuDinhKem}`,
+        name: x.taiLiieuDinhKem?.slice(x.taiLiieuDinhKem?.lastIndexOf("\\") + 2, x.taiLiieuDinhKem.length),
       }));
     },
     async handleRemove(file) {
@@ -198,8 +198,8 @@ export default {
         this.$message.error("Lỗi : " + error);
       }
     },
-    splliceNameFile(link) {
-      return link.splice(link + 2, link.length);
+    splliceNameFile(taiLiieuDinhKem) {
+      return taiLiieuDinhKem?.splice(taiLiieuDinhKem + 2, taiLiieuDinhKem.length);
     },
     handleName(name) {
       if (!name) return;

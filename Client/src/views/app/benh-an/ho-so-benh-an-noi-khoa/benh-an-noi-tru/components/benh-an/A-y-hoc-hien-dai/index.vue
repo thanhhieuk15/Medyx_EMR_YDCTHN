@@ -197,7 +197,7 @@
             <el-input v-model="form.tenBenhKemVv1" size="small"></el-input>
           </el-form-item>
         </v-col>
-        <!-- <v-col cols="6">
+        <v-col cols="6">
           <b>Bệnh kèm theo 2</b>
           <el-form-item label="Mã bệnh">
             <base-select-async v-model="form.maBenhKemVv2" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -292,82 +292,7 @@
           <el-form-item label="Tên bệnh">
             <el-input v-model="form.tenBenhKemVv9" size="small"></el-input>
           </el-form-item>
-        </v-col> -->
-        <!-- <v-col cols="4" class="padding-cols">
-          <el-form-item label="Mã bệnh">
-            <base-select-async v-model="form.maBenhChinhVv" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
-              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable size="small"
-              @get-item="getTenBenhChinhVv" :firstEmitGetItem="false">
-            </base-select-async>
-          </el-form-item>
-          <el-form-item label="Tên bệnh">
-            <el-input v-model="form.tenBenhChinhVv" size="small"></el-input>
-          </el-form-item>
-        </v-col>
-        <v-col cols="4" class="padding-cols">
-          <el-form-item label="Bệnh kèm theo (nếu có):">
-            <base-select-async v-model="form.benhKem1.maBenh" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
-              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" size="small">
-            </base-select-async>
-          </el-form-item>
-        </v-col>
-        <v-col cols="4" class="padding-cols">
-          <el-form-item label="Bệnh kèm theo 2(nếu có):">
-            <base-select-async v-model="form.benhKem2.maBenh" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
-              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" size="small">
-            </base-select-async>
-          </el-form-item>
-        </v-col>
-        <v-col cols="4" class="padding-cols">
-          <el-form-item label="Bệnh kèm theo 3(nếu có):">
-            <base-select-async v-model="form.benhKem3.maBenh" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
-              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" size="small">
-            </base-select-async>
-          </el-form-item>
-        </v-col>
-        <v-col cols="4" class="padding-cols">
-          <el-form-item label="Bệnh kèm theo 4(nếu có):">
-            <base-select-async v-model="form.MaBenhKemVv4.maBenh" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
-              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" size="small">
-            </base-select-async>
-          </el-form-item>
-        </v-col>
-        <v-col cols="4" class="padding-cols">
-          <el-form-item label="Bệnh kèm theo 5(nếu có):">
-            <base-select-async v-model="form.benhKem5.maBenh" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
-              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" size="small">
-            </base-select-async>
-          </el-form-item>
-        </v-col>
-        <v-col cols="4" class="padding-cols">
-          <el-form-item label="Bệnh kèm theo 6(nếu có):">
-            <base-select-async v-model="form.benhKem6.maBenh" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
-              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" size="small">
-            </base-select-async>
-          </el-form-item>
-        </v-col>
-        <v-col cols="4" class="padding-cols">
-          <el-form-item label="Bệnh kèm theo 7(nếu có):">
-            <base-select-async v-model="form.benhKem7.maBenh" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
-              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" size="small">
-            </base-select-async>
-          </el-form-item>
-        </v-col>
-        <v-col cols="4" class="padding-cols">
-          <el-form-item label="Bệnh kèm theo 8(nếu có):">
-            <base-select-async v-model="form.benhKem8.maBenh" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
-              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" size="small">
-            </base-select-async>
-          </el-form-item>
-        </v-col>
-        <v-col cols="4" class="padding-cols">
-          <el-form-item label="Bệnh kèm theo 9(nếu có):">
-            <base-select-async v-model="form.benhKem9.maBenh" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
-              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" size="small">
-            </base-select-async>
-          </el-form-item>
-        </v-col> -->
-
+        </v-col> 
         <v-col cols="4" class="padding-cols">
           <el-form-item label="Phân biệt:">
             <base-select-async v-model="form.tenBenhPhanBiet" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -375,8 +300,6 @@
             </base-select-async>
           </el-form-item>
         </v-col>
-
-        
       </v-row>
     </el-form>
   </div>
@@ -408,6 +331,7 @@ export default {
         benhSu: null,
         bmi: null,
         canLamSang: null,
+        canNangNhi:null,
         canNang: null,
         cdchamSoc: null,
         cddinhDuong: null,
@@ -525,11 +449,11 @@ export default {
       },
       deep: true
     },
-    "form.canNang": function (val) {
-      if (val && this.form.chieuCao) {
-        this.form.bmi = (val / ((this.form.chieuCao / 100) * (this.form.chieuCao / 100))).toFixed(2)
-      }
-    },
+    // "form.canNang": function (val) {
+    //   if (val && this.form.chieuCao) {
+    //     this.form.bmi = (val / ((this.form.chieuCao / 100) * (this.form.chieuCao / 100))).toFixed(2)
+    //   }
+    // },
     "form.chieuCao": function (val) {
       if (this.form.canNang && val) {
         this.form.bmi = (this.form.canNang / ((val / 100) * (val / 100))).toFixed(2)
@@ -677,7 +601,11 @@ export default {
       data = await getTienSuBenh(id, { getModelNull: true })
       for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
-          this.form[key] = data.data[key]
+          if (key == "canNang") {
+            this.form.canNangNhi = data.data[key];
+          }else{
+            this.form[key] = data.data[key];
+          }
         }
       }
       data = await getSelectBox({ MaParent: '017' });

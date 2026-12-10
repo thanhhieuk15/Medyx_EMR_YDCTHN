@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 <head>
     <meta charset="utf-8">
@@ -8,7 +7,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
 
-    <script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"
+        integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" crossorigin="anonymous"></script>
 
     <script type="text/javascript" src="./vgcaplugin.js"></script>
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.2/axios.min.js"></script>
@@ -30,7 +30,7 @@
             success: function (response) {
                 strinMess = response.message;
                 alert(response.message);
-                if (response) {
+                if (response.duongDanFile) {
                     pdfUrl = response;
                     document.getElementById('cancelSignatureBtn').style.display = 'block';
                     document.getElementById('viewFileKy').style.display = 'block';
@@ -57,15 +57,18 @@
                     base64URL: paramSign,
                 },
                 success: function (responseKy) {
+                    document.getElementById('cancelSignatureBtn').style.display = 'block';
+                    document.getElementById('viewFileKy').style.display = 'block';
+                    document.getElementById('signBkav').style.display = 'none';
                     alert("Đã ký file thành công!");
                     console.log('Dữ liệu từ API:', responseKy);
                 },
-                error: function (xhr, status, error) {
-                    alert("Đã ký file thất bại!");
-                    console.error('Lỗi khi gọi API:', error);
+                error: function (responseKy) {
+                    alert("Đã ký file thất bại!. " + responseKy.message);
+                    console.error('Lỗi khi gọi API:', responseKy.message);
                 }
             });
-        } 
+        }
 
 
 
@@ -86,9 +89,9 @@
                 success: function (response) {
                     if (response) {
                         var pdfUrl = response;
-                        const pdfPath = response.duongDanFile; 
+                        const pdfPath = response.duongDanFile;
                         const fileUrl = '/BaoCao/ShowFileDinhKem?filepath=' + encodeURIComponent(pdfPath);
-                        window.open(fileUrl, '_blank'); 
+                        window.open(fileUrl, '_blank');
                     }
                     else {
                         alert('Không có PDF được trả về từ API.');
@@ -102,7 +105,7 @@
 
         }
 
-    
+
         function cancelSignature() {
 
             const queryString = window.location.search;
@@ -120,6 +123,8 @@
                             alert(response.message);
                         else {
                             document.getElementById('cancelSignatureBtn').style.display = 'none';
+                            document.getElementById('viewFileKy').style.display = 'none';
+                            document.getElementById('signBkav').style.display = 'block';
                             alert("Huỷ file ký thành công!");
                         }
                     }
@@ -241,8 +246,9 @@
     </form>
     <div class="end" style="display:flex; align-items:center;justify-content:center">
         <button onclick="SignBkav()" id="signBkav" style="margin-right:8px">Ký</button>
-        <button onclick="urlFile()" id="viewFileKy" style="margin-right:8px">View  File Đã Ký</button>
-        <button id="cancelSignatureBtn" style="display: none; margin-right: 8px " onclick="cancelSignature()">Huỷ ký</button>
+        <button onclick="urlFile()" id="viewFileKy" style="margin-right:8px">View File Đã Ký</button>
+        <button id="cancelSignatureBtn" style="display: none; margin-right: 8px " onclick="cancelSignature()">Huỷ
+            ký</button>
         <button onclick="SignatureAgain()">Ký lại giấy tờ</button>
 
     </div>

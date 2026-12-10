@@ -1,17 +1,8 @@
 <template>
-  <Crud
-    :fields="fields"
-    :apiCrudFunctions="apiCrudFunctions"
-    :apiCategoryFunctions="apiCategoryFunctions"
-    :actions="actions"
-    :disableActions="disableActions"
-    :customFormFields="customFormFields"
-    :headerComponent="headerComponent"
-    primaryKey="idba.stt"
-    label-width="100px"
-    tableHeight="400px"
-    title="Thông tin theo dõi truyền dịch"
-  >
+  <Crud :fields="fields" :apiCrudFunctions="apiCrudFunctions" :apiCategoryFunctions="apiCategoryFunctions"
+    :actions="actions" :disableActions="disableActions" :customFormFields="customFormFields"
+    :headerComponent="headerComponent" primaryKey="idba.stt" label-width="100px" tableHeight="400px"
+    title="Thông tin theo dõi truyền dịch">
   </Crud>
 </template>
 
@@ -22,7 +13,7 @@ import {
   store,
   update,
   destroy,
-  print,printDigitalSig
+  print, printDigitalSig
 } from "@/api/thong-tin-truyen-dich";
 import { formatDate, formatDatetime } from "@/utils/formatters";
 import { getNhanVien } from "@/api/phieu-kham-benh-vao-vien";
@@ -47,8 +38,8 @@ export default {
       headerComponent: Header,
       customFormFields: truyenDichSelection,
       currentUser: JSON.parse(localStorage.getItem("currentUser")),
-      
-      
+
+
       fields: [
         {
           text: "STT",
@@ -290,6 +281,7 @@ export default {
             editable: true,
           },
         },
+        
         {
           text: "Ngày lập",
           type: "date",
@@ -395,7 +387,7 @@ export default {
         // },
       ],
       apiCategoryFunctions: {},
-      actions: ["create", "edit", "delete","printDigitalSig"],
+      actions: ["create", "edit", "delete", "printDigitalSig"],
       disableActions: {
         edit: (item) =>
           (item.huy && !vm.currentUser.is_admin) ||
@@ -414,7 +406,7 @@ export default {
     apiCrudFunctions() {
       return {
         index: (params) => {
-          if (this.currentUser.is_admin) {            
+          if (this.currentUser.is_admin) {
             return index({ ...params, idba: this.id });
           } else {
             return index({ ...params, idba: this.id, huy: false });
@@ -431,13 +423,16 @@ export default {
       };
     },
   },
-  methods:{
+  methods: {
     async printDigitalSig(...item) {
-      const response = await printDigitalSig(this.id, item[1].stt,item[1].sttkhoa)
-      if (response && response.data.data) {
-        window.open(response.data.data, "_blank");
+      const response = await printDigitalSig(this.id, item[1].stt, item[1].sttkhoa)
+      if (response && response.data) {
+        console.log(response);
+        const file = new Blob([response.data], { type: 'application/pdf' });
+        const fileURL = URL.createObjectURL(file);
+        window.open(fileURL);
       } else {
-        alert("Không có file đã ký nào!")
+        alert("Không có file đã ký nào!");
         console.log("Không có dữ liệu:", response);
       }
     },

@@ -150,7 +150,7 @@ export default {
         },
       ],
       apiCategoryFunctions: {},
-      actions: ["delete", "detail:/HSBADS/LoaiPhieuPhauThuat/:idba/loai-phieu/:stt","printDigitalSig"],
+      actions: ["delete", "detail:/HSBADS/LoaiPhieuPhauThuat/:idba/loai-phieu/:stt/khoa/:sttkhoa","printDigitalSig"],
       disableActions: {
         delete: (item) => item.huy || !vm.permission.find(
           (e) => e.ActionDetailsName == "/HSBA/PhauThuatThuThuat/delete"
@@ -162,15 +162,15 @@ export default {
   },
   methods: {
    async printDigitalSig(...item) {
-      const printDis = await printDigitalSig(this.id, item.stt)
-      // var printDis = printDigitalSig(this.id, ...item);
-      if (printDis) {
-        window.open(
-          printDis,
-          "_blank"
-        );
+      const response = await printDigitalSig(this.id, item.stt)
+       if (response && response.data) {
+        console.log(response);
+        const file = new Blob([response.data], { type: 'application/pdf' });
+        const fileURL = URL.createObjectURL(file);
+        window.open(fileURL);
       }else{
-        alert("Không có file nào đã ký số")
+         alert("Không có file đã ký nào!");
+        console.log("Không có dữ liệu:", response);
       }
     }
   },

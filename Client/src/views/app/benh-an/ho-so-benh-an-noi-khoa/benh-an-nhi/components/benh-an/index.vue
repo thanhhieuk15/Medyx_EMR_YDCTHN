@@ -40,9 +40,13 @@ export default {
   }),
   methods:{
     getPhanA(data){
+      console.log(data);
+      
       this.phan_a=data
       this.benhAnTienSuBenh={...this.phan_a}
+      this.benhAnTienSuBenh.canNang = data.canNangNhi;
       this.benhAnYhhd = {...this.phan_c, ...this.phan_a}
+      this.benhAnYhhd.canNang = data.canNang;
       this.$emit('get-benhAn',this.benhAnTienSuBenh, this.benhAnYhhd, this.benhAnYhct)
     },
     getPhanB(data,benhAnYhct){

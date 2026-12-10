@@ -75,7 +75,7 @@
           </v-col>
           <v-col xl="3" lg="4" md="4" class="padding-cols">
             <el-form-item label="Ngày chỉ định">
-              <el-form-item label="Ngày chỉ định">
+              <el-form-item label="">
                 <el-input
                   size="small"
                   :disabled="true"
@@ -223,20 +223,7 @@
               </el-select>
             </el-form-item>
           </v-col>
-          <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Xét nghiệm bất thường">
-              <el-input
-                v-model="form.xnbatThuong"
-                size="small"
-                placeholder="Nhập ..."
-                class="flex-grow-1"
-                :autosize="{ minRows: 5, maxRows: 10 }"
-                show-word-limit
-                maxlength="5000"
-                type="textarea"
-              ></el-input>
-            </el-form-item>
-          </v-col>
+         
 
           <v-col xl="3" lg="4" md="4" class="padding-cols">
             <el-form-item label="Chẩn đoán">
@@ -355,8 +342,22 @@
               <el-input v-model="form.cotSong" size="small"></el-input>
             </el-form-item>
           </v-col>
+           <v-col xl="3" lg="4" md="4" class="padding-cols">
+            <el-form-item label="Xét nghiệm bất thường">
+              <el-input
+                v-model="form.xnbatThuong"
+                size="small"
+                placeholder="Nhập ..."
+                class="flex-grow-1"
+                :autosize="{ minRows: 5, maxRows: 10 }"
+                show-word-limit
+                maxlength="5000"
+                type="textarea"
+              ></el-input>
+            </el-form-item>
+          </v-col>
           <v-col xl="3" lg="4" md="4" class="padding-cols">
-            <el-form-item label="Xét nghiệm bổ sung">
+            <el-form-item label="Yêu cầu bổ sung">
               <el-input v-model="form.yeuCauBoSung" size="small"></el-input>
             </el-form-item>
           </v-col>

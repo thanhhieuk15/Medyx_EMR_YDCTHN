@@ -27,7 +27,7 @@ namespace Medyx_EMR_BCA.Controllers.API.BenhAns
         [SetActionContextItem(ActionType.PagedList)]
         public Response<DmbaLoaiBa> Get([FromQuery] LoaiBenhAnParameters parameters)
         {
-            var query = repository.Table.AsQueryable();
+            var query = repository.Table.AsQueryable().Where(x => x.Huy == null || x.Huy == false);
             if (!string.IsNullOrEmpty(parameters.Search))
             {
                 query = query.Where(x => x.TenLoaiBa.Contains(parameters.Search));

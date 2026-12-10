@@ -23,7 +23,7 @@
         </v-col>
         <v-col cols="6">
           <el-form-item label="Phẫu Thuật">
-            <el-radio-group v-model="form.phauThuatYhhd" style="width: 100%">
+            <el-radio-group v-model="form2.phauThuatYhhd" style="width: 100%">
               <el-radio :label="1">Có</el-radio>
               <el-radio :label="2">Không</el-radio>
             </el-radio-group>
@@ -31,7 +31,7 @@
         </v-col>
         <v-col cols="6">
           <el-form-item label="Thủ Thuật">
-            <el-radio-group v-model="form.thuThuatYhhd" style="width: 100%">
+            <el-radio-group v-model="form2.thuThuatYhhd" style="width: 100%">
               <el-radio :label="1">Có</el-radio>
               <el-radio :label="2">Không</el-radio>
             </el-radio-group>
@@ -165,8 +165,6 @@ export default {
       }
     ],
     form: {
-      thuThuatYhhd: null,
-      phauThuatYhhd: null,
       ppdttheoYhct: null,
       ppdttheoYhhd: null,
       lyDoVv: null,
@@ -189,6 +187,8 @@ export default {
       huongDt: null,
     },
     form2: {
+      thuThuatYhhd: null,
+      phauThuatYhhd: null,
       maBenhChinhRv: null,
       maBenhChinhRvyhct: null,
       maBenhKemRv1: null,
@@ -263,6 +263,8 @@ export default {
         }
       }
       data = await chiTietToBenhAn(id);
+      console.log(data.data);
+      
       for (let key in this.form2) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
           this.form2[key] = data.data[key]

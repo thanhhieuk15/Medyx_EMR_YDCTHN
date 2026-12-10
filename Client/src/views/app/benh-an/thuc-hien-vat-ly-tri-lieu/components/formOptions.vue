@@ -6,9 +6,7 @@
           <v-icon dark> mdi-arrow-left </v-icon>
         </v-btn>
         <div class="ml-3">
-          <div style="font-size: 20px; font-weight: bold">
-            Chi tiết vật lý trị liệu
-          </div>
+          <div style="font-size: 20px; font-weight: bold">Chi tiết vật lý trị liệu</div>
         </div>
       </div>
       <div
@@ -35,11 +33,7 @@
       </div>
     </div>
     <div class="ml-3 mt-1 d-flex flex-grow-1 flex-wrap">
-      <div
-        v-for="(item, index) in fields"
-        :key="`field_${index}`"
-        class="mr-10"
-      >
+      <div v-for="(item, index) in fields" :key="`field_${index}`" class="mr-10">
         <el-form-item :label="`${index + 1}.${item.label}`">
           <el-input-number
             v-if="item.type == 'number'"
@@ -125,20 +119,13 @@
             :type="item.type"
             style="min-width: 450px !important"
             end-placeholder="Tới"
-            :format="
-              'dd/MM/yyyy' + (item.type.includes('time') ? ' HH:mm:ss' : '')
-            "
+            :format="'dd/MM/yyyy' + (item.type.includes('time') ? ' HH:mm:ss' : '')"
             size="mini"
             :disabled="!item.action"
-            :value-format="
-              'yyyy-MM-dd' + (item.type.includes('time') ? 'THH:mm:ss' : '')
-            "
+            :value-format="'yyyy-MM-dd' + (item.type.includes('time') ? 'THH:mm:ss' : '')"
           >
           </el-date-picker>
-          <el-radio-group
-            v-model="form[item.value]"
-            v-if="item.type == 'radio'"
-          >
+          <el-radio-group v-model="form[item.value]" v-if="item.type == 'radio'">
             <el-radio
               v-for="(item, index) in item.category"
               :key="`cate_${index}`"
@@ -165,9 +152,7 @@
         type="primary"
         @click="handleAction(item.title, item.event)"
       >
-        <v-icon small class="mr-1" v-if="item.icon" color="white">{{
-          item.icon
-        }}</v-icon>
+        <v-icon small class="mr-1" v-if="item.icon" color="white">{{ item.icon }}</v-icon>
         {{ item.title || null }}
       </el-button>
     </div>
@@ -181,10 +166,15 @@
 <script>
 import { getBenhAnKhoaDieuTri } from "@/api/to-dieu-tri";
 import formMixins from "./formOptionMixins";
+import axios from "axios";
 export default {
   mixins: [formMixins],
   data: () => ({ form: {}, dependense: {} }),
   props: {
+    idba: {
+      type: [String, Number],
+      required: false,
+    },
     dataForm: {
       type: Object,
       default: () => {},
@@ -227,34 +217,38 @@ export default {
   },
   methods: {
     async handleAction(title, event) {
-      console.log('handleAction', event)
+      console.log("handleAction", event);
       this.$emit(event, this.form);
     },
     goBack() {
       window.location =
-        "/HSBADS/ThucHienVatLyTriLieu/" +
-        window.location.href.split("/").at(-3);
+        "/HSBADS/ThucHienVatLyTriLieu/" + window.location.href.split("/").at(-3);
     },
     async handleBS(stt) {
-      if (!stt) return;
-      const { data } = await getBenhAnKhoaDieuTri({
-        idba: this.idba,
-        huy: false,
-        forSelect: true,
-      });
-      if (data.length) {
-        const item = data.find((e) => e.stt == stt);
-        if (item) {
-          if (!item.bsdieuTri.maNv) {
-            this.form.bsDieuTri = "Không có dữ liệu bác sỹ điều trị";
+      try {
+        if (!stt) return;
+        const { data } = await getBenhAnKhoaDieuTri({
+          idba: this.idba,
+          huy: false,
+          forSelect: true,
+        });
+        if (data.length) {
+          const item = data.find((e) => e.stt == stt);
+          if (item) {
+            if (!item.bsdieuTri.maNv) {
+              this.form.bsDieuTri = "Không có dữ liệu bác sỹ điều trị";
+            } else {
+              this.form.bsDieuTri = `${item.bsdieuTri.maNv}-${item.bsdieuTri.hoTen}-${item.khoa.tenKhoa} `;
+            }
           } else {
-            this.form.bsDieuTri = `${item.bsdieuTri.maNv}-${item.bsdieuTri.hoTen}-${item.khoa.tenKhoa} `;
+            this.form.bsDieuTri = "Không có dữ liệu khoa điều trị";
           }
         } else {
-          this.form.bsDieuTri = "Không có dữ liệu khoa điều trị";
+          this.form.bsDieuTri = "";
         }
-      } else {
-        this.form.bsDieuTri = "";
+      } catch (error) {
+        console.error("Lỗi khi lấy bệnh án khoa điều trị:", error);
+        throw error;
       }
     },
     handleNgayDieuTri(sttKhoa) {

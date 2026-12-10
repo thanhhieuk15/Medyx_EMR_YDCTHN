@@ -24,18 +24,47 @@
         <v-col cols="12" class="padding-cols">
           <el-form-item label="2. Tiền sử bệnh"></el-form-item>
         </v-col>
-        <v-col cols="6" class="padding-cols">
+        <v-col cols="12" class="padding-cols">
           <el-form-item class="item-form"
             label="Bản thân: (Phát triển thể lực từ nhỏ đến lớn, những bệnh đã mắc, phương pháp điều trị, tiêm phòng, ăn uống, sinh hoạt v.v ..)">
             <el-input v-model="form.tienSuBanThan" type="textarea" rows="2"></el-input>
           </el-form-item>
         </v-col>
-        <v-col cols="6" class="padding-cols">
+        <v-col cols="12" class="padding-cols">
           <el-form-item label="Đặc điểm liên quan đến bệnh tất">
-            <br />
             <el-checkbox @change="setModelFormCheckbox(tienSuBenhAn)" v-for="(item, index) in tienSuBenhAn" :key="index"
               v-model="item.checkbox">{{ item.ten }}
             </el-checkbox>
+          </el-form-item>
+        </v-col>
+        <v-col cols="4" class="padding-cols">
+          <el-form-item label="Số tháng dị ứng">
+            <el-input v-model="form.diUngDiNguyen" type="text" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="4" class="padding-cols">
+          <el-form-item label="Số tháng ma túy">
+            <el-input v-model="form.maTuyThoigian" type="text" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="4" class="padding-cols">
+          <el-form-item label="Số tháng rượu bia">
+            <el-input v-model="form.uongRuouThoigian" type="text" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="4" class="padding-cols">
+          <el-form-item label="Số tháng thuốc lá">
+            <el-input v-model="form.hutThuocThoigian" type="text" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="4" class="padding-cols">
+          <el-form-item label="Số tháng thuốc lào">
+            <el-input v-model="form.hutThuocLaoThoigian" type="text" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="4" class="padding-cols">
+          <el-form-item label="Số tháng khác">
+            <el-input v-model="form.dacDiemKhac" type="text" size="small"></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="12" class="padding-cols">
@@ -147,19 +176,14 @@
         <v-col cols="12" class="padding-cols">
           <el-form-item label="IV. Chẩn đoán khi vào khoa điều trị"></el-form-item>
         </v-col>
-        <v-col cols="6">
-          <b>Bệnh chính</b>
-          <el-form-item label="Mã bệnh">
+        <v-col cols="12" class="padding-cols">
+          <el-form-item label="Bệnh chính:">
             <base-select-async v-model="form.maBenhChinhVv" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
-              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable size="small"
-              @get-item="getTenBenhChinhVv" :firstEmitGetItem="false">
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" size="small">
             </base-select-async>
           </el-form-item>
-          <el-form-item label="Tên bệnh">
-            <el-input v-model="form.tenBenhChinhVv" size="small"></el-input>
-          </el-form-item>
         </v-col>
-        <v-col cols="6">
+        <v-col cols="12">
           <b>Bệnh kèm theo 1</b>
           <el-form-item label="Mã bệnh">
             <base-select-async v-model="form.maBenhKemVv1" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
@@ -167,8 +191,101 @@
               @get-item="getTenBenhKem1Vv" @change="onChangeBenhKem">
             </base-select-async>
           </el-form-item>
+        </v-col>
+        <v-col cols="12">
+          <b> Bệnh kèm theo 2</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv2" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" placeholder="" style="width: 100%" clearable size="small"
+              @get-item="getTenBenhKem2Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
           <el-form-item label="Tên bệnh">
-            <el-input v-model="form.tenBenhKemVv1" size="small"></el-input>
+            <el-input v-model="form.tenBenhKemVv2" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="12">
+          <b>Bệnh kèm theo 3</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv3" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem3Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv3" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="12">
+          <b>Bệnh kèm theo 4</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv4" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem4Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv4" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="12">
+          <b> Bệnh kèm theo 5</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv5" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem5Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv5" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="12">
+          <b>Bệnh kèm theo 6</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv6" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem6Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv6" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="12">
+          <b>Bệnh kèm theo 7</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv7" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem7Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv7" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="12">
+          <b> Bệnh kèm theo 8</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv8" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem8Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv8" size="small"></el-input>
+          </el-form-item>
+        </v-col>
+        <v-col cols="12">
+          <b>Bệnh kèm theo 9</b>
+          <el-form-item label="Mã bệnh">
+            <base-select-async v-model="form.maBenhKemVv9" :label="(item) => `${item.maBenh} - ${item.tenBenh}`"
+              keyValue="maBenh" :apiFunc="getChanDoanBenh" clearable placeholder="" style="width: 100%" size="small"
+              @get-item="getTenBenhKem9Vv" @change="onChangeBenhKem">
+            </base-select-async>
+          </el-form-item>
+          <el-form-item label="Tên bệnh">
+            <el-input v-model="form.tenBenhKemVv9" size="small"></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="4" class="padding-cols">
@@ -186,8 +303,8 @@
         </v-col>
 
         <v-col cols="12" class="padding-cols">
-          <el-form-item label="Hướng Dẫn điều trị">
-            <el-input v-model="form.huongDanDieuTri" type="textarea"></el-input>
+          <el-form-item label="Hướng điều trị">
+            <el-input v-model="form.huongDtyhhd" type="textarea"></el-input>
           </el-form-item>
         </v-col>
         <v-col cols="6" class="padding-cols">
@@ -198,7 +315,7 @@
         </v-col>
         <v-col cols="6" class="padding-cols">
           <el-form-item label="Bác sỹ làm bệnh án">
-            <el-input v-model="form.bSKham" type="textarea"></el-input>
+            <el-input v-model="form.bSKham" type="text" size="small"> </el-input>
           </el-form-item>
         </v-col>
       </v-row>
@@ -229,13 +346,20 @@ export default {
     };
     return {
       form: {
-        vaoNgayThu:null,
-        ngayKham:null,
-        bSKham:null,
+        vaoNgayThu: null,
+        ngayKham: null,
+        bSKham: null,
         benhSu: null,
+        maTuyThoigian: null,
+        uongRuouThoigian: null,
+        hutThuocThoigian: null,
+        hutThuocLaoThoigian: null,
+        diUngDiNguyen: null,
+        dacDiemKhac: null,
         bmi: null,
         canLamSang: null,
         canNang: null,
+        canNangNhi: null,
         cdchamSoc: null,
         cddinhDuong: null,
         chieuCao: null,
@@ -269,11 +393,12 @@ export default {
         tienSuGiaDinh: null,
         dacDiemLienQuanBenh: null,
         tienLuong: null,
+        huongDtyhhd: null,
         huongDanDieuTri: null,
         maBenhChinhVv: null,
         tenBenhChinhVv: null,
-        spO2:null,
-        xuongKhop:null,
+        spO2: null,
+        xuongKhop: null,
         benhChinh: {
           maBenh: null,
           tenBenh: null,
@@ -344,7 +469,6 @@ export default {
   },
   mounted() {
     this.getData();
-    console.log(this.form);
   },
   watch: {
     form: {
@@ -496,7 +620,11 @@ export default {
       data = await getTienSuBenh(id, { getModelNull: true })
       for (let key in this.form) {
         if (data && data.data && data.data.hasOwnProperty(key)) {
-          this.form[key] = data.data[key]
+          if (key == "canNang") {
+            this.form.canNangNhi = data.data[key];
+          } else {
+            this.form[key] = data.data[key];
+          }
         }
       }
       data = await getSelectBox({ MaParent: '017' });
