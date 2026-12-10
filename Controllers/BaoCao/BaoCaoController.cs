@@ -14,6 +14,8 @@ using Medyx_EMR_BCA.ApiAssets.Repository;
 using System.Net.Sockets;
 using System.Net;
 using System.Data.SqlClient;
+using Medyx_EMR_BCA.ApiAssets.StoreProcedureModels;
+using Medyx_EMR_BCA.ApiAssets.Models;
 
 namespace Medyx_EMR_BCA.Controllers.BaoCao
 {
@@ -37,7 +39,7 @@ namespace Medyx_EMR_BCA.Controllers.BaoCao
         #region Load danh sách benh nhan
 
         [HttpGet]
-        public ActionResult FindHSBA(string tungay, string denngay, string khoa, string dk, string loaibc)
+        public ActionResult FindHSBA(string tungay, string denngay, string rvtungay, string rvdenngay, string khoa , string hoten, string sovv, string loaiba, string plbn, string kqdt, bool luutru , string dk, string loaibc, bool Excel)
         //public ActionResult FindHSBA(string tungay, string denngay, string khoa, string dk)
         {
             //var response = _chucDanhService.DMChucDanhGetListPaging(maCD, tenCD, maMay, ngaySD, nguoiSD, pageIndex, pageSize, add);
@@ -81,7 +83,10 @@ namespace Medyx_EMR_BCA.Controllers.BaoCao
                         //Myformulas["Ngay"].Text = "'" + "Ngày in: " + DateTime.Now.ToShortDateString().Substring(0, 2) + "/" + DateTime.Now.ToShortDateString().Substring(3, 2) + "/" + DateTime.Now.ToShortDateString().Substring(6, 4) + "'";
                         Myformulas["Ngay"].Text = "'" + "Ngày in: " + DateTime.Now.ToString("dd") + "/" + DateTime.Now.ToString("MM") + "/" + DateTime.Now.ToString("yyyy") + "'";
                         rpt.SetDataSource(dt);//Get data source. All the data can be read in SQL.
-                        return PrintReportPDF(reportfile, fn, rpt, _config);
+                        if (Excel == false)
+                            return PrintReportPDF(reportfile, fn, rpt, _config);
+                        else
+                            return PrintReportExcel(reportfile, fn, rpt, _config);
                     }
                     else
                         return Json(new { success = false, message = "Không có dữ liệu hiển thị!", status = 500 });
@@ -114,7 +119,10 @@ namespace Medyx_EMR_BCA.Controllers.BaoCao
                         //Myformulas["Ngay"].Text = "'" + "Ngày in: " + DateTime.Now.ToShortDateString().Substring(0, 2) + "/" + DateTime.Now.ToShortDateString().Substring(3, 2) + "/" + DateTime.Now.ToShortDateString().Substring(6, 4) + "'";
                         Myformulas["Ngay"].Text = "'" + "Ngày in: " + DateTime.Now.ToString("dd") + "/" + DateTime.Now.ToString("MM") + "/" + DateTime.Now.ToString("yyyy") + "'";
                         rpt.SetDataSource(dt);//Get data source. All the data can be read in SQL.
-                        return PrintReportPDF(reportfile, fn, rpt, _config);
+                        if (Excel == false) 
+                            return PrintReportPDF(reportfile, fn, rpt, _config);
+                        else
+                            return PrintReportExcel(reportfile, fn, rpt, _config);
                     }
                     else
                         return Json(new { success = false, message = "Không có dữ liệu hiển thị!", status = 500 });
@@ -122,13 +130,24 @@ namespace Medyx_EMR_BCA.Controllers.BaoCao
                 else
                 {
                     Pagination db = new Pagination();
-                    var response = db.FindHSBAByDK("", tungay, denngay, khoa, dk);
+                    int loaiBA = 0;
+                    int.TryParse(loaiba, out loaiBA);
+                    var response = db.FindHSBAByDKE(hoten, tungay, denngay, khoa, dk, sovv,
+     plbn,
+     kqdt,
+     loaiBA,
+     rvtungay,
+     rvdenngay,
+     luutru);
                     var dt = CreateDataTable(response.Items);
                     string reportfile = "\\Report\\CRBaoCao.rpt";
                     string fileName = "\\" + DateTime.Now.ToString("ddMMyyyyHHmmss") + "CRBaoCao.pdf";
                     if (dt != null && dt.Rows.Count > 0)
                     {
-                        return PrintPDF(reportfile, fileName, dt, _config);
+                        if (Excel == false)
+                            return PrintPDF(reportfile, fileName, dt, _config);
+                        else 
+                            return PrintExcel(reportfile, fileName, dt, _config);
                     }
                     else
                         return Json(new { success = false, message = "Không có dữ liệu hiển thị!", status = 500 });

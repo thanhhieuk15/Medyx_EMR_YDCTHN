@@ -133,9 +133,40 @@ namespace Medyx_EMR_BCA.Models.DBConText
 			}
 			return page;
 		}
-		public PaginationSet<HSBAVM> FindHSBAByDK(string hotenbn, string tungay, string denngay, string khoa,string dk)
+        public PaginationSet<HSBAVM> FindHSBAByDKE(string hotenbn, string tungay, string denngay, string khoa, string dk, string SoVV,
+    string PLBN,
+    string KQDT,
+    int LoaiBA,
+    string RVTuNgay,
+    string RVDenNgay,
+    bool Luutru)
+        {
+
+            var page = new PaginationSet<HSBAVM>();
+            var list = ((IEnumerable<HSBAVM>)(FindHSBAGetByDKE(hotenbn, tungay, denngay, khoa, dk, SoVV,
+     PLBN,
+     KQDT,
+     LoaiBA,
+     RVTuNgay,
+     RVDenNgay,
+     Luutru))).ToList();
+            int totalCount = list.Count();
+            if (totalCount > 0)
+            {
+                //totalCount = list.Count();
+                page.Items = list;
+                //page.Count = totalCount;
+                //page.TotalCounts = totalCount;
+                page.TotalCounts = list[0].TotalRows;
+                //page.TotalPages = (int)Math.Ceiling(((double)page.TotalCounts / pageSize));
+                page.TotalPages = 1;
+            }
+            return page;
+        }
+        public PaginationSet<HSBAVM> FindHSBAByDK(string hotenbn, string tungay, string denngay, string khoa,string dk)
 		{
-			var page = new PaginationSet<HSBAVM>();
+
+            var page = new PaginationSet<HSBAVM>();
 			var list = ((IEnumerable<HSBAVM>)(FindHSBAGetByDK(hotenbn, tungay, denngay, khoa, dk))).ToList();
 			int totalCount = list.Count();
 			if (totalCount > 0)

@@ -2473,6 +2473,16 @@ namespace Medyx_EMR_BCA.Models.DBConText
             return list;
         }
         #endregion
+        #region DMBA_KQDTri
+        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "dbo.spDMBA_KQDTri_GetAll")]
+        public IEnumerable<DMBA_KQDTri> DMBA_KQDTriGetAll()
+        {
+            IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())));
+            var list = ((IEnumerable<DMBA_KQDTri>)(result.ReturnValue));
+            //return ((IEnumerable<DMKhoa>)(result.ReturnValue));
+            return list;
+        }
+        #endregion
         #region DMKHoa
         [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "dbo.spDMKHOA_GetAll")]
 		public IEnumerable<DMKhoa> DMKhoaGetAll([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Bit")] Boolean qadmin)
@@ -3263,7 +3273,26 @@ namespace Medyx_EMR_BCA.Models.DBConText
 			var list = ((IEnumerable<HSBAVM>)(result.ReturnValue));
 			return list;
 		}
-		[global::System.Data.Linq.Mapping.FunctionAttribute(Name = "dbo.spDeNghiTrichLuc_GetAllPaging")]
+        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "dbo.spFindHSBA_GetByDKE")]
+        public IEnumerable<HSBAVM> FindHSBAGetByDKE([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(200)")] string hotenbn, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(200)")] string tungay, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(200)")] string denngay, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(200)")] string khoa, string dk, string SoVV,
+    string PLBN,
+    string KQDT,
+    int LoaiBA,
+    string RVTuNgay,
+    string RVDenNgay,
+    bool Luutru)
+        {
+            IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), hotenbn, tungay, denngay, khoa, dk, SoVV,
+     PLBN,
+     KQDT,
+     LoaiBA,
+     RVTuNgay,
+     RVDenNgay,
+     Luutru);
+            var list = ((IEnumerable<HSBAVM>)(result.ReturnValue));
+            return list;
+        }
+        [global::System.Data.Linq.Mapping.FunctionAttribute(Name = "dbo.spDeNghiTrichLuc_GetAllPaging")]
 		public IEnumerable<DeNghiTrichLucVM> DeNghiTrichLucGetList([global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(50)")] string sophieu, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(200)")] string tenLoaiDeNghi, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(50)")] string maba, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(30)")] string tungay, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(30)")] string denngay, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "Bit")] bool Duyet, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(200)")] string maMay, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(200)")] string ngaySD, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "NVarChar(200)")] string nguoiSD, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "int")] int PageIndex, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "int")] int pageSize, [global::System.Data.Linq.Mapping.ParameterAttribute(DbType = "int")] int add)
 		{
 			IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), sophieu, tenLoaiDeNghi, maba, tungay, denngay, Duyet, maMay, ngaySD, nguoiSD, PageIndex, pageSize, add);

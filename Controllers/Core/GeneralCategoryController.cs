@@ -374,6 +374,28 @@ namespace Medyx_EMR_BCA.Controllers.Core
             });
         }
         #endregion
+        #region combo DMBA_KQDTri
+        [HttpGet]
+        public ActionResult GetAllDMBA_KQDTri()
+        {
+            var u = SessionHelper.GetObjectFromJson<UserProfileSessionData>(HttpContext.Session, "UserProfileSessionData");
+            List<DMBA_KQDTri> DMBA_KQDTri = cache.Get<List<DMBA_KQDTri>>("DMBA_KQDTri" + u.Pub_sNguoiSD);
+            HL7CoreDataDataContext db = new HL7CoreDataDataContext();
+            if (DMBA_KQDTri == null)
+            {
+                //var dk = db.DMKhoaGetAll(qAdmin);
+                DMBA_KQDTri = db.DMBA_KQDTriGetAll().ToList();
+                //DMKhoa = dk.ToList();
+                //set cache 30 ngay
+                cache.Set<List<DMBA_KQDTri>>("DMBA_KQDTri" + u.Pub_sNguoiSD, DMBA_KQDTri, new MemoryCacheEntryOptions().SetAbsoluteExpiration(TimeSpan.FromDays(30)));
+            }
+            //var response = db.DMKhoaGetAll(qAdmin).ToList();
+            return CreateJsonJsonResult(() =>
+            {
+                return Json(DMBA_KQDTri);
+            });
+        }
+        #endregion
         #region combo Buong
         [HttpGet]
         public ActionResult GetAllKhoa_Buong()

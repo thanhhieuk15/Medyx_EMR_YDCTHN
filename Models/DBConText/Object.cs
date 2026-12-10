@@ -323,7 +323,51 @@ namespace Medyx_EMR_BCA.Models.DBConText
 				return null;
 			}
 		}
-		public FileStreamResult PrintPDF(string reportpath, string filename, DataTable dt, IConfiguration _config)
+        public FileStreamResult PrintReportExcel(string reportpath, string filename, ReportDocument rpt, IConfiguration _config)
+        {
+            try
+            {
+                string webRootPath = _config.GetValue<string>("ReportDirectory");
+                string path = webRootPath + "\\temp\\" + DateTime.Now.AddDays(-1).Month.ToString() + DateTime.Now.AddDays(-1).Day.ToString();
+
+                // Đảm bảo tên file có đuôi .xls nếu truyền vào chưa có đuôi (hoặc bị truyền nhầm đuôi .pdf)
+                if (filename.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
+                {
+                    filename = Path.ChangeExtension(filename, ".xls");
+                }
+                else if (!filename.EndsWith(".xls", StringComparison.OrdinalIgnoreCase) && !filename.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase))
+                {
+                    filename += ".xls";
+                }
+
+                string fileName = Path.Combine(path, filename.TrimStart('\\', '/'));
+
+                if (!Directory.Exists(path))
+                {
+                    Directory.CreateDirectory(path);
+                }
+                if (System.IO.File.Exists(fileName))
+                {
+                    System.IO.File.Delete(fileName);
+                }
+
+                // Xuất trực tiếp ReportDocument ra file Excel
+                rpt.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.Excel, fileName);
+
+                rpt.Close();
+                rpt.Dispose();
+
+                FileStream fs = new FileStream(fileName, FileMode.Open, FileAccess.Read);
+                return File(fs, "application/vnd.ms-excel", Path.GetFileName(fileName));
+            }
+            catch (Exception ex)
+            {
+                WriteLog("PrintReportExcel Error: " + ex.ToString());
+                return null;
+            }
+        }
+
+        public FileStreamResult PrintPDF(string reportpath, string filename, DataTable dt, IConfiguration _config)
 		{
 			try
 			{
@@ -382,7 +426,53 @@ namespace Medyx_EMR_BCA.Models.DBConText
 				return null;
 			}
 		}
-		public FileStreamResult PrintZip(string reportpath, string filename, DataTable dt, IConfiguration _config)
+        public FileStreamResult PrintExcel(string reportpath, string filename, DataTable dt, IConfiguration _config)
+        {
+            try
+            {
+                string webRootPath = _config.GetValue<string>("ReportDirectory");
+                ReportDocument rpt = new ReportDocument();
+                string reportfilename = webRootPath + reportpath;
+                rpt.Load(reportfilename); // Đường dẫn file Crystal Report
+                rpt.SetDataSource(dt); // Gán nguồn dữ liệu
+
+                string path = webRootPath + "\\temp\\" + DateTime.Now.AddDays(-1).Month.ToString() + DateTime.Now.AddDays(-1).Day.ToString();
+
+                // Đảm bảo tên file có đuôi .xls (hoặc .xlsx nếu dùng định dạng ExcelWorkbook)
+                if (!filename.EndsWith(".xls", StringComparison.OrdinalIgnoreCase) && !filename.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase))
+                {
+                    filename += ".xls";
+                }
+                string fileName = Path.Combine(path, filename.TrimStart('\\', '/'));
+
+                if (!Directory.Exists(path))
+                {
+                    Directory.CreateDirectory(path);
+                }
+                if (System.IO.File.Exists(fileName))
+                {
+                    System.IO.File.Delete(fileName);
+                }
+
+                // Xuất trực tiếp từ Crystal Report ra file Excel
+                rpt.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.Excel, fileName);
+
+                rpt.Close();
+                rpt.Dispose();
+
+                FileStream fs = new FileStream(fileName, FileMode.Open, FileAccess.Read);
+
+                // Trả về file với Content-Type của Excel và tên file tải về
+                return File(fs, "application/vnd.ms-excel", Path.GetFileName(fileName));
+            }
+            catch (Exception ex)
+            {
+                WriteLog("PrintExcel Error: " + ex.ToString());
+                return null;
+            }
+        }
+
+        public FileStreamResult PrintZip(string reportpath, string filename, DataTable dt, IConfiguration _config)
 		{
             #region PDF file
             try

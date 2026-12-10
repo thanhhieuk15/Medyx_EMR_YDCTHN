@@ -443,13 +443,13 @@ var BaoCaoViewModel = function () {
                 self.loadData();
             }
         });
-        $('#dtTuNgay,#dtDenNgay').datepicker({
+        $('#dtTuNgay,#dtDenNgay,#dtRVTuNgay,#dtRVDenNgay').datepicker({
             // dateFormat: 'dd-mm-yy',
             //dateFormat: 'dd/mm/yy HH:mm:ss'
             format: 'dd/mm/yyyy',
             language: 'vi'
         });
-        $("#dtTuNgay,#dtDenNgay").mask("99/99/9999");
+        $("#dtTuNgay,#dtDenNgay,#dtRVTuNgay,#dtRVDenNgay").mask("99/99/9999");
     });
     //load dữ liệu
     self.loadData = function () {
@@ -540,6 +540,12 @@ var BaoCaoViewModel = function () {
         var today = Extention.GetCurrentDateFormat();
         $('#dtTuNgay').val(today);
         $('#dtDenNgay').val(today);
+        $('#dtRVTuNgay').val('');
+        $('#dtRVDenNgay').val('');
+        $('#txtHoTen').val('');
+        $('#txtSoVV').val('');
+        // Bỏ tích checkbox
+        $("#chkLuuTru").prop("checked", false);
         //self.loadData();
         //self.regestEvent();
     }
@@ -642,47 +648,64 @@ var BaoCaoViewModel = function () {
     }
     //Export dữ liệu
     self.Export = function () {
-        //if (self.tongSoBanGhi() <= 1048570) {
-        //    if (self.colExport().length > 0) {
-                //var dk = generateDK().replace('%', '%25');
-                //var obj = {
-                //    key: dk,
-                //    columns: self.colExport()
-                //}
         var tungay = $('#dtTuNgay').val().trim();
         var denngay = $('#dtDenNgay').val().trim();
         tungay = Extention.convertToMMDDYYYY(tungay);
         denngay = Extention.convertToMMDDYYYY(denngay);
+        var rvtungay = $('#dtRVTuNgay').val().trim();
+        var rvdenngay = $('#dtRVDenNgay').val().trim();
+        if (rvtungay.length > 0)
+            rvtungay = Extention.convertToMMDDYYYY(rvtungay);
+        if (rvdenngay.length > 0)
+            rvdenngay = Extention.convertToMMDDYYYY(rvdenngay);
         var khoa = $('#cboKhoa').val();
         if (khoa == undefined && $('#cboKhoa').select2('data') != undefined)
             khoa = $('#cboKhoa').select2('data').text;
+        var LoaiBA = $('#cboLoaiBA').val();
+        if (LoaiBA == undefined && $('#cboLoaiBA').select2('data') != undefined)
+            LoaiBA = $('#cboLoaiBA').select2('data').text;
+        var PLBN = $('#cboPLBN').val();
+        if (PLBN == undefined && $('#cboPLBN').select2('data') != undefined)
+            PLBN = $('#cboPLBN').select2('data').text;
+        var KQDT = $('#cboKQDT').val();
+        if (KQDT == undefined && $('#cboKQDT').select2('data') != undefined)
+            KQDT = $('#cboKQDT').select2('data').text;
         var loaibc = $('#cboLoaiBC').val();
+        var LuuTru = $("#chkLuuTru").is(":checked");
+        var HoTen = $('#txtHoTen').val().trim();
+        var SoVV = $('#txtSoVV').val().trim();
         var dk = "";
-        //var obj = {
-        //    key: dk,
-        //    columns: self.colExport()
-        //}
-        window.open('/BaoCao/FindHSBA?tungay=' + tungay + '&&denngay=' + denngay + '&&khoa=' + khoa + '&&dk=' + dk + '&&loaibc=' + loaibc);
-        //window.open('/BaoCao/FindHSBA?tungay=' + tungay + '&&denngay=' + denngay + '&&khoa=' + khoa + '&&dk=' + dk);
-                //$.ajax({
-                //    url: '/BaoCao/ExportBaoCao',
-                //    type: 'POST',
-                //    data: { key: generateDK(), columns: self.colExport() },
-                //    success: function (response) {
-                //        alert('Export dữ liệu thành công!');
-                //    },
-                //    error: function (error) {
-                //        alert("Export dữ liệu không thành công!");
-                //    }
-                //})
-        //    }
-        //    else {
-        //        alert("Không thể export dữ liệu! Vui lòng chọn lại cột hiển thị");
-        //    }
-        //}
-        //else {
-        //    alert("Số lượng bản ghi quá lớn! Không thể export dữ liệu! Vui lòng hạn chế số lượng bản ghi <= 1,048,500 bản ghi!");
-        //}
+        window.open('/BaoCao/FindHSBA?tungay=' + tungay + '&&denngay=' + denngay + '&&rvtungay=' + rvtungay + '&&rvdenngay=' + rvdenngay + '&&khoa=' + khoa + '&&hoten=' + HoTen + '&&sovv=' + SoVV + '&&loaiba=' + LoaiBA + '&&plbn=' + PLBN + '&&kqdt=' + KQDT + '&&luutru=' + LuuTru + '&&dk=' + dk + '&&loaibc=' + loaibc + '&&Excel=false');
+    }
+    self.ExportExcel = function () {
+        var tungay = $('#dtTuNgay').val().trim();
+        var denngay = $('#dtDenNgay').val().trim();
+        tungay = Extention.convertToMMDDYYYY(tungay);
+        denngay = Extention.convertToMMDDYYYY(denngay);
+        var rvtungay = $('#dtRVTuNgay').val().trim();
+        var rvdenngay = $('#dtRVDenNgay').val().trim();
+        if (rvtungay.length > 0)
+            rvtungay = Extention.convertToMMDDYYYY(rvtungay);
+        if (rvdenngay.length > 0)
+            rvdenngay = Extention.convertToMMDDYYYY(rvdenngay);
+        var khoa = $('#cboKhoa').val();
+        if (khoa == undefined && $('#cboKhoa').select2('data') != undefined)
+            khoa = $('#cboKhoa').select2('data').text;
+        var LoaiBA = $('#cboLoaiBA').val();
+        if (LoaiBA == undefined && $('#cboLoaiBA').select2('data') != undefined)
+            LoaiBA = $('#cboLoaiBA').select2('data').text;
+        var PLBN = $('#cboPLBN').val();
+        if (PLBN == undefined && $('#cboPLBN').select2('data') != undefined)
+            PLBN = $('#cboPLBN').select2('data').text;
+        var KQDT = $('#cboKQDT').val();
+        if (KQDT == undefined && $('#cboKQDT').select2('data') != undefined)
+            KQDT = $('#cboKQDT').select2('data').text;
+        var loaibc = $('#cboLoaiBC').val();
+        var LuuTru = $("#chkLuuTru").is(":checked");
+        var HoTen = $('#txtHoTen').val().trim();
+        var SoVV = $('#txtSoVV').val().trim();
+        var dk = "";
+        window.open('/BaoCao/FindHSBA?tungay=' + tungay + '&&denngay=' + denngay + '&&rvtungay=' + rvtungay + '&&rvdenngay=' + rvdenngay + '&&khoa=' + khoa + '&&hoten=' + HoTen + '&&sovv=' + SoVV + '&&loaiba=' + LoaiBA + '&&plbn=' + PLBN + '&&kqdt=' + KQDT + '&&luutru=' + LuuTru + '&&dk=' + dk + '&&loaibc=' + loaibc + '&&Excel=true');
     }
     //cập nhật thông tin của bản ghi
     self.updateBaoCao = function (BaoCao) {
@@ -815,6 +838,11 @@ var BaoCaoViewModel = function () {
         GeneralCategory.LoadDMBA_LoaiBA('cboLoaiBA', '');
     }
     self.LoadDMBA_LoaiBA();
+    //Load danh mục loại kết quả điều trị
+    self.LoadDMBA_KQDTri = function () {
+        GeneralCategory.LoadDMBA_KQDTri('cboKQDT', '');
+    }
+    self.LoadDMBA_KQDTri();
     //tạo combo loại báo cáo
     var data = [
         { id: 0, text: 'Danh sách hồ sơ bệnh án ' },
@@ -827,6 +855,16 @@ var BaoCaoViewModel = function () {
         width: '100%',
     });
     $("#cboLoaiBC").select2("val", '0');
+    //tạo combo PLBN
+    var dataPLBN = [
+        { id: 0, text: '' },
+        { id: 1, text: 'TNTT' }
+    ];
+    $("#cboPLBN").select2({
+        data: dataPLBN,
+        width: '100%',
+    });
+    $("#cboPLBN").select2("val", '0');
 }
 //custom binding ngăn không cho click vào checkbox
 ko.bindingHandlers.preventBubble = {

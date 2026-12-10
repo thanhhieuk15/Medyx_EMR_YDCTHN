@@ -790,6 +790,48 @@ var GeneralCategory = {
             });
         })
     },
+    //Load danh mục kết quả điều trị
+    //Element id=cboKhoa, id mặc định của combo: defaultID
+    LoadDMBA_KQDTri: function (idCombo, defaultID) {
+        $(document).ready(function () {
+            $.ajax({
+                type: 'GET',
+                url: '/GeneralCategory/GetAllDMBA_KQDTri',
+                dataType: 'json',
+                width: '100%',
+                data: {},
+                success: function (regions) {
+                    DMBA_KQDTri = [];
+                    var dataResults = $.map(regions, function (value, key) {
+                        return {
+                            text: value.tenKQDT,
+                            id: value.maKQDT
+                        }
+                    });
+                    KhoaArray = dataResults.concat();
+                    $('#' + idCombo).select2({
+                        initSelection: function (element, callback) {
+                            for (var i = 0; i < dataResults.length; i++) {
+                                if (dataResults[i].id == element.val()) {
+                                    defaultID = element.val();
+                                    var defaultText = dataResults[i].text;
+                                }
+                            }
+                            callback({
+                                id: defaultID, text: defaultText
+                            });
+                        },
+                        width: '100%',
+                        placeholder: 'Chọn kết quả điều trị',
+                        data: dataResults,
+                    }).select2('val', defaultID);
+                },
+                error: function (ex) {
+                    console.log('Có lỗi xảy ra khi load danh mục kết quả điều trị' + ex)
+                }
+            });
+        })
+    },
     //Load danh mục Buong
     //Element id: cboKhoa_Buong, id mặc định của combo: defaultID
     LoadDMKhoa_Buong: function (idCombo, defaultID, defaultText) {
