@@ -54,12 +54,26 @@ namespace Medyx_EMR_BCA.Controllers.BaoCao
                     tungay = "";
                 if (string.IsNullOrEmpty(denngay))
                     denngay = "";
+                if (string.IsNullOrEmpty(rvtungay))
+                    rvtungay = "";
+                if (string.IsNullOrEmpty(rvdenngay))
+                    rvdenngay = "";
                 if (string.IsNullOrEmpty(khoa))
                     khoa = "";
                 if (string.IsNullOrEmpty(dk))
                     dk = "";
                 if (string.IsNullOrEmpty(loaibc))
                     loaibc = "";
+                if (string.IsNullOrEmpty(hoten))
+                    hoten = "";
+                if (string.IsNullOrEmpty(sovv))
+                    sovv = "";
+                if (string.IsNullOrEmpty(plbn))
+                    plbn = "";
+                if (string.IsNullOrEmpty(kqdt))
+                    kqdt = "";
+                if (string.IsNullOrEmpty(loaiba))
+                    loaiba = "";
                 if (loaibc == "1")
                 {
                     //var response = db.FindHSBAByDK("", tungay, denngay, khoa, dk);
